@@ -1,3 +1,45 @@
 # Dashboard CPNS 2026 – S-1 Studi Pembangunan
 
-Dashboard statis untuk memantau formasi CPNS 2026 yang terbuka untuk lulusan S-1 Studi Pembangunan.
+Website statis (GitHub Pages) untuk memantau formasi CPNS 2026 yang terbuka untuk lulusan S-1 Studi Pembangunan:
+jumlah formasi dan kursi, kursi per provinsi, kuota 13 bidang, perkembangan rincian yang tayang, dan keketatan.
+
+Bukan situs resmi. Pegang selalu pengumuman di [sscasn.bkn.go.id](https://sscasn.bkn.go.id).
+
+## Cara kerja
+
+```
+Sheet CPNS (Claude Sheets)  ──17.15 WIB──▶  raw/*.json  ──scripts/build_data.py──▶  data/data.json  ──▶  index.html
+```
+
+1. Tiap hari pukul 17.15 WIB sebuah tugas terjadwal di Claude memperbarui Sheet sumber, lalu membaca lima tabnya
+   dan menyimpan hasil `readCells` apa adanya ke `raw/`:
+
+   | File | Tab | Rentang |
+   | --- | --- | --- |
+   | `raw/formasi.json` | Formasi Tayang | `A3:G600` |
+   | `raw/riwayat.json` | Riwayat Cek | `A1:E400` |
+   | `raw/bidang.json` | Peta 13 Bidang | `A3:I40` |
+   | `raw/keketatan.json` | Acuan Keketatan | `A3:G200` |
+   | `raw/ringkasan.json` | Ringkasan | `A1:B60` |
+
+2. `python3 scripts/build_data.py` mengubahnya jadi `data/data.json`. Kalau satu bagian rusak atau kolomnya berubah,
+   bagian itu memakai data sebelumnya dan peringatannya tampil di halaman (website tidak pernah kosong).
+3. Commit dan push ke `main`; GitHub Pages menerbitkan ulang dalam 1–2 menit.
+
+## Update manual
+
+Ganti isi file di `raw/` (format sama), lalu:
+
+```bash
+python3 scripts/build_data.py
+git add raw data && git commit -m "Update data" && git push
+```
+
+## Isi repo
+
+- `index.html`, `assets/style.css`, `assets/app.js` – halaman dan logikanya (tanpa build step).
+- `assets/d3.v7.min.js` – pustaka grafik D3 v7 (disimpan lokal supaya tidak bergantung CDN).
+- `scripts/build_data.py` – pengubah data Sheet → `data/data.json`, dengan validasi dan fallback.
+- `.nojekyll` – supaya GitHub Pages menyajikan file apa adanya.
+
+Jangan ganti nama tab atau judul kolom di Sheet tanpa menyesuaikan `scripts/build_data.py`.

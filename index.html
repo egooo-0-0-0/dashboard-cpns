@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard CPNS 2026 – S-1 Studi Pembangunan</title>
+<meta name="description" content="Pantauan harian formasi CPNS 2026 yang terbuka untuk lulusan S-1 Studi Pembangunan: jumlah formasi, kursi per provinsi, kuota 13 bidang, dan keketatan. Diperbarui tiap hari pukul 17.15 WIB.">
+<meta property="og:title" content="Formasi CPNS 2026 untuk lulusan S-1 Studi Pembangunan">
+<meta property="og:description" content="Pantauan harian formasi, kursi per provinsi, dan keketatan. Diperbarui tiap hari 17.15 WIB.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f66d0'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
+<script>
+  try { var t = localStorage.getItem('cpns-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="head" id="atas">
+  <div class="topbar">
+    <div class="eyebrow">CPNS 2026 · Pemantau formasi</div>
+    <div class="tools">
+      <button class="btn" id="btn-share" type="button">Salin link</button>
+      <button class="btn" id="btn-theme" type="button" aria-label="Ganti tema">Tema: otomatis</button>
+    </div>
+  </div>
+  <h1>Formasi untuk lulusan S-1 Studi Pembangunan</h1>
+  <p class="lede"><b><span data-k="kpi.formasi_persis">—</span> formasi</b> (<span data-k="kpi.kursi_persis">—</span> kursi) mencantumkan persis S-1 Studi Pembangunan. Pendaftaran tutup <span data-k="countdown.long">—</span>.</p>
+  <div class="meta">
+    <span>Terakhir diperbarui <b data-k="tayang.terakhir_cek" data-fmt="full">—</b></span>
+    <span class="badge" id="badge"></span>
+    <span>Pembaruan otomatis tiap hari 17.15 WIB</span>
+  </div>
+  <div class="alert" id="alert" hidden></div>
+</header>
+
+<section class="kpis" aria-label="Angka utama">
+  <div class="card">
+    <div class="k-label">Formasi persis S-1 Studi Pembangunan</div>
+    <div class="k-value" data-k="kpi.formasi_persis">—</div>
+    <div class="k-row"><span class="delta" data-k="tayang.delta_formasi_sp" data-fmt="signed">—</span> vs cek <span data-k="tayang.prev_cek_sp" data-fmt="dayMon">—</span></div>
+    <div class="k-sub">Prioritas utama, di <b data-k="kpi.instansi_persis">—</b> instansi</div>
+  </div>
+  <div class="card">
+    <div class="k-label">Kursi prioritas utama</div>
+    <div class="k-value" data-k="kpi.kursi_persis">—</div>
+    <div class="k-sub"><b data-k="kpi.top_kursi">—</b> di antaranya <span data-k="kpi.top_jabatan" data-fmt="text">—</span></div>
+  </div>
+  <div class="card">
+    <div class="k-label">Kursi prioritas kedua (prodi mirip)</div>
+    <div class="k-value" data-k="kpi.kursi_mirip">—</div>
+    <div class="k-sub"><b data-k="kpi.formasi_mirip">—</b> formasi · belum tentu muncul di SSCASN</div>
+  </div>
+  <div class="card">
+    <div class="k-label">Rincian kebutuhan yang sudah tayang</div>
+    <div class="k-value" data-k="tayang.persen_tayang" data-fmt="pct1">—</div>
+    <div class="k-row"><span class="delta" data-k="tayang.delta_persen_poin" data-fmt="signedPP">—</span> vs cek <span data-k="tayang.prev_cek" data-fmt="dayMon">—</span></div>
+    <div class="k-sub"><b data-k="tayang.kebutuhan">—</b> dari <span data-k="tayang.total_kuota">—</span> · <span data-k="tayang.instansi">—</span> instansi</div>
+  </div>
+  <div class="card">
+    <div class="k-label">Sisa waktu pendaftaran</div>
+    <div class="k-value" data-k="countdown.short">—</div>
+    <div class="k-sub">Batas di SSCASN: <b data-k="countdown.date" data-fmt="text">—</b></div>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="card" id="temuan">
+    <div class="sec-h"><h2>Temuan utama</h2></div>
+    <ul class="list">
+      <li><b><span data-k="kpi.formasi_persis">—</span> formasi, <span data-k="kpi.kursi_persis">—</span> kursi</b> mencantumkan persis S-1 Studi Pembangunan, di <span data-k="kpi.instansi_persis">—</span> instansi. Terbesar: <span data-k="kpi.top_jabatan" data-fmt="text">—</span> di <span data-k="kpi.top_instansi" data-fmt="text">—</span> (<span data-k="kpi.top_kursi">—</span> kursi).</li>
+      <li>Kursi terbanyak ada di <b data-k="prov.teratas" data-fmt="text">—</b> (<span data-k="prov.teratas_kursi">—</span> kursi). <span data-k="prov.provinsi" data-fmt="text">—</span> punya <b><span data-k="prov.total">—</span> kursi</b>, peringkat <span data-k="prov.peringkat">—</span> dari <span data-k="prov.jumlah">—</span> provinsi: <span data-k="prov.umum">—</span> umum dan <span data-k="prov.lulusan">—</span> lulusan terbaik.</li>
+      <li>Rincian yang sudah tayang mencakup <b data-k="tayang.persen_tayang" data-fmt="pct1">—</b> dari <span data-k="tayang.total_kuota">—</span> kebutuhan nasional, <span class="delta" data-k="tayang.delta_kebutuhan" data-fmt="signed">—</span> kebutuhan dibanding cek <span data-k="tayang.prev_cek" data-fmt="dayMon">—</span>.</li>
+      <li id="tk-belum">Bidang yang rinciannya belum tayang: <span data-k="tayang.bidang_belum_tayang" data-fmt="text">—</span> (<span data-k="tayang.kuota_belum_tayang">—</span> kursi). Instansi masih menayangkan rincian sampai 9 Des, jadi formasi baru masih bisa muncul.</li>
+      <li>Prioritas kedua: <b><span data-k="kpi.formasi_mirip">—</span> formasi, <span data-k="kpi.kursi_mirip">—</span> kursi</b> dengan nama prodi yang memuat “Studi Pembangunan”. SSCASN biasanya hanya menampilkan formasi yang prodinya persis sama dengan ijazah, jadi cek dulu di akun SSCASN.</li>
+      <li>Perkiraan nasional <b><span data-k="kek.perkiraan_rasio" data-fmt="dec1">—</span> pelamar per kursi</b>. Data sementara BKN baru mencatat <span data-k="kek.sementara_pelamar">—</span> pelamar (<span data-k="kek.sementara_rasio" data-fmt="dec1">—</span> per kursi), BKKBN <span data-k="kek.bkkbn_rasio" data-fmt="dec1">—</span> per kursi. Angka ini akan terus naik sampai pendaftaran tutup.</li>
+    </ul>
+  </section>
+  <section class="card" id="jadwal">
+    <div class="sec-h"><h2>Jadwal penting</h2></div>
+    <dl class="dl" id="dl-jadwal"></dl>
+    <details class="inline"><summary>Aturan jurusan dan cara cek sendiri</summary><dl class="dl" id="dl-aturan"></dl><p class="note" style="margin-top:10px"><a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Buka sscasn.bkn.go.id</a></p></details>
+  </section>
+</div>
+
+<div class="grid2">
+  <section class="card" id="provinsi">
+    <div class="sec-h"><h2>Kursi Penyuluh KB per provinsi</h2><select class="select" id="sel-prov" aria-label="Sorot provinsi"></select></div>
+    <p class="note">Formasi persis S-1 Studi Pembangunan di Kemendukbangga/BKKBN, dipecah per jalur. Klik batang untuk menyorot provinsi.</p>
+    <div class="legend"><span><i style="background:var(--c0)"></i>Umum</span><span><i style="background:var(--c1)"></i>Lulusan terbaik</span><span><i style="background:var(--c2)"></i>Putra/putri Papua</span></div>
+    <div class="chart loading" id="ch-prov" style="min-height:480px"></div>
+  </section>
+  <section class="card" id="bidang">
+    <div class="sec-h"><h2>Kuota 13 bidang dan peluangnya</h2></div>
+    <p class="note">Panjang batang = kuota 2026. Warna = apakah bidang itu punya formasi untuk S-1 Studi Pembangunan.</p>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Ada formasi persis</span><span><i style="background:var(--warn)"></i>Hanya prodi mirip</span><span><i style="background:var(--c0)"></i>Belum (lengkap) tayang</span><span><i style="background:var(--chart-muted)"></i>Tidak ada</span></div>
+    <div class="chart loading" id="ch-bidang" style="min-height:520px"></div>
+  </section>
+</div>
+
+<section class="card" id="tren">
+  <div class="sec-h"><h2>Perkembangan rincian formasi</h2>
+    <div class="seg" data-seg="trend" role="group" aria-label="Pilih angka"><button type="button" data-v="kebutuhan" aria-pressed="true">Kebutuhan</button><button type="button" data-v="instansi" aria-pressed="false">Instansi</button><button type="button" data-v="sp" aria-pressed="false">Formasi S-1 SP</button></div>
+  </div>
+  <p class="note">Tiap titik = satu kali cek. Arahkan kursor atau ketuk grafik untuk melihat apa yang berubah.</p>
+  <div class="chart loading" id="ch-tren" style="min-height:250px"></div>
+</section>
+
+<section class="card" id="keketatan">
+  <div class="sec-h"><h2>Seberapa ketat: pelamar per kursi</h2>
+    <div class="seg" data-seg="kek" role="group" aria-label="Pilih tahun"><button type="button" data-v="all" aria-pressed="true">Semua</button><button type="button" data-v="2024" aria-pressed="false">2024</button><button type="button" data-v="2026" aria-pressed="false">2026</button></div>
+  </div>
+  <p class="note">Angka 2024 adalah hasil akhir tahun itu. Angka 2026 masih perkiraan atau data sementara selama pendaftaran berjalan, jadi akan terus naik.</p>
+  <div class="legend"><span><i style="background:var(--c0)"></i>2024</span><span><i style="background:var(--c1)"></i>2026 perkiraan</span><span><i style="background:var(--chart-muted)"></i>2026 sementara</span></div>
+  <div class="chart loading" id="ch-kek" style="min-height:420px"></div>
+</section>
+
+<section class="card" id="tabel">
+  <div class="sec-h"><h2>Semua formasi yang tercatat</h2><span class="count"><span id="cnt-rows">—</span> dari <span id="cnt-all">—</span> baris · <span id="cnt-kursi">—</span> kursi</span></div>
+  <div class="controls">
+    <input type="search" class="input" id="tbl-q" placeholder="Cari provinsi, jabatan, jurusan…" aria-label="Cari formasi">
+    <div class="seg" data-seg="tstatus" role="group" aria-label="Kecocokan prodi"><button type="button" data-v="semua" aria-pressed="true">Semua</button><button type="button" data-v="ya" aria-pressed="false">Persis</button><button type="button" data-v="mirip" aria-pressed="false">Mirip</button><button type="button" data-v="lainnya" aria-pressed="false">Lainnya</button></div>
+    <select class="select" id="sel-inst" aria-label="Instansi"><option value="">Semua instansi</option></select>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead><tr>
+        <th scope="col" data-field="Studi Pembangunan?" tabindex="0">Kecocokan</th>
+        <th scope="col" data-field="Instansi" tabindex="0">Instansi</th>
+        <th scope="col" data-field="Jabatan" tabindex="0">Jabatan</th>
+        <th scope="col" data-field="Kuota" class="num" tabindex="0">Kursi</th>
+        <th scope="col" data-field="Gaji/bulan (Rp juta)" tabindex="0">Gaji (Rp jt)</th>
+        <th scope="col" data-field="Jurusan terdekat yang tercantum" tabindex="0">Jurusan tercantum</th>
+        <th scope="col" data-field="Catatan" tabindex="0">Catatan</th>
+      </tr></thead>
+      <tbody id="tbody"><tr><td colspan="7" class="msg">Memuat formasi…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="card" id="cara-baca"><summary>Cara membaca dashboard ini</summary>
+  <ul class="list">
+    <li><b>Persis</b>: formasi yang mencantumkan S-1 atau D-IV Studi Pembangunan apa adanya. Ini yang paling aman dipilih di SSCASN.</li>
+    <li><b>Mirip</b>: nama prodinya memuat “Studi Pembangunan”, misalnya Ilmu Ekonomi dan Studi Pembangunan. Prioritas kedua; cek dulu apakah formasinya muncul di akun SSCASN.</li>
+    <li><b>Kursi</b> (kebutuhan) = jumlah orang yang diterima. <b>Formasi</b> = satu jabatan di satu unit untuk satu jalur (umum, lulusan terbaik, putra/putri Papua).</li>
+    <li><b>Pelamar per kursi</b> = jumlah pelamar dibagi kursi. Angka 2026 baru perkiraan atau sementara.</li>
+    <li><b>Pembaruan</b>: tiap hari pukul 17.15 WIB data formasi dicek ulang dari rekap portal BKN, pengumuman instansi, dan berita, lalu halaman ini ikut diperbarui.</li>
+  </ul>
+</details>
+
+<p class="foot">Disusun dari data formasi BKN (lewat rekap tidak resmi rekrutmencpns.id), pengumuman instansi, dan berita. Ini <b>bukan situs resmi</b>: selalu pegang pengumuman di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Data dibangun <span id="gen-at">—</span>.</p>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/d3.v7.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -43,6 +43,8 @@
   const sign = (v, f) => (v > 0 ? '+' : v < 0 ? '-' : '') + f(Math.abs(v));
   const trunc = (s, n) => { s = s == null ? '' : String(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
   const stKey = (v) => { const s = String(v == null ? '' : v).trim().toLowerCase(); return s === 'ya' ? 'ya' : s === 'mirip' ? 'mirip' : 'lainnya'; };
+  // Kunci satu baris formasi; harus sama dengan formasi_key() di scripts/build_data.py.
+  const fkey = (r) => ['Instansi', 'Jabatan', 'Catatan'].map((k) => String(r[k] == null ? '' : r[k]).replace(/\s+/g, ' ').trim().toLowerCase()).join('|');
   const cat = (v) => { const s = String(v == null ? '' : v).trim().toLowerCase(); return s === 'ya' ? 'ya' : s.includes('mirip') ? 'mirip' : s.includes('belum') ? 'belum' : 'tidak'; };
   const CAT_COLOR = { ya: 'var(--ok)', mirip: 'var(--warn)', belum: 'var(--c0)', tidak: 'var(--chart-muted)' };
   const KEK_COLOR = { historis: 'var(--c0)', perkiraan: 'var(--c1)', sementara: 'var(--chart-muted)' };
@@ -64,7 +66,8 @@
   const state = {
     data: null, M: null,
     prov: DEFAULT_PROV, trend: 'kebutuhan', kek: 'all',
-    tstatus: 'semua', tinst: '', tq: '', sort: { key: null, dir: 1 }
+    tstatus: 'semua', tinst: '', tq: '', sort: { key: null, dir: 1 },
+    newKeys: new Set(), newSince: null
   };
   try { const p = localStorage.getItem('cpns-prov'); if (p) state.prov = p; } catch (e) {}
 
@@ -206,6 +209,105 @@
     };
     put('dl-jadwal', ['Pendaftaran', 'Pengumuman rincian instansi', 'SKD', 'Batas usia', 'Formasi pemda'], 12, 17);
     put('dl-aturan', ['Aturan kunci', 'Nama jabatan yang dicari', 'Preseden 2024', 'Cara cek sendiri'], 18, 999);
+  }
+
+  // ---------- Yang baru di tiap pembaruan ----------
+  // Tiap cek di Riwayat Cek jadi satu butir. Angkanya dibandingkan dengan cek sebelumnya;
+  // rincian baris (formasi baru, bidang berubah, dst.) datang dari data.pembaruan yang dicatat build_data.py.
+  function timeline() {
+    const cek = state.M.tayang.cek;
+    const byCek = new Map();
+    (state.data.pembaruan || []).forEach((e) => { const k = e.cek || e.waktu; if (!byCek.has(k)) byCek.set(k, []); byCek.get(k).push(e); });
+    const prev = (i, k) => { for (let j = i - 1; j >= 0; j--) if (cek[j][k] != null) return cek[j][k]; return null; };
+    const dlt = (c, i, k) => (c[k] != null && prev(i, k) != null ? c[k] - prev(i, k) : null);
+    const items = cek.map((c, i) => ({ t: c.t, first: i === 0, d: { sp: dlt(c, i, 'sp'), inst: dlt(c, i, 'inst'), keb: dlt(c, i, 'keb') }, note: c.note, entries: byCek.get(c.t) || [] }));
+    const seen = new Set(cek.map((c) => c.t));
+    byCek.forEach((es, k) => { if (!seen.has(k)) items.push({ t: k, d: {}, note: null, entries: es }); });
+    return items.sort((a, b) => (a.t < b.t ? 1 : a.t > b.t ? -1 : 0));
+  }
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function updItem(it, latest) {
+    const box = el('div', 'upd-item');
+    const head = el('div', 'upd-head');
+    const t = parseT(it.t);
+    head.appendChild(el('span', 'upd-date', t ? F.full(t) : String(it.t)));
+    if (latest) head.appendChild(el('span', 'tag', 'Terbaru'));
+    box.appendChild(head);
+
+    // Gabungkan semua catatan pembaruan milik cek ini.
+    const E = { baru: [], berubah: [], dihapus: [], bidang: [], kekBaru: [], kekUbah: [], ringkas: {} };
+    it.entries.forEach((e) => {
+      E.baru.push(...(e.formasi_baru || [])); E.berubah.push(...(e.formasi_berubah || [])); E.dihapus.push(...(e.formasi_dihapus || []));
+      E.bidang.push(...(e.bidang_berubah || [])); E.kekBaru.push(...(e.keketatan_baru || [])); E.kekUbah.push(...(e.keketatan_berubah || []));
+      Object.entries(e.ringkas || {}).forEach(([k, [a, b]]) => { E.ringkas[k] = [k in E.ringkas ? E.ringkas[k][0] : a, b]; });
+    });
+    const rd = (k) => (E.ringkas[k] && E.ringkas[k][0] != null && E.ringkas[k][1] != null ? E.ringkas[k][1] - E.ringkas[k][0] : null);
+
+    const chips = el('div', 'chips');
+    const chip = (v, label) => {
+      if (v == null || v === 0) return;
+      const c = el('span', 'chip ' + (v > 0 ? 'is-good' : 'is-bad'), sign(v, F.int) + ' ' + label);
+      chips.appendChild(c);
+    };
+    if (it.first) chips.appendChild(el('span', 'chip', 'Cek pertama'));
+    chip(it.d.sp != null ? it.d.sp : rd('formasi_persis'), 'formasi persis S-1 SP');
+    chip(rd('kursi_persis'), 'kursi persis');
+    chip(rd('formasi_mirip'), 'formasi prodi mirip');
+    chip(rd('kursi_mirip'), 'kursi prodi mirip');
+    chip(it.d.inst != null ? it.d.inst : rd('instansi'), 'instansi tayang');
+    chip(it.d.keb != null ? it.d.keb : rd('kebutuhan'), 'kebutuhan tayang');
+    if (!chips.children.length) chips.appendChild(el('span', 'chip', 'Tidak ada perubahan angka'));
+    box.appendChild(chips);
+
+    // Rincian baris
+    const blocks = el('div', 'upd-blocks');
+    const block = (title, lines, max) => {
+      if (!lines.length) return;
+      const b = el('div', 'upd-block'); b.appendChild(el('h3', null, title));
+      const ul = el('ul');
+      lines.slice(0, max).forEach((l) => ul.appendChild(el('li', null, l)));
+      if (lines.length > max) ul.appendChild(el('li', null, '+' + (lines.length - max) + ' lainnya (lihat tabel)'));
+      b.appendChild(ul); blocks.appendChild(b);
+    };
+    const groupRows = (rows) => {
+      const g = new Map();
+      rows.forEach((r) => { const k = r.Status + '|' + r.Instansi + '|' + r.Jabatan; const o = g.get(k) || { s: r.Status, i: r.Instansi, j: r.Jabatan, n: 0, q: 0 }; o.n++; o.q += num(r.Kuota) || 0; g.set(k, o); });
+      return [...g.values()].sort((a, b) => b.q - a.q).map((o) => o.s + ' · ' + (o.i || '—') + ' – ' + (o.j || '—') + ': ' + F.int(o.n) + ' formasi, ' + F.int(o.q) + ' kursi');
+    };
+    block('Formasi baru', groupRows(E.baru), 6);
+    block('Formasi berubah', E.berubah.map((r) => (r.Instansi || '—') + ' – ' + (r.Jabatan || '—') + (r.Catatan ? ' (' + trunc(r.Catatan, 60) + ')' : '') + ': ' + (r.perubahan || []).join('; ')), 6);
+    block('Formasi dihapus dari Sheet', groupRows(E.dihapus), 6);
+    block('Peta 13 bidang', E.bidang.map((b) => b.Bidang + ': ' + (b.perubahan || []).join('; ')), 6);
+    block('Data keketatan', E.kekBaru.map((k) => 'Baru: ' + k['Instansi / lingkup'] + (k.Tahun ? ' (' + F.int(num(k.Tahun)) + ')' : '') + ' – ' +
+      (num(k.Pelamar) != null ? F.int(num(k.Pelamar)) + ' pelamar' : 'pelamar belum ada') + (num(k['Pelamar per kursi']) != null ? ', ' + F.dec1(num(k['Pelamar per kursi'])) + ' per kursi' : ''))
+      .concat(E.kekUbah.map((k) => k['Instansi / lingkup'] + ': ' + (k.perubahan || []).join('; '))), 6);
+    if (blocks.children.length) box.appendChild(blocks);
+    if (it.entries.some((e) => e.disusun_ulang)) box.appendChild(el('div', 'k-sub', 'Rincian cek ini disusun ulang dari catatan Riwayat Cek, karena pencatatan otomatis baru dimulai sesudahnya.'));
+
+    const note = it.note || (it.entries.flatMap((e) => (e.catatan || []).map((c) => c.teks)).filter(Boolean).join(' '));
+    if (note) {
+      if (latest) box.appendChild(el('div', 'upd-note', note));
+      else { const d = el('details'); d.appendChild(el('summary', null, 'Catatan cek')); d.appendChild(el('div', 'upd-note', note)); box.appendChild(d); }
+    }
+    return box;
+  }
+
+  function renderUpdates() {
+    const items = timeline();
+    const latestBox = document.getElementById('upd-latest');
+    if (!items.length) { latestBox.replaceChildren(el('div', 'msg', 'Belum ada catatan pembaruan.')); return; }
+    latestBox.replaceChildren(updItem(items[0], true));
+    const older = items.slice(1);
+    document.getElementById('upd-older').hidden = !older.length;
+    document.getElementById('upd-older-n').textContent = F.int(older.length);
+    document.getElementById('upd-list').replaceChildren(...older.map((it) => updItem(it, false)));
+    const cek = state.M.tayang.cek, first = cek.length ? parseT(cek[0].t) : null;
+    document.getElementById('upd-count').textContent = F.int(cek.length) + ' kali cek' + (first ? ' sejak ' + F.dayMon(first) : '');
+    // Baris yang masuk di pembaruan terakhir ditandai "Baru" di tabel.
+    state.newKeys = new Set(items[0].entries.flatMap((e) => (e.formasi_baru || []).map((r) => r.key)));
+    state.newSince = items[0].t;
   }
 
   // ---------- Alat bantu grafik ----------
@@ -366,7 +468,7 @@
   // ---------- Tabel ----------
   function filterRows(rows) {
     const q = state.tq.trim().toLowerCase();
-    return rows.filter((r) => (state.tstatus === 'semua' || stKey(r['Studi Pembangunan?']) === state.tstatus) &&
+    return rows.filter((r) => (state.tstatus === 'semua' || (state.tstatus === 'baru' ? state.newKeys.has(fkey(r)) : stKey(r['Studi Pembangunan?']) === state.tstatus)) &&
       (!state.tinst || r.Instansi === state.tinst) &&
       (!q || Object.keys(r).some((k) => k !== 'Baris' && r[k] != null && String(r[k]).toLowerCase().includes(q))));
   }
@@ -387,7 +489,8 @@
     document.getElementById('cnt-kursi').textContent = F.int(rows.reduce((t, r) => t + (num(r.Kuota) || 0), 0));
     if (!rows.length) {
       const tr = document.createElement('tr'), td = document.createElement('td');
-      td.colSpan = 7; td.className = 'msg'; td.textContent = 'Tidak ada formasi yang cocok dengan filter ini.';
+      td.colSpan = 7; td.className = 'msg';
+      td.textContent = state.tstatus === 'baru' && !state.newKeys.size ? 'Tidak ada formasi baru di pembaruan terakhir.' : 'Tidak ada formasi yang cocok dengan filter ini.';
       tr.appendChild(td); tb.replaceChildren(tr); return;
     }
     const lab = { ya: 'Persis', mirip: 'Mirip', lainnya: 'Lainnya' };
@@ -396,7 +499,9 @@
       const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt == null || txt === '' ? '—' : String(txt); tr.appendChild(c); };
       const k = stKey(r['Studi Pembangunan?']);
       const sc = document.createElement('td'), pill = document.createElement('span');
-      pill.className = 'pill is-' + k; pill.textContent = lab[k]; sc.appendChild(pill); tr.appendChild(sc);
+      pill.className = 'pill is-' + k; pill.textContent = lab[k]; sc.appendChild(pill);
+      if (state.newKeys.has(fkey(r))) { const nb = document.createElement('span'); nb.className = 'pill is-baru'; nb.textContent = 'Baru'; sc.appendChild(nb); }
+      tr.appendChild(sc);
       const q = num(r.Kuota);
       td(r.Instansi, 'mid'); td(r.Jabatan, 'mid'); td(q == null ? null : F.int(q), 'num'); td(r['Gaji/bulan (Rp juta)']);
       td(r['Jurusan terdekat yang tercantum'], 'wide'); td(r.Catatan, 'wide');
@@ -497,7 +602,9 @@
     }
     state.data = data;
     state.M = compute(data);
-    fillText(); fillLists(); fillSelects(); drawCharts(); drawTable();
+    fillText(); fillLists(); fillSelects();
+    try { renderUpdates(); } catch (e) { console.error(e); document.getElementById('upd-latest').replaceChildren(el('div', 'msg', 'Catatan pembaruan gagal ditampilkan.')); }
+    drawCharts(); drawTable();
 
     let lastW = 0, rt = null;
     window.addEventListener('resize', () => {

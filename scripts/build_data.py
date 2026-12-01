@@ -162,6 +162,117 @@ def ringkasan():
     return out, raw.get("revision")
 
 
+MAX_LOG = 80
+
+
+def norm(v):
+    return re.sub(r"\s+", " ", "" if v is None else str(v)).strip().lower()
+
+
+def formasi_key(r):
+    return "|".join(norm(r.get(k)) for k in ("Instansi", "Jabatan", "Catatan"))
+
+
+def status_label(v):
+    s = norm(v)
+    return "Persis" if s == "ya" else "Mirip" if s == "mirip" else "Lainnya"
+
+
+def show(v):
+    if v is None or v == "":
+        return "kosong"
+    if isinstance(v, float) and v.is_integer():
+        return f"{int(v):,}".replace(",", ".")
+    return str(v)
+
+
+def stats(d):
+    """Angka ringkas sebuah snapshot data.json."""
+    rows = d.get("formasi") or []
+    def pick(status):
+        sel = [r for r in rows if norm(r.get("Studi Pembangunan?")) == status]
+        return len(sel), sum((r.get("Kuota") or 0) for r in sel)
+    fp, kp = pick("ya")
+    fm, km = pick("mirip")
+    cek = sorted((r for r in d.get("riwayat") or [] if r.get("Tanggal cek")), key=lambda r: r["Tanggal cek"])
+    last = next((r for r in reversed(cek) if r.get("Kebutuhan sudah tayang") is not None), None)
+    return {
+        "formasi_persis": fp, "kursi_persis": kp, "formasi_mirip": fm, "kursi_mirip": km,
+        "instansi": last.get("Instansi sudah tayang") if last else None,
+        "kebutuhan": last.get("Kebutuhan sudah tayang") if last else None,
+        "baris_formasi": len(rows),
+    }
+
+
+def diff_entry(old, new):
+    """Satu catatan pembaruan, atau None kalau tidak ada yang berubah / belum ada data pembanding."""
+    if not old.get("formasi"):
+        return None
+    brief = lambda r: {"key": formasi_key(r), "Instansi": r.get("Instansi"), "Jabatan": r.get("Jabatan"),
+                       "Kuota": r.get("Kuota"), "Status": status_label(r.get("Studi Pembangunan?")), "Catatan": r.get("Catatan")}
+
+    o_rows = {formasi_key(r): r for r in old.get("formasi") or []}
+    n_rows = {formasi_key(r): r for r in new.get("formasi") or []}
+    baru = [brief(n_rows[k]) for k in n_rows if k not in o_rows]
+    dihapus = [brief(o_rows[k]) for k in o_rows if k not in n_rows]
+    berubah = []
+    for k in n_rows.keys() & o_rows.keys():
+        a, b = o_rows[k], n_rows[k]
+        ch = []
+        for col, label in (("Kuota", "Kursi"), ("Studi Pembangunan?", "Kecocokan"), ("Gaji/bulan (Rp juta)", "Gaji"),
+                           ("Jurusan terdekat yang tercantum", "Jurusan")):
+            if norm(a.get(col)) != norm(b.get(col)):
+                va, vb = a.get(col), b.get(col)
+                if col == "Studi Pembangunan?":
+                    va, vb = status_label(va), status_label(vb)
+                ch.append(f"{label}: {show(va)} → {show(vb)}")
+        if ch:
+            item = brief(b)
+            item["perubahan"] = ch
+            berubah.append(item)
+
+    o_bid = {norm(r.get("Bidang")): r for r in old.get("bidang") or []}
+    bidang = []
+    for r in new.get("bidang") or []:
+        a = o_bid.get(norm(r.get("Bidang")))
+        if not a or norm(r.get("Bidang")) == "total":
+            continue
+        ch = [f"{label}: {show(a.get(col))} → {show(r.get(col))}"
+              for col, label in (("S-1 Studi Pembangunan?", "Status"), ("Peluang buat kamu", "Peluang"), ("Kuota 2026", "Kuota"))
+              if norm(a.get(col)) != norm(r.get(col))]
+        if ch:
+            bidang.append({"Bidang": r.get("Bidang"), "perubahan": ch})
+
+    kkey = lambda r: norm(r.get("Instansi / lingkup")) + "|" + norm(r.get("Tahun"))
+    o_kek = {kkey(r): r for r in old.get("keketatan") or []}
+    kek_baru, kek_berubah = [], []
+    for r in new.get("keketatan") or []:
+        item = {"Instansi / lingkup": r.get("Instansi / lingkup"), "Tahun": r.get("Tahun"),
+                "Pelamar": r.get("Pelamar"), "Pelamar per kursi": r.get("Pelamar per kursi")}
+        a = o_kek.get(kkey(r))
+        if a is None:
+            kek_baru.append(item)
+        elif norm(a.get("Pelamar")) != norm(r.get("Pelamar")) or norm(a.get("Formasi")) != norm(r.get("Formasi")):
+            item["perubahan"] = [f"Pelamar: {show(a.get('Pelamar'))} → {show(r.get('Pelamar'))}"]
+            kek_berubah.append(item)
+
+    o_cek = {r.get("Tanggal cek") for r in old.get("riwayat") or []}
+    catatan = [{"cek": r.get("Tanggal cek"), "teks": r.get("Yang berubah")}
+               for r in new.get("riwayat") or [] if r.get("Tanggal cek") and r.get("Tanggal cek") not in o_cek]
+
+    s_old, s_new = stats(old), stats(new)
+    ringkas = {k: [s_old[k], s_new[k]] for k in s_new if s_old[k] != s_new[k]}
+
+    if not (baru or dihapus or berubah or bidang or kek_baru or kek_berubah or catatan or ringkas):
+        return None
+    cek = sorted((r.get("Tanggal cek") for r in new.get("riwayat") or [] if r.get("Tanggal cek")))
+    return {
+        "waktu": new["generated_at"], "cek": cek[-1] if cek else None, "ringkas": ringkas,
+        "formasi_baru": baru, "formasi_berubah": berubah, "formasi_dihapus": dihapus,
+        "bidang_berubah": bidang, "keketatan_baru": kek_baru, "keketatan_berubah": kek_berubah, "catatan": catatan,
+    }
+
+
 def main():
     old = {}
     if OUT.exists():
@@ -203,6 +314,18 @@ def main():
     if ok == 0 and not old:
         print("GAGAL: tidak ada bagian yang bisa dibaca", file=sys.stderr)
         sys.exit(1)
+
+    # Catatan pembaruan: apa saja yang berubah dibanding data.json sebelumnya.
+    log = list(old.get("pembaruan") or [])
+    entry = diff_entry(old, data)
+    if entry:
+        log.append(entry)
+        print(f"Pembaruan dicatat: formasi baru {len(entry['formasi_baru'])}, berubah {len(entry['formasi_berubah'])}, "
+              f"dihapus {len(entry['formasi_dihapus'])}, bidang {len(entry['bidang_berubah'])}, "
+              f"keketatan baru {len(entry['keketatan_baru'])}, cek baru {len(entry['catatan'])}")
+    else:
+        print("Tidak ada perubahan dibanding data sebelumnya; catatan pembaruan tidak ditambah.")
+    data["pembaruan"] = log[-MAX_LOG:]
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

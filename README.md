@@ -24,6 +24,10 @@ Sheet CPNS (Claude Sheets)  ──17.15 WIB──▶  raw/*.json  ──scripts/
 
 2. `python3 scripts/build_data.py` mengubahnya jadi `data/data.json`. Kalau satu bagian rusak atau kolomnya berubah,
    bagian itu memakai data sebelumnya dan peringatannya tampil di halaman (website tidak pernah kosong).
+   Skrip yang sama membandingkan data baru dengan `data/data.json` sebelumnya dan menambah satu catatan di
+   `pembaruan` (formasi baru/berubah/dihapus, perubahan Peta 13 bidang, data keketatan baru, catatan Riwayat Cek).
+   Catatan ini yang tampil di bagian "Yang baru di tiap pembaruan" dan menandai baris "Baru" di tabel.
+   Kalau tidak ada yang berubah, tidak ada catatan yang ditambah.
 3. Commit dan push ke `main`; GitHub Pages menerbitkan ulang dalam 1–2 menit.
 
 ## Update manual

@@ -66,6 +66,13 @@
   </div>
 </section>
 
+<section class="card" id="pembaruan">
+  <div class="sec-h"><h2>Yang baru di tiap pembaruan</h2><span class="count" id="upd-count">—</span></div>
+  <p class="note">Data apa saja yang masuk setiap kali Sheet dicek, dibandingkan dengan cek sebelumnya.</p>
+  <div class="upd" id="upd-latest"><div class="msg">Memuat…</div></div>
+  <details class="inline" id="upd-older" hidden><summary>Pembaruan sebelumnya (<span id="upd-older-n">0</span>)</summary><div class="upd-list" id="upd-list"></div></details>
+</section>
+
 <div class="grid2">
   <section class="card" id="temuan">
     <div class="sec-h"><h2>Temuan utama</h2></div>
@@ -121,7 +128,7 @@
   <div class="sec-h"><h2>Semua formasi yang tercatat</h2><span class="count"><span id="cnt-rows">—</span> dari <span id="cnt-all">—</span> baris · <span id="cnt-kursi">—</span> kursi</span></div>
   <div class="controls">
     <input type="search" class="input" id="tbl-q" placeholder="Cari provinsi, jabatan, jurusan…" aria-label="Cari formasi">
-    <div class="seg" data-seg="tstatus" role="group" aria-label="Kecocokan prodi"><button type="button" data-v="semua" aria-pressed="true">Semua</button><button type="button" data-v="ya" aria-pressed="false">Persis</button><button type="button" data-v="mirip" aria-pressed="false">Mirip</button><button type="button" data-v="lainnya" aria-pressed="false">Lainnya</button></div>
+    <div class="seg" data-seg="tstatus" role="group" aria-label="Kecocokan prodi"><button type="button" data-v="semua" aria-pressed="true">Semua</button><button type="button" data-v="ya" aria-pressed="false">Persis</button><button type="button" data-v="mirip" aria-pressed="false">Mirip</button><button type="button" data-v="lainnya" aria-pressed="false">Lainnya</button><button type="button" data-v="baru" aria-pressed="false">Baru</button></div>
     <select class="select" id="sel-inst" aria-label="Instansi"><option value="">Semua instansi</option></select>
   </div>
   <div class="tablewrap">

@@ -22,6 +22,7 @@
 
   /* Seri grafik */
   --s-umum: #1D4ED8;  --s-lulusan: #0D9488;  --s-papua: #D97706;
+  --i1: #1D4ED8; --i2: #DB2777; --i3: #7C3AED; --i4: #0D9488; --i-other: #71717A;
   --k-historis: #64748B; --k-perkiraan: #1D4ED8; --k-sementara: #EA580C;
   --grid: #E4E4E7;
   --axis: #A1A1AA;
@@ -46,6 +47,7 @@
     --up: #34D399; --up-bg: rgba(16, 185, 129, .12); --down: #F87171; --down-bg: rgba(239, 68, 68, .12);
     --warn-bg: rgba(245, 158, 11, .10); --warn-border: #B45309;
     --s-umum: #3B82F6; --s-lulusan: #2DD4BF; --s-papua: #F59E0B;
+    --i1: #3B82F6; --i2: #DB2777; --i3: #8B5CF6; --i4: #0D9488; --i-other: #71717A;
     --k-historis: #94A3B8; --k-perkiraan: #3B82F6; --k-sementara: #FB923C;
     --grid: #27272A; --axis: #52525B; --track: #18181B;
     --pop-shadow: 0 4px 16px rgba(0, 0, 0, .5);
@@ -60,6 +62,7 @@
   --up: #34D399; --up-bg: rgba(16, 185, 129, .12); --down: #F87171; --down-bg: rgba(239, 68, 68, .12);
   --warn-bg: rgba(245, 158, 11, .10); --warn-border: #B45309;
   --s-umum: #3B82F6; --s-lulusan: #2DD4BF; --s-papua: #F59E0B;
+  --i1: #3B82F6; --i2: #DB2777; --i3: #8B5CF6; --i4: #0D9488; --i-other: #71717A;
   --k-historis: #94A3B8; --k-perkiraan: #3B82F6; --k-sementara: #FB923C;
   --grid: #27272A; --axis: #52525B; --track: #18181B;
   --pop-shadow: 0 4px 16px rgba(0, 0, 0, .5);
@@ -162,8 +165,9 @@ h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-areas:
     "l l l l l l l b b b b b"
-    "p p p p p p d d d d d d"
-    "r r r r r r r k k k k k"
+    "p p p p p p p d d d d d"
+    "p p p p p p p r r r r r"
+    "k k k k k k k k k k k k"
     "x x x x x x x x x x x x";
 }
 .col-left { grid-area: l; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -231,6 +235,9 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.legend i.hatch { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--muted); }
+.note-mirip { color: var(--mirip-text); font-weight: 600; }
+.prov-out { margin: 10px 0 0; }
 .chart { position: relative; width: 100%; }
 .chart svg { display: block; overflow: visible; font-family: var(--sans); }
 .chart.loading { border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-2), var(--surface), var(--surface-2)); background-size: 200% 100%; }

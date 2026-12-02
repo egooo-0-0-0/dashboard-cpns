@@ -95,7 +95,7 @@
         <dt>Formasi</dt>
         <dd><b><span class="num" data-k="kpi.formasi_persis">—</span> formasi, <span class="num" data-k="kpi.kursi_persis">—</span> kursi</b> mencantumkan persis S-1 Studi Pembangunan, di <span class="num" data-k="kpi.instansi_persis">—</span> instansi. Terbesar: <span data-k="kpi.top_jabatan" data-fmt="text">—</span> di <span data-k="kpi.top_instansi" data-fmt="text">—</span> (<span class="num" data-k="kpi.top_kursi">—</span> kursi).</dd>
         <dt>Lokasi</dt>
-        <dd>Kursi terbanyak ada di <b data-k="prov.teratas" data-fmt="text">—</b> (<span class="num" data-k="prov.teratas_kursi">—</span> kursi). <span data-k="prov.provinsi" data-fmt="text">—</span> punya <b><span class="num" data-k="prov.total">—</span> kursi</b>, peringkat <span class="num" data-k="prov.peringkat">—</span> dari <span class="num" data-k="prov.jumlah">—</span> provinsi: <span class="num" data-k="prov.umum">—</span> umum dan <span class="num" data-k="prov.lulusan">—</span> lulusan terbaik.</dd>
+        <dd id="f-lokasi">—</dd>
         <dt>Penayangan</dt>
         <dd>Rincian yang sudah tayang mencakup <b class="num" data-k="tayang.persen_tayang" data-fmt="pct1">—</b> dari <span class="num" data-k="tayang.total_kuota">—</span> kebutuhan nasional, <span class="delta" data-k="tayang.delta_kebutuhan" data-fmt="signed">—</span> kebutuhan dibanding cek <span data-k="tayang.prev_cek" data-fmt="dayMon">—</span>.</dd>
         <dt class="f-belum">Belum tayang</dt>
@@ -131,10 +131,14 @@
   </section>
 
   <section class="card area-prov" id="provinsi" aria-labelledby="h-prov">
-    <div class="card-head"><h2 id="h-prov">Kursi per provinsi</h2><select class="select" id="sel-prov" aria-label="Sorot provinsi"></select></div>
-    <p class="card-note">Formasi persis di Kemendukbangga/BKKBN, dipecah per jalur. Klik batang untuk menyorot provinsi.</p>
-    <div class="legend"><span><i style="background:var(--s-umum)"></i>Umum</span><span><i style="background:var(--s-lulusan)"></i>Lulusan terbaik</span><span><i style="background:var(--s-papua)"></i>Putra/putri Papua</span></div>
+    <div class="card-head"><h2 id="h-prov">Kursi per provinsi</h2>
+      <div class="seg" data-seg="provmode" role="group" aria-label="Jenis formasi"><button type="button" data-v="semua" aria-pressed="true">Persis + mirip</button><button type="button" data-v="ya" aria-pressed="false">Persis saja</button></div>
+    </div>
+    <p class="card-note">Warna menunjukkan instansi. Batang polos = formasi persis S-1 Studi Pembangunan; batang bergaris = prodi mirip, <b class="note-mirip">cek dulu di SSCASN</b>. Klik batang atau pilih provinsi untuk menyorotnya.</p>
+    <div class="controls"><select class="select" id="sel-prov" aria-label="Sorot provinsi"></select></div>
+    <div class="legend" id="lg-prov"></div>
     <div class="chart loading" id="ch-prov" style="min-height:500px"></div>
+    <p class="card-note prov-out" id="prov-out" hidden></p>
   </section>
 
   <section class="card area-bidang" id="bidang" aria-labelledby="h-bidang">

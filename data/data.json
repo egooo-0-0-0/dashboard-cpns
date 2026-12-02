@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T18:50:05",
+ "generated_at": "2026-12-02T13:57:26",
  "sheet_url": "https://claude.ai/artifact/X7isNtCiockd4ayLqdnhnJ",
  "warnings": [],
  "formasi": [
@@ -662,6 +662,536 @@
    "Jurusan terdekat yang tercantum": "S-1 Ilmu Ekonomi dan Studi Pembangunan; S-1 Ilmu Ekonomi Studi Pembangunan; S-1 Ekonomi Studi Pembangunan",
    "Gaji/bulan (Rp juta)": "6,77–11,24",
    "Catatan": "DJSPSK · Lulusan Terbaik · usia 18–28"
+  },
+  {
+   "Baris": 70,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Ya",
+   "Jurusan terdekat yang tercantum": "S-1 Studi Pembangunan (5 prodi: Akuntansi, Ekonomi Keuangan Negara, Manajemen, Administrasi Keuangan, Studi Pembangunan)",
+   "Gaji/bulan (Rp juta)": "6,33–8,73",
+   "Catatan": "Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan · Umum · Subbagian Umum; S-1; disabilitas dapat melamar; portal tidak mencantumkan syarat IPK minimum/TOEFL"
+  },
+  {
+   "Baris": 71,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Ya",
+   "Jurusan terdekat yang tercantum": "S-1 Studi Pembangunan (di antara 12 prodi, mis. Administrasi Publik, Hubungan Internasional, Statistika)",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan · Umum · D-IV/S-1; disabilitas dapat melamar; portal tidak mencantumkan syarat IPK minimum/TOEFL"
+  },
+  {
+   "Baris": 72,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 4.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (dan 22 prodi lain, mis. Ilmu Ekonomi, Administrasi Negara)",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Sekretariat Jenderal – Biro Keuangan dan BMN · Umum · D-IV/S-1; disabilitas dapat melamar"
+  },
+  {
+   "Baris": 73,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 4.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Sekretariat Jenderal – Biro Keuangan dan BMN – Bagian Pengelolaan BMN · Umum · D-IV/S-1; disabilitas dapat melamar"
+  },
+  {
+   "Baris": 74,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Sekretariat Jenderal – Biro Keuangan dan BMN – Bagian Pengelolaan BMN · Penyandang Disabilitas · D-IV/S-1"
+  },
+  {
+   "Baris": 75,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 4.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ilmu Ekonomi dan Studi Pembangunan (dan 14 prodi lain)",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Balai Guru dan Tenaga Kependidikan Prov. DKI Jakarta · Umum · S-1; disabilitas dapat melamar"
+  },
+  {
+   "Baris": 76,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ilmu Ekonomi dan Studi Pembangunan (dan 41 prodi lain)",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Balai Penjaminan Mutu Pendidikan Prov. Kalimantan Utara · Umum · D-IV/S-1; disabilitas dapat melamar"
+  },
+  {
+   "Baris": 77,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "D-IV Ilmu Ekonomi dan Studi Pembangunan; S-1 Ilmu Ekonomi dan Studi Pembangunan; S-1 Ekonomi dan Studi Pembangunan (dan 34 prodi lain)",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Balai Besar Penjaminan Mutu Pendidikan Prov. Sumatera Barat · Umum · D-IV/S-1; disabilitas dapat melamar"
+  },
+  {
+   "Baris": 78,
+   "Instansi": "Kemendikdasmen",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ilmu Ekonomi dan Studi Pembangunan (dan 16 prodi lain)",
+   "Gaji/bulan (Rp juta)": "6,33–7,70",
+   "Catatan": "Kantor Guru dan Tenaga Kependidikan Prov. Bengkulu · Umum · S-1; disabilitas dapat melamar"
+  },
+  {
+   "Baris": 79,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Aceh · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 80,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Bangka Belitung · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 81,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Jawa Barat · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 82,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Nusa Tenggara Timur · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 83,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sulawesi Tenggara · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 84,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Kalimantan Selatan · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 85,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sulawesi Barat · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 86,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sulawesi Utara · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 87,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sulawesi Selatan · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 88,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Bengkulu · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 89,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Gorontalo · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 90,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Jambi · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 91,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Kalimantan Utara · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 92,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. DKI Jakarta · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 93,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Maluku Utara · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 94,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Maluku · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 95,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Kepulauan Riau · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 96,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Bali · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 97,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Nusa Tenggara Barat · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 98,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. DI Yogyakarta · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 99,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Kalimantan Timur · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 100,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Jawa Timur · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 101,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Kalimantan Tengah · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 102,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Kalimantan Barat · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 103,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sumatera Utara · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 104,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Riau · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 105,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sumatera Selatan · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 106,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sulawesi Tengah · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 107,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Banten · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 108,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Sumatera Barat · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 109,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Jawa Tengah · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 110,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 3.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Lampung · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 111,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Barat · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 112,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Selatan · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 113,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Tengah · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 114,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 115,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Barat Daya · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 116,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Pegunungan · Umum · D-IV/S-1"
+  },
+  {
+   "Baris": 117,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Pegunungan · Putra/putri Papua · D-IV/S-1"
+  },
+  {
+   "Baris": 118,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Tengah · Putra/putri Papua · D-IV/S-1"
+  },
+  {
+   "Baris": 119,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Selatan · Putra/putri Papua · D-IV/S-1"
+  },
+  {
+   "Baris": 120,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua · Putra/putri Papua · D-IV/S-1"
+  },
+  {
+   "Baris": 121,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Barat · Putra/putri Papua · D-IV/S-1"
+  },
+  {
+   "Baris": 122,
+   "Instansi": "BGN",
+   "Jabatan": "Penelaah Teknis Kebijakan",
+   "Kuota": 1.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ekonomi dan Studi Pembangunan (di antara 22 prodi D-IV/S-1)",
+   "Gaji/bulan (Rp juta)": "6,36–7,70",
+   "Catatan": "KPPG Kelas I Prov. Papua Barat Daya · Putra/putri Papua · D-IV/S-1"
   }
  ],
  "riwayat": [
@@ -720,6 +1250,14 @@
    "Kebutuhan sudah tayang": 129311.0,
    "Formasi S-1 Studi Pembangunan": 41.0,
    "Yang berubah": "Aturan jurusan diperluas atas permintaan Ego: prodi yang namanya memuat \"Studi Pembangunan\" kini dihitung sebagai prioritas kedua (di bawah yang persis S-1/D-IV Studi Pembangunan). Data portal masih per 1 Des 08.07 WIB. Filter D-IV Studi Pembangunan = 41 formasi yang sama dengan S-1. Prioritas kedua: 12 formasi, 1.106 kursi: Kemenkeu Penelaah Teknis Kebijakan 11 formasi/56 kursi (S-1 Ilmu Ekonomi dan Studi Pembangunan, S-1 Ilmu Ekonomi Studi Pembangunan, S-1 Ekonomi Studi Pembangunan) dan BPKP Auditor Ahli Pertama 1 formasi/1.050 kursi (D-IV Ilmu Ekonomi dan Studi Pembangunan). Peta: Penerimaan & Pengawasan Keuangan dan Audit Internal jadi Mirip/Pantau."
+  },
+  {
+   "Baris": 9,
+   "Tanggal cek": "2026-12-02T13:47:00",
+   "Instansi sudah tayang": 22.0,
+   "Kebutuhan sudah tayang": 132498.0,
+   "Formasi S-1 Studi Pembangunan": 43.0,
+   "Yang berubah": "Data portal per 2 Des 13.33 WIB: 22 instansi (dari 21), 21.429 formasi jabatan (dari 20.200), 132.498 kebutuhan (dari 129.311). Instansi baru: Kemendikdasmen (1.229 formasi jabatan, 3.187 kebutuhan; terbanyak Pengolah Data dan Informasi 645, Penelaah Teknis Kebijakan 339). FORMASI BARU S-1 Studi Pembangunan: 2 formasi/2 kursi Kemendikdasmen di Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan (Analis Pengelolaan Keuangan APBN Ahli Pertama 1, Penelaah Teknis Kebijakan 1), jadi prioritas utama 43 formasi/442 kursi (dari 41/440). Filter D-IV Studi Pembangunan tetap 41. Prioritas kedua 12 → 63 formasi (1.106 → 1.240 kursi): Kemendikdasmen Penelaah Teknis Kebijakan 7 formasi/20 kursi (baru tayang) dan BGN Penelaah Teknis Kebijakan 44 formasi/114 kursi di 38 provinsi (prodi S-1 Ekonomi dan Studi Pembangunan; BGN tayang sejak 29 Nov, varian prodi ini baru ikut dicek hari ini). Peta: Guru & Tenaga Kependidikan jadi Ya/Prioritas pantau; Pelayanan Pemenuhan Gizi jadi Mirip/Pantau. Belum ada angka pelamar BKN yang lebih baru dari 297.061 (1 Des), jadi Acuan Keketatan tidak diubah. SSCASN tidak menampilkan angka."
   }
  ],
  "bidang": [
@@ -763,13 +1301,13 @@
    "Baris": 7,
    "Bidang": "Pelayanan Pemenuhan Gizi",
    "Kuota 2026": 1618.0,
-   "S-1 Studi Pembangunan?": "Tidak",
-   "Peluang buat kamu": "Tidak bisa",
+   "S-1 Studi Pembangunan?": "Mirip",
+   "Peluang buat kamu": "Pantau",
    "Keketatan acuan (pelamar/kursi)": 19.473943863111156,
    "Tingkat keketatan": "Sedang",
    "Instansi": "Badan Gizi Nasional",
    "Dasar acuan": "Perkiraan nasional 2026",
-   "Catatan": "Sudah tayang 29 Nov: BGN 552 formasi jabatan, 1.618 kebutuhan (= seluruh kuota bidang). Filter S-1 Studi Pembangunan: 0. Perencana Ahli Pertama (60) menerima S-1 Perencanaan Pembangunan, Adm. Negara/Publik, Ilmu Ekonomi, Akuntansi, Manajemen, Statistika. Tidak ada jalur semua jurusan (beda dengan PPPK BGN 2025)"
+   "Catatan": "Sudah tayang 29 Nov: BGN 552 formasi jabatan, 1.618 kebutuhan (= seluruh kuota bidang). Filter S-1 Studi Pembangunan: 0. Prioritas kedua (terdeteksi 2 Des lewat filter S-1 Ekonomi dan Studi Pembangunan): Penelaah Teknis Kebijakan 44 formasi, 114 kursi di KPPG Kelas I 38 provinsi (3 kursi per provinsi; 2 kursi di 6 provinsi Papua, ditambah 6 formasi putra/putri Papua 1 kursi). Perencana Ahli Pertama (60) menerima S-1 Perencanaan Pembangunan, Adm. Negara/Publik, Ilmu Ekonomi, Akuntansi, Manajemen, Statistika. Tidak ada jalur semua jurusan (beda dengan PPPK BGN 2025)"
   },
   {
    "Baris": 8,
@@ -799,13 +1337,13 @@
    "Baris": 10,
    "Bidang": "Guru & Tenaga Kependidikan",
    "Kuota 2026": 3621.0,
-   "S-1 Studi Pembangunan?": "Belum tayang",
-   "Peluang buat kamu": "Kecil",
+   "S-1 Studi Pembangunan?": "Ya",
+   "Peluang buat kamu": "Prioritas pantau",
    "Keketatan acuan (pelamar/kursi)": 19.473943863111156,
    "Tingkat keketatan": "Sedang",
    "Instansi": "Kemendikdasmen (SNT: 1.154 guru, 306 tendik)",
    "Dasar acuan": "Perkiraan nasional 2026",
-   "Catatan": "Guru wajib lulus PPG; cek 306 formasi tendik. Data pelamar BKN 1 Des sudah memuat Kemendikdasmen (475 pelamar), tapi rinciannya belum ada di portal per 08.07 WIB"
+   "Catatan": "Kemendikdasmen tayang 2 Des (portal per 13.33 WIB): 1.229 formasi jabatan, 3.187 kebutuhan (terbanyak Pengolah Data dan Informasi 645, Penelaah Teknis Kebijakan 339). Prioritas utama: 2 formasi/2 kursi mencantumkan S-1 Studi Pembangunan, keduanya di Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan (Analis Pengelolaan Keuangan APBN Ahli Pertama 1, Penelaah Teknis Kebijakan 1). Prioritas kedua: Penelaah Teknis Kebijakan 7 formasi/20 kursi (S-1 Ilmu Ekonomi dan Studi Pembangunan atau S-1 Ekonomi dan Studi Pembangunan). Kemendikdasmen 3.187 + guru & tendik SMA Unggul Garuda Kemdiktisaintek 434 = 3.621, sama dengan kuota bidang. Guru wajib lulus PPG"
   },
   {
    "Baris": 11,
@@ -1053,7 +1591,7 @@
   {
    "Baris": 2,
    "Item": "Dicek",
-   "Nilai": "1 Des 2026, 17.05 WIB"
+   "Nilai": "2 Des 2026, 13.47 WIB"
   },
   {
    "Baris": 4,
@@ -1063,27 +1601,27 @@
   {
    "Baris": 5,
    "Item": "Kebutuhan yang rinciannya sudah tayang",
-   "Nilai": 129311.0
+   "Nilai": 132498.0
   },
   {
    "Baris": 6,
    "Item": "Persen sudah tayang",
-   "Nilai": 0.8393983849609223
+   "Nilai": 0.8600862046581673
   },
   {
    "Baris": 7,
    "Item": "Formasi jabatan yang sudah tayang",
-   "Nilai": "20.200 formasi di 21 instansi"
+   "Nilai": "21.429 formasi di 22 instansi"
   },
   {
    "Baris": 8,
    "Item": "Prioritas utama: formasi yang mencantumkan persis S-1/D-IV Studi Pembangunan",
-   "Nilai": 41.0
+   "Nilai": 43.0
   },
   {
    "Baris": 9,
    "Item": "Prioritas kedua: formasi yang nama prodinya memuat \"Studi Pembangunan\"",
-   "Nilai": 12.0
+   "Nilai": 63.0
   },
   {
    "Baris": 10,
@@ -1136,7 +1674,7 @@
    "Nilai": "sscasn.bkn.go.id → Daftar Formasi → CPNS → pendidikan S-1 → jurusan STUDI PEMBANGUNAN. Ulangi tiap 1–2 hari sampai 9 Des"
   }
  ],
- "sheet_revision": 14,
+ "sheet_revision": 15,
  "pembaruan": [
   {
    "waktu": "2026-12-01T17:05:00",
@@ -1611,6 +2149,492 @@
    "keketatan_baru": [],
    "keketatan_berubah": [],
    "catatan": []
+  },
+  {
+   "waktu": "2026-12-02T13:57:26",
+   "cek": "2026-12-02T13:47:00",
+   "ringkas": {
+    "formasi_persis": [
+     41,
+     43
+    ],
+    "kursi_persis": [
+     440.0,
+     442.0
+    ],
+    "formasi_mirip": [
+     12,
+     63
+    ],
+    "kursi_mirip": [
+     1106.0,
+     1240.0
+    ],
+    "instansi": [
+     21.0,
+     22.0
+    ],
+    "kebutuhan": [
+     129311.0,
+     132498.0
+    ],
+    "baris_formasi": [
+     66,
+     119
+    ]
+   },
+   "formasi_baru": [
+    {
+     "key": "kemendikdasmen|analis pengelolaan keuangan apbn ahli pertama|balai penjaminan mutu pendidikan prov. sumatera selatan · umum · subbagian umum; s-1; disabilitas dapat melamar; portal tidak mencantumkan syarat ipk minimum/toefl",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+     "Kuota": 1.0,
+     "Status": "Persis",
+     "Catatan": "Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan · Umum · Subbagian Umum; S-1; disabilitas dapat melamar; portal tidak mencantumkan syarat IPK minimum/TOEFL"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|balai penjaminan mutu pendidikan prov. sumatera selatan · umum · d-iv/s-1; disabilitas dapat melamar; portal tidak mencantumkan syarat ipk minimum/toefl",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Persis",
+     "Catatan": "Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan · Umum · D-IV/S-1; disabilitas dapat melamar; portal tidak mencantumkan syarat IPK minimum/TOEFL"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|sekretariat jenderal – biro keuangan dan bmn · umum · d-iv/s-1; disabilitas dapat melamar",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 4.0,
+     "Status": "Mirip",
+     "Catatan": "Sekretariat Jenderal – Biro Keuangan dan BMN · Umum · D-IV/S-1; disabilitas dapat melamar"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|sekretariat jenderal – biro keuangan dan bmn – bagian pengelolaan bmn · umum · d-iv/s-1; disabilitas dapat melamar",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 4.0,
+     "Status": "Mirip",
+     "Catatan": "Sekretariat Jenderal – Biro Keuangan dan BMN – Bagian Pengelolaan BMN · Umum · D-IV/S-1; disabilitas dapat melamar"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|sekretariat jenderal – biro keuangan dan bmn – bagian pengelolaan bmn · penyandang disabilitas · d-iv/s-1",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "Sekretariat Jenderal – Biro Keuangan dan BMN – Bagian Pengelolaan BMN · Penyandang Disabilitas · D-IV/S-1"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|balai guru dan tenaga kependidikan prov. dki jakarta · umum · s-1; disabilitas dapat melamar",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 4.0,
+     "Status": "Mirip",
+     "Catatan": "Balai Guru dan Tenaga Kependidikan Prov. DKI Jakarta · Umum · S-1; disabilitas dapat melamar"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|balai penjaminan mutu pendidikan prov. kalimantan utara · umum · d-iv/s-1; disabilitas dapat melamar",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "Balai Penjaminan Mutu Pendidikan Prov. Kalimantan Utara · Umum · D-IV/S-1; disabilitas dapat melamar"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|balai besar penjaminan mutu pendidikan prov. sumatera barat · umum · d-iv/s-1; disabilitas dapat melamar",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "Balai Besar Penjaminan Mutu Pendidikan Prov. Sumatera Barat · Umum · D-IV/S-1; disabilitas dapat melamar"
+    },
+    {
+     "key": "kemendikdasmen|penelaah teknis kebijakan|kantor guru dan tenaga kependidikan prov. bengkulu · umum · s-1; disabilitas dapat melamar",
+     "Instansi": "Kemendikdasmen",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "Kantor Guru dan Tenaga Kependidikan Prov. Bengkulu · Umum · S-1; disabilitas dapat melamar"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. aceh · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Aceh · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. bangka belitung · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Bangka Belitung · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. jawa barat · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Jawa Barat · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. nusa tenggara timur · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Nusa Tenggara Timur · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sulawesi tenggara · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sulawesi Tenggara · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. kalimantan selatan · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Kalimantan Selatan · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sulawesi barat · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sulawesi Barat · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sulawesi utara · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sulawesi Utara · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sulawesi selatan · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sulawesi Selatan · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. bengkulu · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Bengkulu · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. gorontalo · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Gorontalo · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. jambi · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Jambi · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. kalimantan utara · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Kalimantan Utara · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. dki jakarta · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. DKI Jakarta · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. maluku utara · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Maluku Utara · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. maluku · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Maluku · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. kepulauan riau · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Kepulauan Riau · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. bali · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Bali · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. nusa tenggara barat · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Nusa Tenggara Barat · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. di yogyakarta · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. DI Yogyakarta · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. kalimantan timur · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Kalimantan Timur · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. jawa timur · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Jawa Timur · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. kalimantan tengah · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Kalimantan Tengah · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. kalimantan barat · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Kalimantan Barat · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sumatera utara · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sumatera Utara · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. riau · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Riau · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sumatera selatan · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sumatera Selatan · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sulawesi tengah · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sulawesi Tengah · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. banten · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Banten · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. sumatera barat · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Sumatera Barat · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. jawa tengah · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Jawa Tengah · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. lampung · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 3.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Lampung · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua barat · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Barat · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua selatan · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Selatan · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua tengah · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Tengah · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua barat daya · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Barat Daya · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua pegunungan · umum · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Pegunungan · Umum · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua pegunungan · putra/putri papua · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Pegunungan · Putra/putri Papua · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua tengah · putra/putri papua · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Tengah · Putra/putri Papua · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua selatan · putra/putri papua · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Selatan · Putra/putri Papua · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua · putra/putri papua · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua · Putra/putri Papua · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua barat · putra/putri papua · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Barat · Putra/putri Papua · D-IV/S-1"
+    },
+    {
+     "key": "bgn|penelaah teknis kebijakan|kppg kelas i prov. papua barat daya · putra/putri papua · d-iv/s-1",
+     "Instansi": "BGN",
+     "Jabatan": "Penelaah Teknis Kebijakan",
+     "Kuota": 1.0,
+     "Status": "Mirip",
+     "Catatan": "KPPG Kelas I Prov. Papua Barat Daya · Putra/putri Papua · D-IV/S-1"
+    }
+   ],
+   "formasi_berubah": [],
+   "formasi_dihapus": [],
+   "bidang_berubah": [
+    {
+     "Bidang": "Pelayanan Pemenuhan Gizi",
+     "perubahan": [
+      "Status: Tidak → Mirip",
+      "Peluang: Tidak bisa → Pantau"
+     ]
+    },
+    {
+     "Bidang": "Guru & Tenaga Kependidikan",
+     "perubahan": [
+      "Status: Belum tayang → Ya",
+      "Peluang: Kecil → Prioritas pantau"
+     ]
+    }
+   ],
+   "keketatan_baru": [],
+   "keketatan_berubah": [],
+   "catatan": [
+    {
+     "cek": "2026-12-02T13:47:00",
+     "teks": "Data portal per 2 Des 13.33 WIB: 22 instansi (dari 21), 21.429 formasi jabatan (dari 20.200), 132.498 kebutuhan (dari 129.311). Instansi baru: Kemendikdasmen (1.229 formasi jabatan, 3.187 kebutuhan; terbanyak Pengolah Data dan Informasi 645, Penelaah Teknis Kebijakan 339). FORMASI BARU S-1 Studi Pembangunan: 2 formasi/2 kursi Kemendikdasmen di Balai Penjaminan Mutu Pendidikan Prov. Sumatera Selatan (Analis Pengelolaan Keuangan APBN Ahli Pertama 1, Penelaah Teknis Kebijakan 1), jadi prioritas utama 43 formasi/442 kursi (dari 41/440). Filter D-IV Studi Pembangunan tetap 41. Prioritas kedua 12 → 63 formasi (1.106 → 1.240 kursi): Kemendikdasmen Penelaah Teknis Kebijakan 7 formasi/20 kursi (baru tayang) dan BGN Penelaah Teknis Kebijakan 44 formasi/114 kursi di 38 provinsi (prodi S-1 Ekonomi dan Studi Pembangunan; BGN tayang sejak 29 Nov, varian prodi ini baru ikut dicek hari ini). Peta: Guru & Tenaga Kependidikan jadi Ya/Prioritas pantau; Pelayanan Pemenuhan Gizi jadi Mirip/Pantau. Belum ada angka pelamar BKN yang lebih baru dari 297.061 (1 Des), jadi Acuan Keketatan tidak diubah. SSCASN tidak menampilkan angka."
+    }
+   ]
   }
  ]
 }

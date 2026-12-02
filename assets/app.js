@@ -24,7 +24,10 @@
 
   const DEADLINE = Date.UTC(2026, 11, 21);   // batas pendaftaran SSCASN (WIB)
   const DEADLINE_TEXT = '21 Des 2026';
-  const UPDATE_LATE = 17 * 60 + 45;           // lewat 17.45 WIB tanpa data hari ini = peringatan
+  // Jadwal pembaruan (WIB). Tugas mulai ±10 menit lebih awal supaya data tampil sekitar jam ini.
+  const SLOTS = [[12, 30], [17, 0]];
+  const SLOT_EARLY = 25;   // cek yang tercatat sejak 25 menit sebelum jadwal dihitung untuk jadwal itu
+  const SLOT_GRACE = 45;   // lewat 45 menit dari jadwal tanpa data baru = peringatan
   const DEFAULT_PROV = 'Jawa Timur';
   const MIRIP_NOTE = 'cek dulu di SSCASN';
 
@@ -186,13 +189,21 @@
     // Penanda kesegaran
     const badge = $('badge');
     const t = M.tayang.terakhir_cek;
-    const now = nowWIB(), today = now.toISOString().slice(0, 10), mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+    const now = nowWIB(), today = now.toISOString().slice(0, 10), last = parseT(t);
+    // Jadwal kemarin, hari ini, dan besok sebagai waktu WIB (dibaca seperti UTC, sama dengan parseT).
+    const slots = [-1, 0, 1].flatMap((dd) => SLOTS.map(([h, mi]) =>
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dd, h, mi)));
+    const nowMs = now.getTime(), got = (s) => last && last.getTime() >= s - SLOT_EARLY * 6e4;
+    const due = slots.filter((s) => s + SLOT_GRACE * 6e4 <= nowMs).pop();         // jadwal yang mestinya sudah masuk
+    const next = slots.find((s) => s + SLOT_GRACE * 6e4 > nowMs && !got(s));       // jadwal yang sedang ditunggu
+    const hm = (ms) => { const d = new Date(ms); return String(d.getUTCHours()).padStart(2, '0') + '.' + String(d.getUTCMinutes()).padStart(2, '0'); };
+    const when = (ms) => (new Date(ms).toISOString().slice(0, 10) === today ? 'hari ini ' : 'besok ') + hm(ms);
     badge.className = 'badge';
-    if (!t) badge.textContent = '';
-    else if (now.getTime() >= DEADLINE + 864e5) badge.textContent = 'Pendaftaran sudah tutup';
-    else if (String(t).slice(0, 10) === today) { badge.textContent = 'Data hari ini'; badge.classList.add('is-ok'); }
-    else if (mins >= UPDATE_LATE) { badge.textContent = 'Pembaruan hari ini belum masuk'; badge.classList.add('is-warn'); }
-    else badge.textContent = 'Pembaruan berikutnya hari ini 17.15';
+    if (!last) badge.textContent = '';
+    else if (nowMs >= DEADLINE + 864e5) badge.textContent = 'Pendaftaran sudah tutup';
+    else if (due && !got(due)) { badge.textContent = 'Pembaruan ' + hm(due) + ' belum masuk'; badge.classList.add('is-warn'); }
+    else if (String(t).slice(0, 10) === today) { badge.textContent = 'Data hari ini' + (next ? ', berikutnya ' + when(next).replace('hari ini ', '') : ''); badge.classList.add('is-ok'); }
+    else badge.textContent = next ? 'Pembaruan berikutnya ' + when(next) : 'Menunggu pembaruan';
 
     // Peringatan data & catatan kaki
     const w = state.data.warnings || [];

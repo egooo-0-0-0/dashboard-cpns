@@ -165,9 +165,9 @@ h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-areas:
     "l l l l l l l b b b b b"
-    "p p p p p p p d d d d d"
-    "p p p p p p p r r r r r"
-    "k k k k k k k k k k k k"
+    "p p p p p p p p p p p p"
+    "d d d d d d k k k k k k"
+    "r r r r r r r r r r r r"
     "x x x x x x x x x x x x";
 }
 .col-left { grid-area: l; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -237,7 +237,24 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .legend i.hatch { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px var(--muted); }
 .note-mirip { color: var(--mirip-text); font-weight: 600; }
-.prov-out { margin: 10px 0 0; }
+/* Pilihan instansi di grafik provinsi */
+.prov-body { display: grid; grid-template-columns: minmax(220px, 4fr) minmax(0, 8fr); gap: 8px 28px; align-items: start; }
+.prov-side { min-width: 0; }
+.prov-main { min-width: 0; }
+.pick { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 12px; }
+.pick button { width: 100%; }
+.pick button {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--fg); font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.pick button:hover { border-color: var(--muted); }
+.pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.pick .pick-n { font-family: var(--mono); font-size: 11.5px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pick .pick-n.is-mirip { color: var(--mirip-text); }
+.prov-sum { font-size: 13.5px; margin: 0 0 10px; max-width: 70ch; }
+.prov-sum .warn-note { color: var(--mirip-text); }
 .chart { position: relative; width: 100%; }
 .chart svg { display: block; overflow: visible; font-family: var(--sans); }
 .chart.loading { border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-2), var(--surface), var(--surface-2)); background-size: 200% 100%; }
@@ -250,6 +267,7 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .gridl path { display: none; }
 .blabel, .plabel { fill: var(--fg); font-size: 12.5px; }
 .plabel.is-sel { font-weight: 600; }
+.plabel.is-noprov { fill: var(--muted); font-style: italic; }
 .vlabel.strong { fill: var(--fg); font-weight: 600; }
 .track { fill: var(--track); }
 .selband { fill: var(--accent-soft); }
@@ -319,6 +337,9 @@ td.mid { min-width: 150px; }
 
 /* ---------- Responsif ---------- */
 @media (max-width: 1023px) {
+  .prov-body { grid-template-columns: minmax(0, 1fr); }
+  .pick { flex-direction: row; flex-wrap: wrap; }
+  .pick button { width: auto; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi { border-left: 0; border-top: 1px solid var(--border); }
   .kpi:nth-child(-n+2) { border-top: 0; }

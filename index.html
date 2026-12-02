@@ -131,14 +131,18 @@
   </section>
 
   <section class="card area-prov" id="provinsi" aria-labelledby="h-prov">
-    <div class="card-head"><h2 id="h-prov">Kursi per provinsi</h2>
-      <div class="seg" data-seg="provmode" role="group" aria-label="Jenis formasi"><button type="button" data-v="semua" aria-pressed="true">Persis + mirip</button><button type="button" data-v="ya" aria-pressed="false">Persis saja</button></div>
+    <div class="card-head"><h2 id="h-prov">Sebaran kursi per instansi</h2><select class="select" id="sel-prov" aria-label="Sorot provinsi"></select></div>
+    <div class="prov-body">
+      <div class="prov-side">
+        <p class="card-note">Pilih instansi untuk melihat sebaran kursinya. Batang polos = formasi persis S-1 Studi Pembangunan; batang bergaris = prodi mirip, <b class="note-mirip">cek dulu di SSCASN</b>.</p>
+        <div class="pick" id="pick-inst" role="group" aria-label="Pilih instansi"></div>
+      </div>
+      <div class="prov-main">
+        <p class="prov-sum" id="prov-sum" aria-live="polite"></p>
+        <div class="legend" id="lg-prov"></div>
+        <div class="chart loading" id="ch-prov" style="min-height:420px"></div>
+      </div>
     </div>
-    <p class="card-note">Warna menunjukkan instansi. Batang polos = formasi persis S-1 Studi Pembangunan; batang bergaris = prodi mirip, <b class="note-mirip">cek dulu di SSCASN</b>. Klik batang atau pilih provinsi untuk menyorotnya.</p>
-    <div class="controls"><select class="select" id="sel-prov" aria-label="Sorot provinsi"></select></div>
-    <div class="legend" id="lg-prov"></div>
-    <div class="chart loading" id="ch-prov" style="min-height:500px"></div>
-    <p class="card-note prov-out" id="prov-out" hidden></p>
   </section>
 
   <section class="card area-bidang" id="bidang" aria-labelledby="h-bidang">

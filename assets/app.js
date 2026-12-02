@@ -56,9 +56,23 @@
   const CAT_COLOR = { ya: 'var(--persis)', mirip: 'var(--mirip)', belum: 'var(--belum)', tidak: 'var(--tidak)' };
   const CAT_LABEL = { ya: 'Ada formasi persis', mirip: 'Hanya prodi mirip (cek dulu di SSCASN)', belum: 'Belum tayang', tidak: 'Tidak ada' };
   const KEK_COLOR = { historis: 'var(--k-historis)', perkiraan: 'var(--k-perkiraan)', sementara: 'var(--k-sementara)' };
-  // Warna per instansi, urutan tetap (diuji untuk buta warna di mode terang & gelap). Instansi ke-5 dst. digabung jadi "Lainnya".
-  const INST_COLORS = ['var(--i1)', 'var(--i2)', 'var(--i3)', 'var(--i4)'];
-  const JALUR = ['Umum', 'Lulusan terbaik', 'Putra/putri Papua'];
+  // Grafik provinsi menampilkan satu instansi; segmen batang = jalur. Urutan warna tetap dan lolos uji buta warna.
+  const JALUR = ['Umum', 'Lulusan terbaik', 'Putra/putri Papua', 'Penyandang disabilitas'];
+  const JALUR_COLORS = ['var(--i1)', 'var(--i2)', 'var(--i3)', 'var(--i4)'];
+  // Formasi tanpa provinsi di catatannya dikelompokkan per unit kerja tingkat atas (biasanya kantor pusat).
+  const NO_UNIT = 'Unit tidak disebut';
+  const unitOf = (full) => {
+    const f = String(full || '').trim();
+    if (!f) return { key: NO_UNIT, label: NO_UNIT };
+    const top = f.split(' – ')[0].trim();
+    const ab = (f.match(/\(([A-Z][A-Za-z]{1,9})\)/) || [])[1] || (/^[A-Z]{2,10}$/.test(top) ? top : null);
+    const label = top.replace(/^Direktorat Jenderal/, 'Ditjen').replace(/^Sekretariat Jenderal/, 'Setjen').replace(/^Deputi Bidang/, 'Deputi');
+    return { key: ab || top, label };
+  };
+  const jalurOf = (seg) => {
+    const t = String(seg || '').toLowerCase();
+    return t.includes('terbaik') ? JALUR[1] : (t.includes('putra') || t.includes('putri')) ? JALUR[2] : t.includes('disabilitas') ? JALUR[3] : JALUR[0];
+  };
 
   function fmt(kind, v) {
     if (v == null || v === '' || (typeof v === 'number' && !isFinite(v))) return '—';
@@ -77,11 +91,11 @@
   // ================= State =================
   const state = {
     data: null, M: null,
-    prov: DEFAULT_PROV, provmode: 'semua', trend: 'kebutuhan', kek: 'all',
+    prov: DEFAULT_PROV, inst: null, trend: 'kebutuhan', kek: 'all',
     tstatus: 'semua', tinst: '', tq: '', sort: { key: null, dir: 1 },
     newKeys: new Set()
   };
-  try { const p = localStorage.getItem('cpns-prov'); if (p) state.prov = p; } catch (e) { /* storage tidak tersedia */ }
+  try { const p = localStorage.getItem('cpns-prov'); if (p) state.prov = p; state.inst = localStorage.getItem('cpns-inst'); } catch (e) { /* storage tidak tersedia */ }
 
   // ================= Hitungan murni (tanpa DOM) =================
   function compute(d) {
@@ -122,29 +136,35 @@
       kuota_belum_tayang: belum.length ? belum.reduce((t, b) => t + (num(b['Kuota 2026']) || 0), 0) : null
     };
 
-    // Kursi per provinsi dari catatan "... Prov. <Nama> · <Jalur> · ...", untuk formasi persis dan prodi mirip.
-    // Formasi yang catatannya tanpa provinsi (mis. kantor pusat) dihitung terpisah di `luar`.
-    const pm = new Map(), luar = { ya: new Map(), mirip: new Map() };
-    const addProv = (r, kind) => {
-      const q = num(r.Kuota) || 0, inst = String(r.Instansi || '—');
-      const hit = String(r.Catatan || '').match(/Prov\.\s*([^·]+?)\s*·\s*([^·]*)/);
-      if (!hit) { luar[kind].set(inst, (luar[kind].get(inst) || 0) + q); return; }
-      const prov = hit[1].trim(), seg = hit[2].toLowerCase();
-      const jalur = seg.includes('terbaik') ? 'Lulusan terbaik' : (seg.includes('putra') || seg.includes('putri')) ? 'Putra/putri Papua' : 'Umum';
-      const o = pm.get(prov) || { Provinsi: prov, 'Umum': 0, 'Lulusan terbaik': 0, 'Putra/putri Papua': 0, Total: 0, Mirip: 0, seg: new Map() };
-      if (kind === 'ya') { o[jalur] += q; o.Total += q; } else o.Mirip += q;
-      const sk = kind + '|' + inst;
-      const sg = o.seg.get(sk) || { inst, kind, q: 0, jalur: {} };
-      sg.q += q; sg.jalur[jalur] = (sg.jalur[jalur] || 0) + q; o.seg.set(sk, sg);
-      pm.set(prov, o);
+    // Sebaran kursi dari catatan "... Prov. <Nama> · <Jalur> · ...". Catatan tanpa provinsi dianggap "Tanpa provinsi"
+    // (biasanya kantor pusat); unitnya (bagian sebelum " · " pertama) disimpan untuk tooltip.
+    const pm = new Map(), byInst = new Map();
+    const addRow = (r, kind) => {
+      const q = num(r.Kuota) || 0, inst = String(r.Instansi || '—'), cat = String(r.Catatan || '');
+      const hit = cat.match(/Prov\.\s*([^·]+?)\s*·\s*([^·]*)/);
+      const parts = cat.split('·').map((t) => t.trim());
+      const unit = hit ? null : unitOf(parts.length > 1 ? parts[0] : '');
+      const loc = hit ? hit[1].trim() : 'unit:' + unit.key;
+      const jalur = jalurOf(hit ? hit[2] : parts.length > 1 ? parts[1] : '');
+      if (hit) {   // ringkasan lintas instansi untuk kalimat Lokasi
+        const o = pm.get(loc) || { Provinsi: loc, 'Umum': 0, 'Lulusan terbaik': 0, 'Putra/putri Papua': 0, Total: 0, Mirip: 0 };
+        if (kind === 'ya') { o.Total += q; if (jalur in o) o[jalur] += q; } else o.Mirip += q;
+        pm.set(loc, o);
+      }
+      const I = byInst.get(inst) || { inst, ya: 0, mirip: 0, nYa: 0, nMirip: 0, locs: new Map() };
+      I[kind] += q; if (kind === 'ya') I.nYa++; else I.nMirip++;
+      const L = I.locs.get(loc) || { loc, label: hit ? loc : unit.label, noProv: !hit, ya: 0, mirip: 0, seg: new Map(), units: new Map() };
+      if (unit && unit.label.length > L.label.length && unit.label !== unit.key) L.label = unit.label;   // pakai nama terpanjang, mis. "Ditjen Kekayaan Negara (DJKN)" bukan "DJKN"
+      L[kind] += q;
+      const sk = kind + '|' + jalur; L.seg.set(sk, (L.seg.get(sk) || 0) + q);
+      if (!hit) { const u = parts.length > 1 && parts[0] ? parts[0] : NO_UNIT; L.units.set(u, (L.units.get(u) || 0) + q); }
+      I.locs.set(loc, L); byInst.set(inst, I);
     };
-    ya.forEach((r) => addProv(r, 'ya'));
-    mirip.forEach((r) => addProv(r, 'mirip'));
+    ya.forEach((r) => addRow(r, 'ya'));
+    mirip.forEach((r) => addRow(r, 'mirip'));
     const perProv = [...pm.values()].sort((a, b) => b.Total - a.Total || b.Mirip - a.Mirip || a.Provinsi.localeCompare(b.Provinsi, 'id'));
-    // Urutan warna instansi tetap untuk semua mode: kursi persis dulu, lalu total kursi.
-    const instTot = new Map();
-    perProv.forEach((o) => o.seg.forEach((sg) => { const t = instTot.get(sg.inst) || { ya: 0, all: 0 }; t.all += sg.q; if (sg.kind === 'ya') t.ya += sg.q; instTot.set(sg.inst, t); }));
-    const instOrder = [...instTot.entries()].sort((a, b) => b[1].ya - a[1].ya || b[1].all - a[1].all || a[0].localeCompare(b[0], 'id')).map((e) => e[0]);
+    // Urutan tombol instansi: kursi persis dulu, lalu total kursi.
+    const instList = [...byInst.values()].sort((a, b) => b.ya - a.ya || (b.ya + b.mirip) - (a.ya + a.mirip) || a.inst.localeCompare(b.inst, 'id'));
 
     // Keketatan ringkas
     const nm = (r) => String(r['Instansi / lingkup'] == null ? '' : r['Instansi / lingkup']);
@@ -157,7 +177,7 @@
       perkiraan_rasio: g(perk, 'Pelamar per kursi'), sementara_pelamar: g(sem, 'Pelamar'),
       sementara_rasio: g(sem, 'Pelamar per kursi'), bkkbn_rasio: g(bk, 'Pelamar per kursi')
     };
-    return { kpi, tayang, perProv, instOrder, luar, kek, bid };
+    return { kpi, tayang, perProv, instList, kek, bid };
   }
 
   function provPick(M) {
@@ -165,7 +185,7 @@
     const max = rows.reduce((t, r) => Math.max(t, r.Total), 0);
     const top = rows.filter((r) => r.Total === max).map((r) => r.Provinsi);
     const r = all.find((x) => x.Provinsi === state.prov) || all.find((x) => x.Provinsi === DEFAULT_PROV) || all[0] ||
-      { Provinsi: state.prov, 'Umum': 0, 'Lulusan terbaik': 0, 'Putra/putri Papua': 0, Total: 0, Mirip: 0, seg: new Map() };
+      { Provinsi: state.prov, 'Umum': 0, 'Lulusan terbaik': 0, 'Putra/putri Papua': 0, Total: 0, Mirip: 0 };
     return {
       provinsi: r.Provinsi, total: r.Total, umum: r['Umum'], lulusan: r['Lulusan terbaik'], papua: r['Putra/putri Papua'], mirip: r.Mirip,
       peringkat: r.Total > 0 ? 1 + rows.filter((x) => x.Total > r.Total).length : null, jumlah: rows.length,
@@ -409,90 +429,106 @@
   }
 
   // ================= Grafik =================
+  function currentInst() {
+    const list = state.M.instList;
+    return list.find((I) => I.inst === state.inst) || list[0] || null;
+  }
+
+  // Tombol instansi: satu instansi ditampilkan sekaligus.
+  function fillInstPicker() {
+    const box = $('pick-inst'), cur = currentInst();
+    box.replaceChildren(...state.M.instList.map((I) => {
+      const b = el('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(cur && I.inst === cur.inst));
+      const n = [I.ya ? F.int(I.ya) + ' kursi persis' : '', I.mirip ? F.int(I.mirip) + ' kursi mirip' : ''].filter(Boolean).join(', ');
+      b.append(el('span', null, I.inst), el('span', 'pick-n' + (I.ya ? '' : ' is-mirip'), n));
+      b.addEventListener('click', () => {
+        state.inst = I.inst;
+        try { localStorage.setItem('cpns-inst', I.inst); } catch (e) { /* abaikan */ }
+        box.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        safe('Grafik provinsi', drawProv, 'ch-prov');
+      });
+      return b;
+    }));
+  }
+
   function drawProv() {
-    const node = $('ch-prov');
-    const M = state.M, withMirip = state.provmode !== 'ya';
-    const colorOf = (inst) => { const i = M.instOrder.indexOf(inst); return i >= 0 && i < INST_COLORS.length ? INST_COLORS[i] : 'var(--i-other)'; };
-    const slotOf = (inst) => { const i = M.instOrder.indexOf(inst); return i >= 0 && i < INST_COLORS.length ? i : INST_COLORS.length; };
-    const val = (r) => r.Total + (withMirip ? r.Mirip : 0);
-    const rows = M.perProv.filter((r) => val(r) > 0).sort((a, b) => val(b) - val(a) || b.Total - a.Total || a.Provinsi.localeCompare(b.Provinsi, 'id'));
-    // Segmen: persis dulu (polos, mulai dari garis dasar supaya mudah dibandingkan), lalu prodi mirip (bergaris).
-    const segsOf = (r) => [...r.seg.values()].filter((sg) => withMirip || sg.kind === 'ya')
-      .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'ya' ? -1 : 1) || slotOf(a.inst) - slotOf(b.inst));
-    fillProvLegend(rows, segsOf);
-    fillProvOut(withMirip);
-    if (!rows.length) return msg(node, withMirip ? 'Belum ada formasi yang mencatat provinsi.' : 'Belum ada formasi persis yang mencatat provinsi.');
-    const sel = provPick(M).provinsi;
+    const node = $('ch-prov'), I = currentInst();
+    const sum = $('prov-sum'), lg = $('lg-prov');
+    if (!I) { sum.textContent = ''; lg.replaceChildren(); return msg(node, 'Belum ada formasi persis atau prodi mirip yang tercatat.'); }
+    const tot = (L) => L.ya + L.mirip;
+    const provs = [...I.locs.values()].filter((L) => !L.noProv).sort((a, b) => tot(b) - tot(a) || b.ya - a.ya || a.loc.localeCompare(b.loc, 'id'));
+    const units = [...I.locs.values()].filter((L) => L.noProv).sort((a, b) => tot(b) - tot(a) || a.label.localeCompare(b.label, 'id'));
+    const rows = provs.concat(units);
+    // Segmen: persis dulu (polos, mulai dari garis dasar), lalu prodi mirip (bergaris); di dalamnya urut jalur.
+    const segsOf = (L) => ['ya', 'mirip'].flatMap((kind) => JALUR.map((j, i) => ({ kind, jalur: j, i, q: L.seg.get(kind + '|' + j) || 0 }))).filter((sg) => sg.q > 0);
+
+    // Ringkasan instansi terpilih
+    const parts = [];
+    if (I.ya) parts.push(F.int(I.ya) + ' kursi persis (' + F.int(I.nYa) + ' formasi)');
+    if (I.mirip) parts.push(F.int(I.mirip) + ' kursi prodi mirip (' + F.int(I.nMirip) + ' formasi)');
+    const where = provs.length ? ' di ' + F.int(provs.length) + ' provinsi' + (units.length ? ' dan ' + F.int(units.length) + ' unit tanpa provinsi' : '') : ', semuanya tanpa keterangan provinsi';
+    sum.replaceChildren(el('b', null, I.inst), document.createTextNode(': ' + parts.join(' dan ') + where + '. '));
+    if (units.length) sum.appendChild(document.createTextNode((units.length === rows.length ? 'Batang dipecah per unit kerja' : 'Nama miring = unit kerja tanpa provinsi') + ', biasanya kantor pusat. '));
+    if (I.mirip) sum.appendChild(el('span', 'warn-note', 'Prodi mirip: cek dulu di SSCASN.'));
+
+    // Legenda: hanya jalur yang muncul, plus pola garis bila ada prodi mirip
+    const used = new Set(rows.flatMap((L) => segsOf(L).map((sg) => sg.i)));
+    const items = JALUR.map((j, i) => [j, i]).filter(([, i]) => used.has(i)).map(([j, i]) => {
+      const sw = el('i'); sw.style.background = JALUR_COLORS[i];
+      const sp = el('span'); sp.append(sw, document.createTextNode(j)); return sp;
+    });
+    if (I.mirip) { const sp = el('span'); sp.append(el('i', 'hatch'), document.createTextNode('Bergaris = prodi mirip')); items.push(sp); }
+    lg.replaceChildren(...items);
+
+    const sel = provPick(state.M).provinsi;
     clear(node);
+    node.style.minHeight = '0';   // tinggi kartu mengikuti jumlah baris instansi terpilih
     const W = Math.max(260, node.clientWidth || 600), rowH = rows.length > 26 ? 21 : 23;
     const svg = d3.select(node).append('svg').attr('width', W).attr('height', rows.length * rowH + 6).attr('role', 'img')
-      .attr('aria-label', 'Batang bertumpuk kursi per provinsi, diwarnai per instansi' + (withMirip ? ', bagian bergaris untuk prodi mirip' : '') +
-        '. Terbanyak ' + rows[0].Provinsi + ' dengan ' + F.int(val(rows[0])) + ' kursi; ' + sel + ' disorot.');
-    // Pola garis untuk prodi mirip, satu per warna instansi.
+      .attr('aria-label', 'Batang bertumpuk kursi ' + I.inst + ' per ' + (provs.length ? 'provinsi' : 'unit kerja') + ' menurut jalur. Terbanyak ' + rows[0].label + ' dengan ' + F.int(tot(rows[0])) + ' kursi.');
     const defs = svg.append('defs');
-    [...INST_COLORS, 'var(--i-other)'].forEach((c, i) => {
+    JALUR_COLORS.forEach((c, i) => {
       const pt = defs.append('pattern').attr('id', 'ph-' + i).attr('patternUnits', 'userSpaceOnUse').attr('width', 5).attr('height', 5).attr('patternTransform', 'rotate(45)');
       pt.append('rect').attr('width', 5).attr('height', 5).style('fill', c).style('opacity', 0.22);
       pt.append('rect').attr('width', 2).attr('height', 5).style('fill', c);
     });
-    const fillOf = (sg) => (sg.kind === 'ya' ? colorOf(sg.inst) : 'url(#ph-' + slotOf(sg.inst) + ')');
-    const lw = Math.min(W * 0.42, textW(svg, rows.map((r) => r.Provinsi), 'plabel') + 12);
-    const vw = textW(svg, rows.map((r) => F.int(val(r))), 'vlabel') + 10;
-    const x = d3.scaleLinear().domain([0, d3.max(rows, val) || 1]).range([0, Math.max(40, W - lw - vw)]);
-    const y = d3.scaleBand().domain(rows.map((r) => r.Provinsi)).range([3, 3 + rows.length * rowH]).paddingInner(0.28).paddingOuter(0.1);
+    const fillOf = (sg) => (sg.kind === 'ya' ? JALUR_COLORS[sg.i] : 'url(#ph-' + sg.i + ')');
+    const lw = Math.min(W * 0.42, textW(svg, rows.map((L) => L.label), 'plabel') + 12);
+    const vw = textW(svg, rows.map((L) => F.int(tot(L))), 'vlabel') + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, tot) || 1]).range([0, Math.max(40, W - lw - vw)]);
+    const y = d3.scaleBand().domain(rows.map((L) => L.loc)).range([3, 3 + rows.length * rowH]).paddingInner(0.28).paddingOuter(0.1);
     svg.append('g').attr('class', 'gridl').attr('transform', 'translate(' + lw + ',0)')
       .call(d3.axisTop(x).ticks(4).tickSize(-(rows.length * rowH)).tickFormat(''));
-    const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (r) => 'translate(0,' + y(r.Provinsi) + ')');
-    g.filter((r) => r.Provinsi === sel).append('rect').attr('class', 'selband').attr('x', 0).attr('y', -y.step() * 0.14).attr('width', W).attr('height', y.step()).attr('rx', 4);
-    g.append('text').attr('class', (r) => 'plabel' + (r.Provinsi === sel ? ' is-sel' : '')).attr('x', lw - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
-      .each(function (r) { fitText(this, r.Provinsi, lw - 10); });
-    g.each(function (r) {
+    const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (L) => 'translate(0,' + y(L.loc) + ')');
+    g.filter((L) => L.loc === sel).append('rect').attr('class', 'selband').attr('x', 0).attr('y', -y.step() * 0.14).attr('width', W).attr('height', y.step()).attr('rx', 4);
+    g.append('text').attr('class', (L) => 'plabel' + (L.loc === sel ? ' is-sel' : '') + (L.noProv ? ' is-noprov' : '')).attr('x', lw - 8).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .each(function (L) { fitText(this, L.label, lw - 10); });
+    g.each(function (L) {
       let acc = 0;
-      segsOf(r).forEach((sg) => {
+      segsOf(L).forEach((sg) => {
         d3.select(this).append('rect').attr('class', 'bar').attr('x', lw + x(acc)).attr('width', Math.max(0, x(sg.q))).attr('height', y.bandwidth())
           .style('fill', fillOf(sg)).style('stroke', 'var(--surface)').style('stroke-width', 1);
         acc += sg.q;
       });
     });
-    g.append('text').attr('class', (r) => 'vlabel' + (r.Provinsi === sel ? ' strong' : '')).attr('x', (r) => lw + x(val(r)) + 6).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').text((r) => F.int(val(r)));
+    g.append('text').attr('class', (L) => 'vlabel' + (L.loc === sel ? ' strong' : '')).attr('x', (L) => lw + x(tot(L)) + 6).attr('y', y.bandwidth() / 2).attr('dy', '0.35em').text((L) => F.int(tot(L)));
     const hit = g.append('rect').attr('class', 'hit').attr('y', -2).attr('width', W).attr('height', y.bandwidth() + 4).style('fill', 'transparent');
-    const jalurText = (sg) => JALUR.filter((j) => sg.jalur[j]).map((j) => F.int(sg.jalur[j]) + ' ' + j.toLowerCase()).join(', ');
-    bindTip(hit, node, (r) => {
-      const lines = [['t-h', r.Provinsi], ['t-v', F.int(r.Total) + ' kursi persis' + (withMirip && r.Mirip ? ', ' + F.int(r.Mirip) + ' kursi prodi mirip' : '')]];
-      segsOf(r).forEach((sg) => lines.push(['t-m', sg.inst + (sg.kind === 'ya' ? ' (persis): ' : ' (prodi mirip): ') + F.int(sg.q) + ' kursi' + (Object.keys(sg.jalur).length > 1 || !sg.jalur['Umum'] ? ' – ' + jalurText(sg) : '')]));
-      if (withMirip && r.Mirip) lines.push(['t-m', 'Prodi mirip: cek dulu di SSCASN.']);
+    bindTip(hit, node, (L) => {
+      const head = [L.ya ? F.int(L.ya) + ' kursi persis' : '', L.mirip ? F.int(L.mirip) + ' kursi prodi mirip' : ''].filter(Boolean).join(', ');
+      const lines = [['t-h', L.label + ', ' + I.inst], ['t-v', head]];
+      segsOf(L).forEach((sg) => lines.push(['t-m', sg.jalur + (sg.kind === 'ya' ? '' : ' (prodi mirip)') + ': ' + F.int(sg.q) + ' kursi']));
+      if (L.noProv) {
+        lines.push(['t-m', 'Catatan formasinya tidak menyebut provinsi (biasanya kantor pusat).']);
+        const us = [...L.units.entries()].sort((a, b) => b[1] - a[1]);
+        if (us.length > 1 || us[0][0] !== NO_UNIT) us.slice(0, 5).forEach(([u, q]) => lines.push(['t-m', trunc(u, 80) + ': ' + F.int(q)]));
+        if (us.length > 5) lines.push(['t-m', '+' + (us.length - 5) + ' unit lain di tabel']);
+      }
+      if (L.mirip) lines.push(['t-m', 'Prodi mirip: cek dulu di SSCASN.']);
       return lines;
     });
-    hit.on('click', (ev, r) => setProv(r.Provinsi));
-  }
-
-  // Legenda dibangun dari instansi yang benar-benar tampil, urut sesuai warna.
-  function fillProvLegend(rows, segsOf) {
-    const seen = new Map();
-    rows.forEach((r) => segsOf(r).forEach((sg) => { const t = seen.get(sg.inst) || { ya: 0, mirip: 0 }; t[sg.kind] += sg.q; seen.set(sg.inst, t); }));
-    const order = state.M.instOrder.filter((i) => seen.has(i));
-    const box = $('lg-prov'), items = [];
-    let other = null;
-    order.forEach((inst, i) => {
-      if (i >= INST_COLORS.length) { other = (other || 0) + 1; return; }
-      const sw = el('i'); sw.style.background = INST_COLORS[i];
-      const sp = el('span'); sp.append(sw, document.createTextNode(inst)); items.push(sp);
-    });
-    if (other) { const sw = el('i'); sw.style.background = 'var(--i-other)'; const sp = el('span'); sp.append(sw, document.createTextNode('Instansi lain (' + other + ')')); items.push(sp); }
-    if ([...seen.values()].some((t) => t.mirip > 0)) { const sp = el('span'); sp.append(el('i', 'hatch'), document.createTextNode('Bergaris = prodi mirip')); items.push(sp); }
-    box.replaceChildren(...items);
-  }
-
-  // Formasi yang tidak punya provinsi di catatannya disebut di bawah grafik, supaya tidak dikira tidak ada.
-  function fillProvOut(withMirip) {
-    const L = state.M.luar, out = $('prov-out');
-    const fmtMap = (m) => [...m.entries()].sort((a, b) => b[1] - a[1]).map(([i, q]) => i + ' ' + F.int(q));
-    const ya = fmtMap(L.ya), mi = withMirip ? fmtMap(L.mirip) : [];
-    const bits = [];
-    if (ya.length) bits.push('kursi persis: ' + ya.join(', '));
-    if (mi.length) bits.push('kursi prodi mirip: ' + mi.join(', '));
-    out.hidden = !bits.length;
-    out.textContent = bits.length ? 'Tidak masuk grafik karena catatannya tanpa provinsi (biasanya kantor pusat). ' + bits.map((t, i) => (i ? t : t.charAt(0).toUpperCase() + t.slice(1))).join('; ') + '.' : '';
+    hit.filter((L) => !L.noProv).on('click', (ev, L) => setProv(L.loc));
   }
 
   function drawBidang() {
@@ -683,7 +719,6 @@
         const v = b.getAttribute('data-v');
         if (kind === 'trend') { state.trend = v; safe('Grafik tren', drawTrend, 'ch-tren'); }
         else if (kind === 'kek') { state.kek = v; safe('Grafik keketatan', drawKek, 'ch-kek'); }
-        else if (kind === 'provmode') { state.provmode = v; safe('Grafik provinsi', drawProv, 'ch-prov'); }
         else if (kind === 'tstatus') { state.tstatus = v; safe('Tabel', drawTable); }
       }));
     });
@@ -767,6 +802,7 @@
     safe('Teks', fillText);
     safe('Jadwal', fillSchedule);
     safe('Pilihan', fillSelects);
+    safe('Pilihan instansi', fillInstPicker);
     safe('Catatan pembaruan', renderUpdates);
     drawCharts();
     safe('Tabel', drawTable);

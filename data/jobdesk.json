@@ -1,0 +1,190 @@
+{
+  "diperbarui": "2026-12-06",
+  "catatan_umum": "Ringkasan tugas diambil dari peraturan jabatan (PermenPANRB/KepmenPANRB dan peraturan instansi pembina) lalu ditulis ulang dengan bahasa sederhana. Pekerjaan harian tetap mengikuti unit penempatan. Sejak PermenPANRB 1/2023 banyak aturan jabatan fungsional sedang ditata ulang, jadi selalu cocokkan dengan pengumuman instansi.",
+  "jabatan": {
+    "Penyuluh Keluarga Berencana Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama)",
+      "ringkas": "Menyuluh, melayani, dan menggerakkan masyarakat dalam program kependudukan, keluarga berencana (KB), dan pembangunan keluarga.",
+      "tugas_judul": "Yang dikerjakan di jenjang Ahli Pertama",
+      "tugas": [
+        "Mengidentifikasi dan menginventarisasi sasaran serta kondisi lapangan sebagai dasar penyuluhan.",
+        "Menyusun dan menyiapkan bahan penyuluhan (komunikasi, informasi, dan edukasi) tentang kependudukan, KB, dan pembangunan keluarga.",
+        "Menyampaikan penyuluhan kepada keluarga, kelompok, dan masyarakat.",
+        "Menggerakkan peran serta masyarakat dan mitra dalam program.",
+        "Mendukung pelayanan dan pengembangan program KB di wilayah kerjanya."
+      ],
+      "catatan": "Formasi BKKBN 2026 mensyaratkan IPK minimal 3,00 dan TOEFL ITP/prediksi minimal 450 atau IELTS minimal 5.0 (kecuali jalur putra/putri Papua). Unit penempatan tertulis di catatan formasi.",
+      "dasar": [
+        {"judul": "PermenPANRB No. 18 Tahun 2025 tentang Jabatan Fungsional di Bidang Kependudukan dan Pembangunan Keluarga (mencabut PermenPANRB 52/2022)", "url": "https://peraturan.go.id/files/permenpanrb-no-18-tahun-2025.pdf"},
+        {"judul": "Peraturan BKKBN No. 13 Tahun 2023 tentang Pedoman Penghitungan Kebutuhan JF Penyuluh KB", "url": "https://peraturan.go.id/files/peraturan-bkkbn-no-13-tahun-2023.pdf"}
+      ]
+    },
+    "Penelaah Teknis Intelijen": {
+      "jenis": "Jabatan pelaksana khusus BIN, untuk lulusan S-1/D-IV (hanya PNS, tidak dibuka untuk PPPK)",
+      "ringkas": "Melakukan penelaahan teknis untuk menyusun rekomendasi kebijakan di bidang intelijen.",
+      "tugas_judul": "Gambaran tugas",
+      "tugas": [
+        "Mengumpulkan dan menelaah bahan sesuai bidang unit penempatan.",
+        "Menyusun hasil telaahan teknis sebagai bahan rekomendasi kebijakan intelijen.",
+        "Isi pekerjaan harian mengikuti unit: formasi BIN 2026 tersebar di Sekretariat Utama, Inspektorat Utama, kedeputian teknis, BIN Daerah, pusat pembinaan, dan Sekolah Tinggi Intelijen Negara."
+      ],
+      "catatan": "Dua formasi persis S-1 Studi Pembangunan ada di Biro Hukum, Organisasi dan Tata Laksana serta Deputi Bidang Intelijen Ekonomi. Lihat unit lengkapnya di bagian Lokasi/unit.",
+      "dasar": [
+        {"judul": "Keputusan MenPANRB 2025 tentang Nomenklatur Jabatan Pelaksana ASN di Lingkungan Instansi Pemerintah", "url": "https://jdih.menpan.go.id/common/dokumen/2025kepmenpanrb282.pdf"},
+        {"judul": "Katadata, Formasi CPNS BIN 2026 (3 Des 2026), sumber berita", "url": "https://katadata.co.id/lifestyle/varia/6b109bb03349c/link-download-pdf-formasi-cpns-bin-2026-gaji-dan-tunjangan"}
+      ]
+    },
+    "Analis Pengelolaan Keuangan APBN Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama)",
+      "ringkas": "Menganalisis pengelolaan keuangan APBN di satuan kerja: perikatan dan penyelesaian tagihan, pelaksanaan perintah pembayaran, dan analisis laporan keuangan instansi.",
+      "tugas_judul": "Contoh kegiatan di jenjang Ahli Pertama",
+      "tugas": [
+        "Menganalisis kualitas rencana pelaksanaan kegiatan dan rencana penarikan dana.",
+        "Menganalisis kebutuhan penyedia barang/jasa dan memilah kegiatan swakelola atau bukan.",
+        "Menganalisis pengendalian komitmen serta efisiensi dan efektivitas pembayaran.",
+        "Menganalisis SPP yang ditolak, kesalahan SPM, retur SP2D, dan uang persediaan.",
+        "Mengolah data transaksi, merekonsiliasi, dan menyiapkan laporan keuangan.",
+        "Merangkum temuan pemeriksaan beserta rencana tindak lanjutnya."
+      ],
+      "catatan": "Selain tugas di atas, pejabat ini bisa ditunjuk sebagai Pejabat Pembuat Komitmen (PPK) atau Pejabat Penandatangan Surat Perintah Membayar (PPSPM).",
+      "dasar": [
+        {"judul": "PermenPANRB No. 53 Tahun 2018 tentang JF Analis Pengelolaan Keuangan APBN", "url": "https://peraturan.bpk.go.id/Download/123353/permenpan%20no%2053%20tahun%202018.pdf"},
+        {"judul": "Ringkasan DJPb Kemenkeu atas PermenPANRB 53/2018", "url": "https://djpb.kemenkeu.go.id/kppn/metro/id/data-publikasi/pengumuman/3081-permenpan-nomor-53-tahun-2018-tentang-tentang-jabatan-fungsional-analis-pengelolaan-keuangan-anggaran-pendapatan-dan-belanja-negara.html"}
+      ]
+    },
+    "Penelaah Teknis Kebijakan": {
+      "jenis": "Jabatan pelaksana untuk lulusan S-1/D-IV, ada di hampir semua instansi",
+      "ringkas": "Memberi dukungan teknis dengan menyiapkan bahan kerja (data, telaahan awal, laporan) untuk unit tempatnya bekerja.",
+      "tugas_judul": "Gambaran tugas",
+      "tugas": [
+        "Mengumpulkan dan merapikan data atau informasi sesuai bidang tugas unit.",
+        "Mengidentifikasi masalah kebijakan dengan data dasar, lalu menyiapkan bahan telaahan.",
+        "Menyusun laporan teknis yang terstruktur untuk mendukung tugas unit.",
+        "Isi pekerjaannya mengikuti unit penempatan, misalnya bagian keuangan dan BMN, direktorat jenderal di Kemenkeu, atau kantor BGN di provinsi."
+      ],
+      "catatan": "Nama jabatan ini sama di banyak instansi, tetapi pekerjaan hariannya sangat bergantung pada unit penempatan. Cek unit di bagian Lokasi/unit.",
+      "dasar": [
+        {"judul": "Keputusan MenPANRB 2025 tentang Nomenklatur Jabatan Pelaksana ASN di Lingkungan Instansi Pemerintah", "url": "https://jdih.menpan.go.id/common/dokumen/2025kepmenpanrb282.pdf"},
+        {"judul": "Keputusan MenPANRB 2025 tentang Standar Kompetensi Jabatan Pelaksana (salinan di situs Dinsos Kota Tarakan)", "url": "https://dinsos.tarakankota.go.id/wp-content/uploads/2025/02/KepMenPAN-SKJ-01-th-2025-ttg-SKJ-Jabatan-Pelaksana.pdf"}
+      ]
+    },
+    "Auditor Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama)",
+      "ringkas": "Melakukan pengawasan intern di instansi pemerintah melalui perencanaan, pengorganisasian, pelaksanaan teknis, pengendalian, dan evaluasi; di jenjang Ahli Pertama bertugas sebagai anggota tim.",
+      "tugas_judul": "Yang dikerjakan di jenjang Ahli Pertama",
+      "tugas": [
+        "Mengidentifikasi data dan bahan untuk rencana strategis pengawasan intern.",
+        "Mengidentifikasi data dan informasi dalam penugasan pemberian keyakinan (assurance).",
+        "Mendampingi atau memberi keterangan ahli dalam penyidikan/peradilan kasus hasil pengawasan.",
+        "Mengumpulkan dan mengidentifikasi data untuk menelaah pengaduan masyarakat.",
+        "Mengumpulkan dan mengklasifikasikan data tindak lanjut hasil pengawasan.",
+        "Melaksanakan penugasan konsultansi tentang pengawasan intern, tata kelola, manajemen risiko, dan pengendalian intern.",
+        "Mengumpulkan data untuk evaluasi hasil pengawasan intern."
+      ],
+      "catatan": "Untuk BPKP 2026: IPK minimal 3,00 dan ikatan kerja 5 tahun. Formasi Rumpun Akuntansi mencantumkan D-IV Ilmu Ekonomi dan Studi Pembangunan, bukan S-1.",
+      "dasar": [
+        {"judul": "PermenPANRB No. 48 Tahun 2022 tentang Jabatan Fungsional Auditor (Pasal 6 dan Pasal 8)", "url": "https://peraturan.go.id/files/bn1144-2022.pdf"},
+        {"judul": "Peraturan BPKP No. 3 Tahun 2025 (peran anggota tim)", "url": "https://peraturan.go.id/files/peraturan-bpkp-no-3-tahun-2025.pdf"}
+      ]
+    },
+    "Pengawas Koperasi Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama)",
+      "ringkas": "Mengawasi koperasi melalui penerapan kepatuhan, pemeriksaan kelembagaan, pemeriksaan usaha simpan pinjam, penilaian kesehatan usaha simpan pinjam, dan penerapan sanksi.",
+      "tugas_judul": "Lingkup tugas jabatan",
+      "tugas": [
+        "Menyusun rencana program atau kegiatan pengawasan koperasi.",
+        "Menyiapkan pelaksanaan pengawasan koperasi.",
+        "Memeriksa kelembagaan dan usaha simpan pinjam koperasi.",
+        "Ikut menilai kesehatan usaha simpan pinjam dan menyiapkan bahan penerapan sanksi."
+      ],
+      "dasar": [
+        {"judul": "PermenPANRB No. 43 Tahun 2018 tentang Jabatan Fungsional Pengawas Koperasi", "url": "https://peraturan.go.id/files/bn1398-2018.pdf"}
+      ]
+    },
+    "Analis Kebijakan Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama)",
+      "ringkas": "Menganalisis dan mengadvokasi kebijakan pada seluruh tahap: penyusunan agenda, perumusan, pelaksanaan, dan evaluasi. Di jenjang Ahli Pertama, kebijakan yang ditangani berkompleksitas rendah.",
+      "tugas_judul": "Lingkup tugas jabatan",
+      "tugas": [
+        "Menganalisis kebijakan pada tahap penyusunan agenda, perumusan, pelaksanaan, dan evaluasi.",
+        "Menyiapkan bahan advokasi kebijakan.",
+        "Menangani kebijakan dengan kompleksitas rendah sesuai jenjang Ahli Pertama."
+      ],
+      "dasar": [
+        {"judul": "PermenPANRB No. 18 Tahun 2024 tentang Jabatan Fungsional di Bidang Pengembangan Kapasitas dan Pembelajaran ASN (Pasal 11 dan 12)", "url": "https://peraturan.go.id/files/permenpanrb-no-18-tahun-2024.pdf"}
+      ]
+    },
+    "Analis Kekayaan Intelektual Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama)",
+      "ringkas": "Melakukan analisis, evaluasi, dan advokasi di bidang layanan kekayaan intelektual (hak cipta, paten, merek, dan sejenisnya).",
+      "tugas_judul": "Gambaran tugas",
+      "tugas": [
+        "Mengidentifikasi, menginventarisasi, dan mengklasifikasikan bahan serta data layanan kekayaan intelektual.",
+        "Mendukung evaluasi dan kajian di bidang layanan kekayaan intelektual."
+      ],
+      "dasar": [
+        {"judul": "PermenPANRB No. 19 Tahun 2026 tentang Jabatan Fungsional di Bidang Hukum", "url": "https://peraturan.go.id/files/permenpanrb-no-19-tahun-2026.pdf"}
+      ]
+    },
+    "Penata Keprotokolan": {
+      "jenis": "Jabatan pelaksana untuk lulusan S-1/D-IV (instansi teknis: Kementerian Sekretariat Negara)",
+      "ringkas": "Melaksanakan tata kelola keprotokolan di lingkungan instansi pemerintah.",
+      "tugas_judul": "Gambaran tugas",
+      "tugas": [
+        "Menyiapkan acara resmi pimpinan: tata tempat, tata upacara, dan tata penghormatan.",
+        "Mengatur penerimaan tamu dan kunjungan resmi instansi."
+      ],
+      "dasar": [
+        {"judul": "Keputusan MenPANRB 2025 tentang Nomenklatur Jabatan Pelaksana ASN di Lingkungan Instansi Pemerintah", "url": "https://jdih.menpan.go.id/common/dokumen/2025kepmenpanrb282.pdf"},
+        {"judul": "UU No. 9 Tahun 2010 tentang Keprotokolan (pengertian tata tempat, tata upacara, tata penghormatan)", "url": null}
+      ]
+    },
+    "Pemeriksa Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian di BPK, jenjang awal (Ahli Pertama)",
+      "ringkas": "Melaksanakan pemeriksaan keuangan negara. Di jenjang Ahli Pertama: mengumpulkan, menelaah, dan menganalisis bukti pemeriksaan, lalu melaporkan datanya.",
+      "tugas_judul": "Yang dikerjakan di jenjang Ahli Pertama",
+      "tugas": [
+        "Mengumpulkan bukti pemeriksaan.",
+        "Menelaah dan menganalisis bukti serta data pemeriksaan.",
+        "Melaporkan data hasil kegiatan pemeriksaan.",
+        "Mendukung kegiatan analisis dan dukungan pemeriksaan keuangan negara."
+      ],
+      "dasar": [
+        {"judul": "PermenPANRB No. 13 Tahun 2025 tentang Jabatan Fungsional Pemeriksa (Pasal 7 dan lampiran)", "url": "https://peraturan.go.id/files/permenpanrb-no-13-tahun-2025.pdf"}
+      ]
+    },
+    "Perencana Ahli Pertama": {
+      "jenis": "Jabatan fungsional keahlian, jenjang awal (Ahli Pertama); instansi pembina Bappenas",
+      "ringkas": "Melaksanakan teknis kebijakan perencanaan pembangunan. Di jenjang Ahli Pertama menyiapkan data dan dokumen pendukung.",
+      "tugas_judul": "Yang dikerjakan di jenjang Ahli Pertama",
+      "tugas": [
+        "Menyiapkan data dan dokumen pendukung untuk penyusunan dokumen rencana pembangunan.",
+        "Menyiapkan bahan evaluasi pelaksanaan rencana pembangunan, terutama rencana tahunan."
+      ],
+      "dasar": [
+        {"judul": "PermenPANRB No. 20 Tahun 2024 tentang Jabatan Fungsional Perencana (Pasal 6)", "url": "https://peraturan.bpk.go.id/Download/371873/permenpanrb-no-20-tahun-2024.pdf"}
+      ]
+    },
+    "Pengadministrasi Perkantoran": {
+      "jenis": "Jabatan pelaksana untuk lulusan SLTA",
+      "ringkas": "Melaksanakan dukungan administrasi perkantoran, pemerintahan, dan pelayanan publik (customer service).",
+      "tugas_judul": "Gambaran tugas",
+      "tugas": [
+        "Mengurus administrasi kantor sehari-hari.",
+        "Melayani tamu dan permintaan layanan."
+      ],
+      "catatan": "Formasi ini untuk lulusan SLTA, jadi tidak bisa dilamar dengan ijazah S-1.",
+      "dasar": [
+        {"judul": "Keputusan MenPANRB 2025 tentang Nomenklatur Jabatan Pelaksana ASN di Lingkungan Instansi Pemerintah", "url": "https://jdih.menpan.go.id/common/dokumen/2025kepmenpanrb282.pdf"}
+      ]
+    },
+    "Peneliti dan JF iptek lain": {
+      "jenis": "Kelompok jabatan, bukan satu jabatan",
+      "ringkas": "Baris ini merangkum beberapa jabatan fungsional ilmu pengetahuan dan teknologi di BRIN, diambil dari dokumen kualifikasi, bukan daftar formasi.",
+      "tugas_judul": "Gambaran tugas",
+      "tugas": [],
+      "catatan": "Menurut dokumen kualifikasi BRIN, Studi Pembangunan hanya diterima untuk jenjang S-2/S-3. Rincian tugas tiap jabatan ada di pengumuman BRIN.",
+      "dasar": []
+    }
+  }
+}

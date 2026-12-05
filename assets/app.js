@@ -52,6 +52,8 @@
   const cat = (v) => { const s = String(v == null ? '' : v).trim().toLowerCase(); return s === 'ya' ? 'ya' : s.includes('mirip') ? 'mirip' : s.includes('belum') ? 'belum' : 'tidak'; };
   // Kunci satu baris formasi; harus sama dengan formasi_key() di scripts/build_data.py.
   const fkey = (r) => ['Instansi', 'Jabatan', 'Catatan'].map((k) => String(r[k] == null ? '' : r[k]).replace(/\s+/g, ' ').trim().toLowerCase()).join('|');
+  // Id pendek untuk tautan ke halaman detail (formasi.html#f=<id>); sama dengan fid() di assets/formasi.js.
+  const fid = (r) => { let h = 0x811c9dc5; const s = fkey(r); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
 
   const CAT_COLOR = { ya: 'var(--persis)', mirip: 'var(--mirip)', belum: 'var(--belum)', tidak: 'var(--tidak)' };
   const CAT_LABEL = { ya: 'Ada formasi persis', mirip: 'Hanya prodi mirip (cek dulu di SSCASN)', belum: 'Belum tayang', tidak: 'Tidak ada' };
@@ -658,7 +660,11 @@
       if (k === 'mirip') sc.appendChild(el('span', 'cell-note', MIRIP_NOTE));
       tr.appendChild(sc);
       const q = num(r.Kuota);
-      td(r.Instansi, 'mid'); td(r.Jabatan, 'mid'); td(q == null ? null : F.int(q), 'num'); td(r['Gaji/bulan (Rp juta)'], 'mono');
+      td(r.Instansi, 'mid');
+      const jc = el('td', 'mid'), ja = el('a', 'cell-link', r.Jabatan == null ? '—' : String(r.Jabatan));
+      ja.href = 'formasi.html#f=' + fid(r); ja.title = 'Lihat detail dan tugas jabatan';
+      jc.appendChild(ja); tr.appendChild(jc);
+      td(q == null ? null : F.int(q), 'num'); td(r['Gaji/bulan (Rp juta)'], 'mono');
       td(r['Jurusan terdekat yang tercantum'], 'wide'); td(r.Catatan, 'wide');
       return tr;
     }));

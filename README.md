@@ -30,6 +30,21 @@ Sheet CPNS (Claude Sheets)  ──12.30 & 17.00 WIB──▶  raw/*.json  ──
    Kalau tidak ada yang berubah, tidak ada catatan yang ditambah.
 3. Commit dan push ke `main`; GitHub Pages menerbitkan ulang dalam 1–2 menit.
 
+## Halaman
+
+- `index.html`: ringkasan (angka utama, sebaran per instansi, kuota bidang, keketatan, tabel formasi).
+- `formasi.html`: detail tiap formasi (lokasi, jalur, gaji, syarat) dan ringkasan tugas jabatannya.
+  Tautan langsung: `formasi.html#f=<id>`, dengan id = hash FNV-1a dari `Instansi|Jabatan|Catatan`
+  (fungsi `fid()` di `assets/app.js` dan `assets/formasi.js` harus sama). Nama jabatan di tabel ringkasan
+  menaut ke sini.
+
+## Ringkasan tugas jabatan (`data/jobdesk.json`)
+
+Satu entri per nama jabatan (tanpa akhiran seperti " – Rumpun Akuntansi"): `jenis`, `ringkas`, `tugas_judul`,
+`tugas` (daftar), `catatan` (opsional), dan `dasar` (judul + url peraturan). Isinya diringkas dari peraturan resmi
+(PermenPANRB/KepmenPANRB/peraturan instansi pembina). Jabatan yang belum punya entri tetap tampil dengan pesan
+"belum tersedia". Saat formasi dengan jabatan baru masuk, tambahkan entrinya di sini dengan sumber resmi.
+
 ## Update manual
 
 Ganti isi file di `raw/` (format sama), lalu:

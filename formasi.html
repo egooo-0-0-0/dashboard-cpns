@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail formasi dan tugas jabatan – CPNS 2026 S-1 Studi Pembangunan</title>
+<meta name="description" content="Detail tiap formasi CPNS 2026 yang dipantau untuk lulusan S-1 Studi Pembangunan: lokasi, jalur, gaji, syarat, dan ringkasan tugas jabatan dari peraturan resmi.">
+<meta property="og:title" content="Detail formasi dan tugas jabatan – CPNS 2026 S-1 Studi Pembangunan">
+<meta property="og:description" content="Klik formasi untuk melihat lokasi, jalur, gaji, syarat, dan tugas jabatannya.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='7' y='18' width='4' height='7' fill='%23FAFAFA'/%3E%3Crect x='14' y='12' width='4' height='13' fill='%23FAFAFA'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>
+  try { var t = localStorage.getItem('cpns-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-fx">
+<a class="skip" href="#fx-list">Lewati ke daftar formasi</a>
+<div class="wrap">
+
+<header class="head" id="atas">
+  <nav class="menu" aria-label="Halaman">
+    <a href="./">Ringkasan</a>
+    <a href="formasi.html" aria-current="page">Detail formasi &amp; tugas jabatan</a>
+  </nav>
+  <div class="head-top">
+    <div class="head-title">
+      <h1>Detail formasi dan tugas jabatan</h1>
+      <p class="lede">Pilih formasi di daftar untuk melihat lokasi, jalur, gaji, syarat, dan apa yang dikerjakan di jabatan itu.</p>
+    </div>
+    <div class="head-tools">
+      <div class="seg" id="seg-theme" role="group" aria-label="Tema tampilan">
+        <button type="button" data-theme="auto" aria-pressed="true">Otomatis</button>
+        <button type="button" data-theme="light" aria-pressed="false">Terang</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Gelap</button>
+      </div>
+    </div>
+  </div>
+  <p class="strip" role="note">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v4M8 4.75v.01" stroke-linecap="round"/></svg>
+    <span><b>Tugas jabatan diringkas dari peraturan resmi</b> (PermenPANRB, KepmenPANRB, dan peraturan instansi) dengan bahasa sederhana. Pekerjaan harian tetap mengikuti unit penempatan. Untuk mendaftar, pegang pengumuman di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</span>
+  </p>
+</header>
+
+<main id="konten" class="fx">
+  <section class="card fx-list" id="fx-list" aria-labelledby="h-fx-list">
+    <div class="card-head"><h2 id="h-fx-list">Daftar formasi</h2><span class="count" id="fx-count">—</span></div>
+    <div class="controls">
+      <input class="input" id="fx-q" type="search" placeholder="Cari jabatan, instansi, atau provinsi" aria-label="Cari formasi" autocomplete="off">
+      <div class="seg" data-seg="fxstatus" role="group" aria-label="Kecocokan jurusan">
+        <button type="button" data-v="persismirip" aria-pressed="true">Persis + mirip</button>
+        <button type="button" data-v="ya" aria-pressed="false">Persis</button>
+        <button type="button" data-v="mirip" aria-pressed="false">Mirip</button>
+        <button type="button" data-v="semua" aria-pressed="false">Semua</button>
+      </div>
+      <select class="select" id="fx-inst" aria-label="Pilih instansi"><option value="">Semua instansi</option></select>
+    </div>
+    <div class="fx-groups" id="fx-groups"><p class="msg">Memuat daftar formasi…</p></div>
+  </section>
+
+  <section class="card fx-detail" id="fx-detail" aria-label="Detail formasi" tabindex="-1">
+    <p class="fx-empty">Pilih formasi di daftar untuk melihat detail dan tugas jabatannya.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-note" id="foot-note"><b>Bukan situs resmi pemerintah.</b> Data formasi dari <a href="./">dashboard ringkasan</a> (diperbarui sekitar 12.30 dan 17.00 WIB). Ringkasan tugas jabatan diperbarui <span class="mono" id="jd-at">—</span>. Selalu pegang pengumuman di <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</p>
+</footer>
+
+</div>
+<script src="assets/formasi.js"></script>
+</body>
+</html>

@@ -161,10 +161,15 @@
     if (!o) { box.replaceChildren(el('p', 'fx-empty', 'Pilih formasi di daftar untuk melihat detail dan tugas jabatannya.')); return; }
     const r = o.r, job = jobFor(r.Jabatan), parts = [];
 
-    const back = el('button', 'btn fx-back', 'Kembali ke daftar');
+    // Bilah atas lembar detail di HP: tetap terlihat saat digulir.
+    const bar = el('div', 'fx-topbar');
+    const back = el('button', 'btn fx-back');
     back.type = 'button';
+    back.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    back.append(document.createTextNode('Daftar formasi'));
     back.addEventListener('click', closeDetail);
-    parts.push(back);
+    bar.append(back, el('span', 'fx-topbar-t', r.Jabatan));
+    parts.push(bar);
 
     const head = el('div', 'fx-d-head');
     const pills = el('div', 'fx-d-pills');

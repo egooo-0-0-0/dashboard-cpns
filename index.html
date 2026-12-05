@@ -179,8 +179,15 @@
       <input type="search" class="input" id="tbl-q" placeholder="Cari provinsi, jabatan, atau jurusan" aria-label="Cari formasi">
       <div class="seg" data-seg="tstatus" role="group" aria-label="Kecocokan prodi"><button type="button" data-v="semua" aria-pressed="true">Semua</button><button type="button" data-v="ya" aria-pressed="false">Persis</button><button type="button" data-v="mirip" aria-pressed="false">Mirip</button><button type="button" data-v="lainnya" aria-pressed="false">Lainnya</button><button type="button" data-v="baru" aria-pressed="false">Baru</button></div>
       <select class="select" id="sel-inst" aria-label="Instansi"><option value="">Semua instansi</option></select>
+      <select class="select only-mobile" id="tbl-sort" aria-label="Urutkan formasi">
+        <option value="">Urutan: persis dulu</option>
+        <option value="Kuota|-1">Urutan: kursi terbanyak</option>
+        <option value="Gaji/bulan (Rp juta)|-1">Urutan: gaji tertinggi</option>
+        <option value="Instansi|1">Urutan: instansi A–Z</option>
+        <option value="Jabatan|1">Urutan: jabatan A–Z</option>
+      </select>
     </div>
-    <p class="table-note"><b>Mirip</b> berarti nama prodinya hanya memuat “Studi Pembangunan”: cek dulu di SSCASN apakah formasinya muncul untuk ijazahmu. Klik nama jabatan untuk melihat detail dan tugas jabatannya.<span class="table-hint"> Geser tabel ke samping untuk melihat semua kolom.</span></p>
+    <p class="table-note"><b>Mirip</b> berarti nama prodinya hanya memuat “Studi Pembangunan”: cek dulu di SSCASN apakah formasinya muncul untuk ijazahmu. Klik nama jabatan untuk melihat detail dan tugas jabatannya.</p>
     <div class="tablewrap">
       <table id="tbl">
         <thead><tr>
@@ -195,6 +202,7 @@
         <tbody id="tbody"><tr><td colspan="7" class="msg">Memuat formasi…</td></tr></tbody>
       </table>
     </div>
+    <div class="tbl-more"><button type="button" class="btn" id="tbl-more" hidden>Tampilkan lagi</button></div>
   </section>
 </div>
 </main>

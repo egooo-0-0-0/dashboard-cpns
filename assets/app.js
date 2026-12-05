@@ -30,6 +30,8 @@
   const SLOT_GRACE = 45;   // lewat 45 menit dari jadwal tanpa data baru = peringatan
   const DEFAULT_PROV = 'Jawa Timur';
   const MIRIP_NOTE = 'cek dulu di SSCASN';
+  const TPAGE = 20;   // di HP tabel tampil sebagai kartu, 20 per langkah
+  const mqPhone = window.matchMedia('(max-width: 767px)');
 
   const num = (v) => {
     if (v == null || v === '') return null;
@@ -94,7 +96,7 @@
   const state = {
     data: null, M: null,
     prov: DEFAULT_PROV, inst: null, trend: 'kebutuhan', kek: 'all',
-    tstatus: 'semua', tinst: '', tq: '', sort: { key: null, dir: 1 },
+    tstatus: 'semua', tinst: '', tq: '', sort: { key: null, dir: 1 }, tlimit: 20,
     newKeys: new Set()
   };
   try { const p = localStorage.getItem('cpns-prov'); if (p) state.prov = p; state.inst = localStorage.getItem('cpns-inst'); } catch (e) { /* storage tidak tersedia */ }
@@ -360,7 +362,21 @@
 
     const note = it.note || it.entries.flatMap((e) => (e.catatan || []).map((c) => c.teks)).filter(Boolean).join(' ');
     if (note) {
-      if (latest) box.appendChild(el('p', 'upd-note', note));
+      if (latest) {
+        const p = el('p', 'upd-note', note);
+        box.appendChild(p);
+        if (note.length > 280) {
+          p.classList.add('is-clamp'); p.id = 'upd-note-latest';
+          const t = el('button', 'linkbtn', 'Tampilkan catatan lengkap');
+          t.type = 'button'; t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', p.id);
+          t.addEventListener('click', () => {
+            const open = p.classList.toggle('is-clamp') === false;
+            t.textContent = open ? 'Ringkas lagi' : 'Tampilkan catatan lengkap';
+            t.setAttribute('aria-expanded', String(open));
+          });
+          box.appendChild(t);
+        }
+      }
       else { const d = el('details', 'inline-acc'); d.appendChild(el('summary', null, 'Catatan cek')); d.appendChild(el('p', 'upd-note', note)); box.appendChild(d); }
     }
     return box;
@@ -453,6 +469,8 @@
       });
       return b;
     }));
+    const on = box.querySelector('button[aria-pressed="true"]');
+    if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, on.offsetLeft - 16);   // baris yang bisa digeser di HP
   }
 
   function drawProv() {
@@ -639,36 +657,53 @@
     });
   }
   function drawTable() {
-    const tb = $('tbody');
+    const tb = $('tbody'), more = $('tbl-more');
     const all = state.data.formasi || [];
     const rows = sortRows(filterRows(all));
     $('cnt-rows').textContent = F.int(rows.length);
     $('cnt-all').textContent = F.int(all.length);
     $('cnt-kursi').textContent = F.int(rows.reduce((t, r) => t + (num(r.Kuota) || 0), 0));
     if (!rows.length) {
-      const tr = el('tr'), td = el('td', 'msg', state.tstatus === 'baru' && !state.newKeys.size ? 'Tidak ada formasi baru di pembaruan terakhir.' : 'Tidak ada formasi yang cocok. Coba hapus kata kunci atau pilih Semua.');
+      more.hidden = true;
+      const tr = el('tr', 'is-empty'), td = el('td', 'msg', state.tstatus === 'baru' && !state.newKeys.size ? 'Tidak ada formasi baru di pembaruan terakhir.' : 'Tidak ada formasi yang cocok. Coba hapus kata kunci atau pilih Semua.');
       td.colSpan = 7; tr.appendChild(td); tb.replaceChildren(tr); return;
     }
+    // Di HP baris tampil sebagai kartu; supaya halaman tidak terlalu panjang, tampilkan bertahap.
+    const shown = mqPhone.matches ? rows.slice(0, state.tlimit) : rows;
+    const left = rows.length - shown.length;
+    more.hidden = left <= 0;
+    more.textContent = 'Tampilkan ' + F.int(Math.min(TPAGE, left)) + ' lagi (sisa ' + F.int(left) + ')';
     const lab = { ya: 'Persis', mirip: 'Mirip', lainnya: 'Lainnya' };
-    tb.replaceChildren(...rows.map((r) => {
+    tb.replaceChildren(...shown.map((r) => {
       const tr = el('tr');
-      const td = (txt, cls) => { const c = el('td', cls, txt == null || txt === '' ? '—' : String(txt)); tr.appendChild(c); return c; };
+      const td = (txt, cls, label) => { const c = el('td', cls, txt == null || txt === '' ? '—' : String(txt)); if (label) c.dataset.label = label; tr.appendChild(c); return c; };
       const k = stKey(r['Studi Pembangunan?']);
-      const sc = el('td');
+      const sc = el('td', 'c-st');
       sc.appendChild(el('span', 'pill is-' + k, lab[k]));
       if (state.newKeys.has(fkey(r))) sc.appendChild(el('span', 'pill is-baru', 'Baru'));
       if (k === 'mirip') sc.appendChild(el('span', 'cell-note', MIRIP_NOTE));
       tr.appendChild(sc);
       const q = num(r.Kuota);
-      td(r.Instansi, 'mid');
-      const jc = el('td', 'mid'), ja = el('a', 'cell-link', r.Jabatan == null ? '—' : String(r.Jabatan));
+      // Di HP: instansi + lokasi singkat (provinsi atau unit) supaya kartu tetap ringkas.
+      let lok = null;
+      if (mqPhone.matches) {
+        const c = String(r.Catatan || '');
+        const pv = c.match(/Prov\.\s*([^·]+?)\s*(·|$)/);
+        lok = pv ? pv[1].trim() : (c.includes('·') ? c.split('·')[0].split(' – ')[0].trim().replace(/^Direktorat Jenderal/, 'Ditjen').replace(/^Sekretariat Jenderal/, 'Setjen') : null);
+      }
+      td(r.Instansi + (lok ? ', ' + lok : ''), 'mid c-inst');
+      const jc = el('td', 'mid c-jab'), ja = el('a', 'cell-link', r.Jabatan == null ? '—' : String(r.Jabatan));
       ja.href = 'formasi.html#f=' + fid(r); ja.title = 'Lihat detail dan tugas jabatan';
       jc.appendChild(ja); tr.appendChild(jc);
-      td(q == null ? null : F.int(q), 'num'); td(r['Gaji/bulan (Rp juta)'], 'mono');
-      td(r['Jurusan terdekat yang tercantum'], 'wide'); td(r.Catatan, 'wide');
+      td(q == null ? null : F.int(q) + (mqPhone.matches ? ' kursi' : ''), 'num c-q');
+      td(r['Gaji/bulan (Rp juta)'] ? (mqPhone.matches ? 'Gaji Rp ' + r['Gaji/bulan (Rp juta)'] + ' juta/bulan' : r['Gaji/bulan (Rp juta)']) : null, 'mono c-gaji');
+      td(r['Jurusan terdekat yang tercantum'], 'wide c-jur', 'Jurusan tercantum');
+      td(r.Catatan, 'wide c-cat', 'Catatan');
       return tr;
     }));
   }
+  // Setiap kali saringan/urutan berubah, mulai lagi dari 20 kartu pertama.
+  const tableAgain = () => { state.tlimit = TPAGE; safe('Tabel', drawTable); };
 
   // ================= Kontrol =================
   function fillSelects() {
@@ -715,9 +750,9 @@
   }
   function bindControls() {
     $('sel-prov').addEventListener('change', (e) => setProv(e.target.value));
-    $('sel-inst').addEventListener('change', (e) => { state.tinst = e.target.value; safe('Tabel', drawTable); });
+    $('sel-inst').addEventListener('change', (e) => { state.tinst = e.target.value; tableAgain(); });
     let timer = null;
-    $('tbl-q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.tq = e.target.value; safe('Tabel', drawTable); }, 150); });
+    $('tbl-q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.tq = e.target.value; tableAgain(); }, 150); });
     document.querySelectorAll('.seg[data-seg]').forEach((seg) => {
       const kind = seg.getAttribute('data-seg'), btns = seg.querySelectorAll('button[data-v]');
       btns.forEach((b) => b.addEventListener('click', () => {
@@ -725,15 +760,28 @@
         const v = b.getAttribute('data-v');
         if (kind === 'trend') { state.trend = v; safe('Grafik tren', drawTrend, 'ch-tren'); }
         else if (kind === 'kek') { state.kek = v; safe('Grafik keketatan', drawKek, 'ch-kek'); }
-        else if (kind === 'tstatus') { state.tstatus = v; safe('Tabel', drawTable); }
+        else if (kind === 'tstatus') { state.tstatus = v; tableAgain(); }
       }));
     });
+    $('tbl-sort').addEventListener('change', (e) => {
+      const [key, dir] = e.target.value ? e.target.value.split('|') : [null, 1];
+      state.sort = { key, dir: Number(dir) || 1 };
+      document.querySelectorAll('#tbl th[data-field]').forEach((h) => h.setAttribute('aria-sort', key && h.getAttribute('data-field') === key ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'));
+      tableAgain();
+    });
+    $('tbl-more').addEventListener('click', () => {
+      const before = state.tlimit;
+      state.tlimit += TPAGE; safe('Tabel', drawTable);
+      const next = document.querySelectorAll('#tbody tr')[before];   // fokus ke kartu pertama yang baru muncul
+      if (next) { const a = next.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+    });
+    mqPhone.addEventListener('change', () => safe('Tabel', drawTable));
     document.querySelectorAll('#tbl th[data-field]').forEach((th) => {
       const go = () => {
         const key = th.getAttribute('data-field'), s = state.sort;
         if (s.key === key) s.dir = -s.dir; else { s.key = key; s.dir = key === 'Kuota' || key === 'Gaji/bulan (Rp juta)' ? -1 : 1; }
         document.querySelectorAll('#tbl th[data-field]').forEach((h) => h.setAttribute('aria-sort', h === th ? (s.dir > 0 ? 'ascending' : 'descending') : 'none'));
-        safe('Tabel', drawTable);
+        tableAgain();
       };
       th.addEventListener('click', go);
       th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });

@@ -45,6 +45,10 @@ Satu entri per nama jabatan (tanpa akhiran seperti " – Rumpun Akuntansi"): `je
 (PermenPANRB/KepmenPANRB/peraturan instansi pembina). Jabatan yang belum punya entri tetap tampil dengan pesan
 "belum tersedia". Saat formasi dengan jabatan baru masuk, tambahkan entrinya di sini dengan sumber resmi.
 
+Setelah `build_data.py`, jalankan `python3 scripts/cek_jobdesk.py`. Skrip ini mencetak `BELUM ADA: ...` untuk
+jabatan yang belum punya ringkasan, `SALAH FORMAT: ...` bila entri tidak sesuai format, atau `OK: ...` bila semuanya
+lengkap. Tugas terjadwal menjalankannya di tiap pembaruan dan menambah entri baru bila dasar resminya ditemukan.
+
 ## Update manual
 
 Ganti isi file di `raw/` (format sama), lalu:
@@ -59,6 +63,8 @@ git add raw data && git commit -m "Update data" && git push
 - `index.html`, `assets/style.css`, `assets/app.js` – halaman dan logikanya (tanpa build step).
 - `assets/d3.v7.min.js` – pustaka grafik D3 v7 (disimpan lokal supaya tidak bergantung CDN).
 - `scripts/build_data.py` – pengubah data Sheet → `data/data.json`, dengan validasi dan fallback.
+- `formasi.html`, `assets/formasi.js`, `data/jobdesk.json` – halaman detail formasi dan ringkasan tugas jabatan.
+- `scripts/cek_jobdesk.py` – cek jabatan yang belum punya ringkasan tugas dan format `data/jobdesk.json`.
 - `.nojekyll` – supaya GitHub Pages menyajikan file apa adanya.
 
 Jangan ganti nama tab atau judul kolom di Sheet tanpa menyesuaikan `scripts/build_data.py`.

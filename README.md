@@ -8,10 +8,10 @@ Bukan situs resmi. Pegang selalu pengumuman di [sscasn.bkn.go.id](https://sscasn
 ## Cara kerja
 
 ```
-Sheet CPNS (Claude Sheets)  ──12.30 & 17.00 WIB──▶  raw/*.json  ──scripts/build_data.py──▶  data/data.json  ──▶  index.html
+Sheet CPNS (Claude Sheets)  ──Sen–Jum 12.30 & 17.00 WIB──▶  raw/*.json  ──scripts/build_data.py──▶  data/data.json  ──▶  index.html
 ```
 
-1. Dua kali sehari, sekitar pukul 12.30 dan 17.00 WIB, tugas terjadwal di Claude memperbarui Sheet sumber, lalu membaca lima tabnya
+1. Dua kali sehari pada hari kerja (Senin–Jumat; Sabtu dan Minggu libur), sekitar pukul 12.30 dan 17.00 WIB, tugas terjadwal di Claude memperbarui Sheet sumber, lalu membaca lima tabnya
    dan menyimpan hasil `readCells` apa adanya ke `raw/`:
 
    | File | Tab | Rentang |

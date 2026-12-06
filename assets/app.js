@@ -24,8 +24,9 @@
 
   const DEADLINE = Date.UTC(2026, 11, 21);   // batas pendaftaran SSCASN (WIB)
   const DEADLINE_TEXT = '21 Des 2026';
-  // Jadwal pembaruan (WIB). Tugas mulai ±10 menit lebih awal supaya data tampil sekitar jam ini.
+  // Jadwal pembaruan (WIB), hanya hari kerja. Tugas mulai ±10 menit lebih awal supaya data tampil sekitar jam ini.
   const SLOTS = [[12, 30], [17, 0]];
+  const SLOT_DAYS = [1, 2, 3, 4, 5];   // Senin–Jumat (0 = Minggu, 6 = Sabtu); Sabtu dan Minggu tidak ada pembaruan
   const SLOT_EARLY = 25;   // cek yang tercatat sejak 25 menit sebelum jadwal dihitung untuk jadwal itu
   const SLOT_GRACE = 45;   // lewat 45 menit dari jadwal tanpa data baru = peringatan
   const DEFAULT_PROV = 'Jawa Timur';
@@ -247,14 +248,19 @@
     const badge = $('badge');
     const t = M.tayang.terakhir_cek;
     const now = nowWIB(), today = now.toISOString().slice(0, 10), last = parseT(t);
-    // Jadwal kemarin, hari ini, dan besok sebagai waktu WIB (dibaca seperti UTC, sama dengan parseT).
-    const slots = [-1, 0, 1].flatMap((dd) => SLOTS.map(([h, mi]) =>
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dd, h, mi)));
+    // Jadwal hari kerja dari 3 hari lalu sampai 3 hari ke depan sebagai waktu WIB (dibaca seperti UTC, sama dengan parseT),
+    // supaya Sabtu/Minggu tidak dianggap terlambat dan Senin tetap tersambung ke jadwal Jumat.
+    const Y = now.getUTCFullYear(), Mo = now.getUTCMonth(), D = now.getUTCDate();
+    const slots = [-3, -2, -1, 0, 1, 2, 3].flatMap((dd) =>
+      SLOT_DAYS.includes(new Date(Date.UTC(Y, Mo, D + dd)).getUTCDay())
+        ? SLOTS.map(([h, mi]) => Date.UTC(Y, Mo, D + dd, h, mi)) : []);
     const nowMs = now.getTime(), got = (s) => last && last.getTime() >= s - SLOT_EARLY * 6e4;
     const due = slots.filter((s) => s + SLOT_GRACE * 6e4 <= nowMs).pop();         // jadwal yang mestinya sudah masuk
     const next = slots.find((s) => s + SLOT_GRACE * 6e4 > nowMs && !got(s));       // jadwal yang sedang ditunggu
     const hm = (ms) => { const d = new Date(ms); return String(d.getUTCHours()).padStart(2, '0') + '.' + String(d.getUTCMinutes()).padStart(2, '0'); };
-    const when = (ms) => (new Date(ms).toISOString().slice(0, 10) === today ? 'hari ini ' : 'besok ') + hm(ms);
+    const tomorrow = new Date(Date.UTC(Y, Mo, D + 1)).toISOString().slice(0, 10);
+    const when = (ms) => { const k = new Date(ms).toISOString().slice(0, 10);
+      return (k === today ? 'hari ini ' : k === tomorrow ? 'besok ' : tf.utcFormat('%A ')(new Date(ms))) + hm(ms); };
     badge.className = 'badge';
     if (!last) badge.textContent = '';
     else if (nowMs >= DEADLINE + 864e5) badge.textContent = 'Pendaftaran sudah tutup';

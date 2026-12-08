@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T12:43:03",
+ "generated_at": "2026-12-08T17:09:21",
  "sheet_url": "https://claude.ai/artifact/X7isNtCiockd4ayLqdnhnJ",
  "warnings": [],
  "formasi": [
@@ -1516,6 +1516,14 @@
    "Kebutuhan sudah tayang": 142954.0,
    "Formasi S-1 Studi Pembangunan": 64.0,
    "Yang berubah": "Data portal per 8 Des 12.29 WIB: 23 instansi (dari 22), 28.683 formasi jabatan (dari 21.429), 142.954 kebutuhan (dari 132.498). Cek sebelumnya: 7 Des 17.08 WIB. Instansi baru: Kemdiktisaintek (7.254 formasi jabatan, 10.456 kebutuhan). FORMASI BARU S-1 Studi Pembangunan: 21 formasi/76 kursi Penelaah Teknis Kebijakan Kemdiktisaintek (Subbagian Tata Usaha) di 7 SMA Unggul Garuda Baru: Belitung Timur, Timor Tengah Selatan, Konawe Selatan, Bulungan, Manokwari, Rejang Lebong, Mempawah; tiap sekolah Umum 9 (Bulungan 8), Cum Laude 1, Disabilitas 1. Dicocokkan dengan pengumuman resmi 4471/DST/A3/KP.01.00/2026 Lampiran I no. 167–173 (syarat IPK ≥2,80; IELTS ≥5,5/TOEFL iBT ≥51/PTE ≥45,4). Prioritas utama jadi 64 formasi/518 kursi (dari 43/442); halaman Cari Jurusan masih menulis 63/517 di daftar lain (selisih 1 yang sama seperti sebelumnya). D-IV Studi Pembangunan tetap 41/440. Filter jurusan rekrutmencpns.id dan SSCASN tetap tidak bisa dibuka (izin akses URL tidak terjawab). Prioritas kedua: S-1 Ilmu Ekonomi dan Studi Pembangunan naik dari 15/67 ke 16/69 (3 instansi, kemungkinan besar tambahan dari Kemdiktisaintek), tapi formasinya (1 formasi/2 kursi) belum bisa diidentifikasi, jadi B9 tetap 63 formasi/1.240 kursi; varian lain tidak berubah. Peta: Dosen & Tenaga Teknis Kependidikan Tinggi jadi Belum ada (sebagian tayang)/Kecil; catatan Guru & Tenaga Kependidikan ditambah formasi SMA Unggul Garuda. BKN: 886.583 pelamar per 8 Des (09.30 WIB menurut Liputan6; Radar Solo menulis 11.00 WIB), 359.451 sudah submit; BPKP 41.156, Kemendikdasmen 37.433; ditambahkan ke Acuan Keketatan (baris 26–28). Pelamar BKKBN, BIN, Kemenkeu, BGN dan Kemdiktisaintek per 8 Des tidak ditemukan."
+  },
+  {
+   "Baris": 16,
+   "Tanggal cek": "2026-12-08T17:07:00",
+   "Instansi sudah tayang": 23.0,
+   "Kebutuhan sudah tayang": 142954.0,
+   "Formasi S-1 Studi Pembangunan": 64.0,
+   "Yang berubah": "Data portal per 8 Des 16.46 WIB: tidak berubah sejak cek 12.40 WIB (23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan). Cek sebelumnya: 8 Des 12.40 WIB. Filter jurusan rekrutmencpns.id tetap tidak bisa dibuka (izin akses URL tidak terjawab) dan SSCASN hanya menampilkan \"Memuat Data\", jadi angka prioritas dibaca lagi dari halaman Cari Jurusan rekrutmencpns.id: S-1 Studi Pembangunan 64/518 (daftar lain masih 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053 (semua sama dengan cek siang). Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi karena halaman jurusan dan halaman instansi Kemdiktisaintek tidak bisa dibuka). Kemenpora, salah satu dari 24 instansi yang diumumkan, belum muncul di rekap portal. Pelamar per instansi data BKN 8 Des 09.30 WIB (total tetap 886.583) kini ditemukan untuk BKKBN 8.549, BIN 3.555, Kemenkeu 19.279, BGN 33.413 dan Kemdiktisaintek 4.698; ditambahkan ke Acuan Keketatan (baris 29–33)."
   }
  ],
  "bidang": [
@@ -1938,6 +1946,56 @@
    "Pelamar per kursi": 11.745528710385942,
    "Catatan": "Pelamar per 8 Des 2026 (BKN; 9.649 sudah submit), semua jabatan; kebutuhan 3.187 dari portal. 2 formasi menerima S-1 Studi Pembangunan (BPMP Sumsel), 7 formasi prioritas kedua",
    "Sumber": "Liputan6 (data BKN)"
+  },
+  {
+   "Baris": 29,
+   "Instansi / lingkup": "Kemendukbangga/BKKBN – data sementara 8 Des",
+   "Tahun": 2026.0,
+   "Formasi": 1049.0,
+   "Pelamar": 8549.0,
+   "Pelamar per kursi": 8.149666348903718,
+   "Catatan": "Pelamar per 8 Des 2026 09.30 WIB (BKN; 2.745 sudah submit), semua jabatan BKKBN; formasi 1.049 dari pengumuman 7608/KP.02.02/B4/2026. Penyuluh KB Ahli Pertama (438) menerima S-1 Studi Pembangunan",
+   "Sumber": "JatimTIMES (data BKN)"
+  },
+  {
+   "Baris": 30,
+   "Instansi / lingkup": "BIN – data sementara 8 Des",
+   "Tahun": 2026.0,
+   "Formasi": 300.0,
+   "Pelamar": 3555.0,
+   "Pelamar per kursi": 11.85,
+   "Catatan": "Pelamar per 8 Des 2026 09.30 WIB (BKN; 399 sudah submit); kebutuhan 300 dari portal. Penelaah Teknis Intelijen (2 formasi) menerima S-1 Studi Pembangunan",
+   "Sumber": "JatimTIMES; afu.id (data BKN)"
+  },
+  {
+   "Baris": 31,
+   "Instansi / lingkup": "Kemenkeu – data sementara 8 Des",
+   "Tahun": 2026.0,
+   "Formasi": 1915.0,
+   "Pelamar": 19279.0,
+   "Pelamar per kursi": 10.067362924281984,
+   "Catatan": "Pelamar per 8 Des 2026 09.30 WIB (BKN; 8.350 sudah submit), semua jabatan; kebutuhan 1.915 dari portal. Prioritas kedua: Penelaah Teknis Kebijakan 11 formasi (prodi memuat Studi Pembangunan)",
+   "Sumber": "JatimTIMES; afu.id (data BKN)"
+  },
+  {
+   "Baris": 32,
+   "Instansi / lingkup": "BGN – data sementara 8 Des",
+   "Tahun": 2026.0,
+   "Formasi": 1618.0,
+   "Pelamar": 33413.0,
+   "Pelamar per kursi": 20.65080346106304,
+   "Catatan": "Pelamar per 8 Des 2026 09.30 WIB (BKN; 11.234 sudah submit), semua jabatan; kebutuhan 1.618 dari portal. Prioritas kedua: Penelaah Teknis Kebijakan 44 formasi (S-1 Ekonomi dan Studi Pembangunan)",
+   "Sumber": "JatimTIMES (data BKN)"
+  },
+  {
+   "Baris": 33,
+   "Instansi / lingkup": "Kemdiktisaintek – data sementara 8 Des",
+   "Tahun": 2026.0,
+   "Formasi": 10456.0,
+   "Pelamar": 4698.0,
+   "Pelamar per kursi": 0.4493114001530222,
+   "Catatan": "Pelamar per 8 Des 2026 09.30 WIB (BKN; 573 sudah submit), semua jabatan; kebutuhan 10.456 dari portal, pendaftarannya baru dibuka 5 Des. Penelaah Teknis Kebijakan di 7 SMA Unggul Garuda Baru (21 formasi, 76 kursi) menerima S-1 Studi Pembangunan",
+   "Sumber": "JatimTIMES; afu.id (data BKN)"
   }
  ],
  "ringkasan": [
@@ -1949,7 +2007,7 @@
   {
    "Baris": 2,
    "Item": "Dicek",
-   "Nilai": "8 Des 2026, 12.40 WIB"
+   "Nilai": "8 Des 2026, 17.07 WIB"
   },
   {
    "Baris": 4,
@@ -2032,7 +2090,7 @@
    "Nilai": "sscasn.bkn.go.id → Daftar Formasi → CPNS → pendidikan S-1 → jurusan STUDI PEMBANGUNAN. Ulangi tiap 1–2 hari sampai 9 Des"
   }
  ],
- "sheet_revision": 21,
+ "sheet_revision": 22,
  "pembaruan": [
   {
    "waktu": "2026-12-01T17:05:00",
@@ -3354,6 +3412,54 @@
     {
      "cek": "2026-12-08T12:40:00",
      "teks": "Data portal per 8 Des 12.29 WIB: 23 instansi (dari 22), 28.683 formasi jabatan (dari 21.429), 142.954 kebutuhan (dari 132.498). Cek sebelumnya: 7 Des 17.08 WIB. Instansi baru: Kemdiktisaintek (7.254 formasi jabatan, 10.456 kebutuhan). FORMASI BARU S-1 Studi Pembangunan: 21 formasi/76 kursi Penelaah Teknis Kebijakan Kemdiktisaintek (Subbagian Tata Usaha) di 7 SMA Unggul Garuda Baru: Belitung Timur, Timor Tengah Selatan, Konawe Selatan, Bulungan, Manokwari, Rejang Lebong, Mempawah; tiap sekolah Umum 9 (Bulungan 8), Cum Laude 1, Disabilitas 1. Dicocokkan dengan pengumuman resmi 4471/DST/A3/KP.01.00/2026 Lampiran I no. 167–173 (syarat IPK ≥2,80; IELTS ≥5,5/TOEFL iBT ≥51/PTE ≥45,4). Prioritas utama jadi 64 formasi/518 kursi (dari 43/442); halaman Cari Jurusan masih menulis 63/517 di daftar lain (selisih 1 yang sama seperti sebelumnya). D-IV Studi Pembangunan tetap 41/440. Filter jurusan rekrutmencpns.id dan SSCASN tetap tidak bisa dibuka (izin akses URL tidak terjawab). Prioritas kedua: S-1 Ilmu Ekonomi dan Studi Pembangunan naik dari 15/67 ke 16/69 (3 instansi, kemungkinan besar tambahan dari Kemdiktisaintek), tapi formasinya (1 formasi/2 kursi) belum bisa diidentifikasi, jadi B9 tetap 63 formasi/1.240 kursi; varian lain tidak berubah. Peta: Dosen & Tenaga Teknis Kependidikan Tinggi jadi Belum ada (sebagian tayang)/Kecil; catatan Guru & Tenaga Kependidikan ditambah formasi SMA Unggul Garuda. BKN: 886.583 pelamar per 8 Des (09.30 WIB menurut Liputan6; Radar Solo menulis 11.00 WIB), 359.451 sudah submit; BPKP 41.156, Kemendikdasmen 37.433; ditambahkan ke Acuan Keketatan (baris 26–28). Pelamar BKKBN, BIN, Kemenkeu, BGN dan Kemdiktisaintek per 8 Des tidak ditemukan."
+    }
+   ]
+  },
+  {
+   "waktu": "2026-12-08T17:09:15",
+   "cek": "2026-12-08T17:07:00",
+   "ringkas": {},
+   "formasi_baru": [],
+   "formasi_berubah": [],
+   "formasi_dihapus": [],
+   "bidang_berubah": [],
+   "keketatan_baru": [
+    {
+     "Instansi / lingkup": "Kemendukbangga/BKKBN – data sementara 8 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 8549.0,
+     "Pelamar per kursi": 8.149666348903718
+    },
+    {
+     "Instansi / lingkup": "BIN – data sementara 8 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 3555.0,
+     "Pelamar per kursi": 11.85
+    },
+    {
+     "Instansi / lingkup": "Kemenkeu – data sementara 8 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 19279.0,
+     "Pelamar per kursi": 10.067362924281984
+    },
+    {
+     "Instansi / lingkup": "BGN – data sementara 8 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 33413.0,
+     "Pelamar per kursi": 20.65080346106304
+    },
+    {
+     "Instansi / lingkup": "Kemdiktisaintek – data sementara 8 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 4698.0,
+     "Pelamar per kursi": 0.4493114001530222
+    }
+   ],
+   "keketatan_berubah": [],
+   "catatan": [
+    {
+     "cek": "2026-12-08T17:07:00",
+     "teks": "Data portal per 8 Des 16.46 WIB: tidak berubah sejak cek 12.40 WIB (23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan). Cek sebelumnya: 8 Des 12.40 WIB. Filter jurusan rekrutmencpns.id tetap tidak bisa dibuka (izin akses URL tidak terjawab) dan SSCASN hanya menampilkan \"Memuat Data\", jadi angka prioritas dibaca lagi dari halaman Cari Jurusan rekrutmencpns.id: S-1 Studi Pembangunan 64/518 (daftar lain masih 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053 (semua sama dengan cek siang). Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi karena halaman jurusan dan halaman instansi Kemdiktisaintek tidak bisa dibuka). Kemenpora, salah satu dari 24 instansi yang diumumkan, belum muncul di rekap portal. Pelamar per instansi data BKN 8 Des 09.30 WIB (total tetap 886.583) kini ditemukan untuk BKKBN 8.549, BIN 3.555, Kemenkeu 19.279, BGN 33.413 dan Kemdiktisaintek 4.698; ditambahkan ke Acuan Keketatan (baris 29–33)."
     }
    ]
   }

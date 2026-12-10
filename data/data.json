@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T12:32:16",
+ "generated_at": "2026-12-10T17:02:57",
  "sheet_url": "https://claude.ai/artifact/X7isNtCiockd4ayLqdnhnJ",
  "warnings": [],
  "formasi": [
@@ -1548,6 +1548,14 @@
    "Kebutuhan sudah tayang": 142954.0,
    "Formasi S-1 Studi Pembangunan": 64.0,
    "Yang berubah": "Data portal per 10 Des 10.46 WIB: tidak berubah sejak 8 Des 12.29 WIB (23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan). Cek sebelumnya: 9 Des 17.05 WIB. Filter jurusan rekrutmencpns.id dan SSCASN tidak bisa dibuka (izin akses URL tidak terjawab), jadi angka prioritas dibaca dari halaman Cari Jurusan rekrutmencpns.id: S-1 Studi Pembangunan 64/518 (daftar lain 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053, serta dua prodi salah ketik 1/2 (formasi Kemenkeu DJA yang sudah ada di tabel); semua sama dengan 9 Des. Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi). Batas penayangan rincian (9 Des) sudah lewat dan Kemenpora masih belum muncul di rekap portal. Belum ada angka pelamar BKN yang lebih baru dari 886.583 (8 Des 09.30 WIB; journalistindependent.com 10 Des masih memakai angka ini), jadi Acuan Keketatan tidak diubah."
+  },
+  {
+   "Baris": 20,
+   "Tanggal cek": "2026-12-10T17:02:00",
+   "Instansi sudah tayang": 23.0,
+   "Kebutuhan sudah tayang": 142954.0,
+   "Formasi S-1 Studi Pembangunan": 64.0,
+   "Yang berubah": "Tidak ada perubahan sejak cek 12.31 WIB: data portal per 10 Des 16.20 WIB tetap 23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan (tidak berubah sejak 8 Des 12.29 WIB). Cek sebelumnya: 10 Des 12.31 WIB. Filter jurusan rekrutmencpns.id dan SSCASN tidak bisa dibuka (izin akses URL tidak terjawab), jadi angka prioritas dibaca dari halaman Cari Jurusan rekrutmencpns.id: S-1 Studi Pembangunan 64/518 (daftar lain 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053, serta dua prodi salah ketik 1/2 (formasi Kemenkeu DJA yang sudah ada di tabel); semua sama dengan cek siang. Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi). Kemenpora masih belum muncul di rekap portal. Belum ada angka pelamar BKN yang lebih baru dari 886.583 (8 Des 09.30 WIB; analitica.id dan ringkasan portal 10 Des sore masih memakai angka ini), jadi Acuan Keketatan tidak diubah."
   }
  ],
  "bidang": [
@@ -2031,7 +2039,7 @@
   {
    "Baris": 2,
    "Item": "Dicek",
-   "Nilai": "10 Des 2026, 12.31 WIB"
+   "Nilai": "10 Des 2026, 17.02 WIB"
   },
   {
    "Baris": 4,
@@ -2114,7 +2122,7 @@
    "Nilai": "sscasn.bkn.go.id → Daftar Formasi → CPNS → pendidikan S-1 → jurusan STUDI PEMBANGUNAN. Ulangi tiap 1–2 hari sampai 9 Des"
   }
  ],
- "sheet_revision": 27,
+ "sheet_revision": 28,
  "pembaruan": [
   {
    "waktu": "2026-12-01T17:05:00",
@@ -3535,6 +3543,23 @@
     {
      "cek": "2026-12-10T12:31:00",
      "teks": "Data portal per 10 Des 10.46 WIB: tidak berubah sejak 8 Des 12.29 WIB (23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan). Cek sebelumnya: 9 Des 17.05 WIB. Filter jurusan rekrutmencpns.id dan SSCASN tidak bisa dibuka (izin akses URL tidak terjawab), jadi angka prioritas dibaca dari halaman Cari Jurusan rekrutmencpns.id: S-1 Studi Pembangunan 64/518 (daftar lain 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053, serta dua prodi salah ketik 1/2 (formasi Kemenkeu DJA yang sudah ada di tabel); semua sama dengan 9 Des. Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi). Batas penayangan rincian (9 Des) sudah lewat dan Kemenpora masih belum muncul di rekap portal. Belum ada angka pelamar BKN yang lebih baru dari 886.583 (8 Des 09.30 WIB; journalistindependent.com 10 Des masih memakai angka ini), jadi Acuan Keketatan tidak diubah."
+    }
+   ]
+  },
+  {
+   "waktu": "2026-12-10T17:02:57",
+   "cek": "2026-12-10T17:02:00",
+   "ringkas": {},
+   "formasi_baru": [],
+   "formasi_berubah": [],
+   "formasi_dihapus": [],
+   "bidang_berubah": [],
+   "keketatan_baru": [],
+   "keketatan_berubah": [],
+   "catatan": [
+    {
+     "cek": "2026-12-10T17:02:00",
+     "teks": "Tidak ada perubahan sejak cek 12.31 WIB: data portal per 10 Des 16.20 WIB tetap 23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan (tidak berubah sejak 8 Des 12.29 WIB). Cek sebelumnya: 10 Des 12.31 WIB. Filter jurusan rekrutmencpns.id dan SSCASN tidak bisa dibuka (izin akses URL tidak terjawab), jadi angka prioritas dibaca dari halaman Cari Jurusan rekrutmencpns.id: S-1 Studi Pembangunan 64/518 (daftar lain 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053, serta dua prodi salah ketik 1/2 (formasi Kemenkeu DJA yang sudah ada di tabel); semua sama dengan cek siang. Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi). Kemenpora masih belum muncul di rekap portal. Belum ada angka pelamar BKN yang lebih baru dari 886.583 (8 Des 09.30 WIB; analitica.id dan ringkasan portal 10 Des sore masih memakai angka ini), jadi Acuan Keketatan tidak diubah."
     }
    ]
   }

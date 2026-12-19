@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T18:07:39",
+ "generated_at": "2026-12-19T09:50:41",
  "sheet_url": "https://claude.ai/artifact/X7isNtCiockd4ayLqdnhnJ",
  "warnings": [],
  "formasi": [
@@ -1402,6 +1402,16 @@
    "Jurusan terdekat yang tercantum": "S-1 Studi Pembangunan (di antara 84 prodi D-IV/S-1)",
    "Gaji/bulan (Rp juta)": "9,88–11,67",
    "Catatan": "SMA Unggul Garuda Mempawah Prov. Kalimantan Barat · Penyandang Disabilitas · Subbagian Tata Usaha; D-IV/S-1; IELTS ≥5,5/TOEFL iBT ≥51/PTE ≥45,4"
+  },
+  {
+   "Baris": 144,
+   "Instansi": "Kemdiktisaintek",
+   "Jabatan": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+   "Kuota": 2.0,
+   "Studi Pembangunan?": "Mirip",
+   "Jurusan terdekat yang tercantum": "S-1 Ilmu Ekonomi dan Studi Pembangunan",
+   "Gaji/bulan (Rp juta)": null,
+   "Catatan": "Unit belum diketahui · portal hanya mencatat 1 formasi/2 kursi Kemdiktisaintek untuk prodi ini (teridentifikasi 19 Des) · cek detail di SSCASN"
   }
  ],
  "riwayat": [
@@ -1572,6 +1582,14 @@
    "Kebutuhan sudah tayang": 142954.0,
    "Formasi S-1 Studi Pembangunan": 64.0,
    "Yang berubah": "Tidak ada perubahan sejak cek 11 Des 17.01 WIB: data portal per 14 Des 16.43 WIB tetap 23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan (tidak berubah sejak 8 Des 12.29 WIB; ringkasan portal 14 Des 13.41 WIB juga sama). Cek sebelumnya: 11 Des 17.01 WIB (Sabtu–Minggu tidak ada jadwal). Cek ini dimulai 14.05 WIB dan tertunda sampai sekitar 18.00 WIB karena batas pemakaian alat baca web. Filter jurusan rekrutmencpns.id kini ditolak situsnya (robots), halaman jurusan S-1 Studi Pembangunan galat, dan SSCASN tidak menampilkan angka, jadi angka prioritas dibaca dari halaman Cari Jurusan rekrutmencpns.id (dibaca siang dan dibaca ulang sore): S-1 Studi Pembangunan 64/518 (daftar lain 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053, serta dua prodi salah ketik 1/2 (formasi Kemenkeu DJA yang sudah ada di tabel); semua sama dengan 11 Des. Halaman yang sama juga memuat D-III Studi Pembangunan 27/501 serta S-2 Ekonomi Studi Pembangunan 3/8 dan S-2 Ilmu Ekonomi dan Studi Pembangunan 3/5 (di luar aturan, tidak dihitung). Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi). Kemenpora masih belum muncul di rekap portal. Belum ada angka pelamar BKN yang lebih baru dari 886.583 (8 Des 09.30 WIB; pencarian berita 14 Des tidak menemukan angka baru), jadi Acuan Keketatan tidak diubah."
+  },
+  {
+   "Baris": 23,
+   "Tanggal cek": "2026-12-19T10:00:00",
+   "Instansi sudah tayang": 23.0,
+   "Kebutuhan sudah tayang": 142954.0,
+   "Formasi S-1 Studi Pembangunan": 64.0,
+   "Yang berubah": "Cek manual atas permintaan Ego (jadwal siang & sore sudah dimatikan sejak 11 Des; jadwal 14 Des siang gagal karena batas pemakaian). Cek sebelumnya: 14 Des 18.06 WIB. Data portal per 19 Des 08.38 WIB tetap 23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan (tidak berubah sejak 8 Des 12.29 WIB); Kemenpora masih belum muncul. Filter jurusan rekrutmencpns.id tetap ditolak situsnya (robots) dan SSCASN tidak menampilkan angka, jadi angka dibaca dari halaman jurusan rekrutmencpns.id (data 19 Des 08.08–09.39 WIB): S-1 Studi Pembangunan 64/518 (BKKBN 39/438, Kemdiktisaintek 21/76, BIN 2/2, Kemendikdasmen 2/2), D-IV Studi Pembangunan 41/440, S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053; semua sama dengan 14 Des. Prioritas utama tetap 64 formasi/518 kursi. Prioritas kedua naik dari 63 ke 64 formasi (1.240 → 1.242 kursi): formasi S-1 Ilmu Ekonomi dan Studi Pembangunan yang belum teridentifikasi sejak 8 Des ternyata Kemdiktisaintek, Analis Pengelolaan Keuangan APBN Ahli Pertama, 1 formasi/2 kursi (unit belum diketahui), kini masuk tabel. BKN (infografis via rekrutmencpns.id): 2.190.524 pelamar per 18 Des 09.00 WIB, 1.329.711 sudah submit; ditambahkan ke Acuan Keketatan bersama angka per instansi (baris 34–41); D5 tidak diganti karena pendaftaran masih berjalan sampai 21 Des. Belum ada pengumuman resmi perpanjangan pendaftaran (industry.co.id 16 Des)."
   }
  ],
  "bidang": [
@@ -2044,6 +2062,86 @@
    "Pelamar per kursi": 0.4493114001530222,
    "Catatan": "Pelamar per 8 Des 2026 09.30 WIB (BKN; 573 sudah submit), semua jabatan; kebutuhan 10.456 dari portal, pendaftarannya baru dibuka 5 Des. Penelaah Teknis Kebijakan di 7 SMA Unggul Garuda Baru (21 formasi, 76 kursi) menerima S-1 Studi Pembangunan",
    "Sumber": "JatimTIMES; afu.id (data BKN)"
+  },
+  {
+   "Baris": 34,
+   "Instansi / lingkup": "Nasional – data sementara BKN 18 Des (pendaftaran masih berjalan)",
+   "Tahun": 2026.0,
+   "Formasi": 154052.0,
+   "Pelamar": 2190524.0,
+   "Pelamar per kursi": 14.219380468932568,
+   "Catatan": "Data BKN per 18 Des 2026 09.00 WIB, hari ke-22 dari 25 hari pendaftaran; 1.329.711 sudah submit (61%). Sebelumnya 1,65 juta per 15 Des 15.00 WIB (Databoks). Angka masih akan naik sampai 21 Des",
+   "Sumber": "rekrutmencpns.id (infografis BKN); Databoks"
+  },
+  {
+   "Baris": 35,
+   "Instansi / lingkup": "Kemendukbangga/BKKBN – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 1049.0,
+   "Pelamar": 27787.0,
+   "Pelamar per kursi": 26.489037178265015,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 16.704 sudah submit), semua jabatan BKKBN; formasi 1.049 dari pengumuman 7608/KP.02.02/B4/2026. Penyuluh KB Ahli Pertama (438) menerima S-1 Studi Pembangunan",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
+  },
+  {
+   "Baris": 36,
+   "Instansi / lingkup": "BIN – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 300.0,
+   "Pelamar": 7215.0,
+   "Pelamar per kursi": 24.05,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 2.171 sudah submit); kebutuhan 300 dari portal. Penelaah Teknis Intelijen (2 formasi) menerima S-1 Studi Pembangunan",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
+  },
+  {
+   "Baris": 37,
+   "Instansi / lingkup": "Kemendikdasmen – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 3187.0,
+   "Pelamar": 102485.0,
+   "Pelamar per kursi": 32.157201129588955,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 54.735 sudah submit), semua jabatan; kebutuhan 3.187 dari portal. 2 formasi menerima S-1 Studi Pembangunan (BPMP Sumsel), 7 formasi prioritas kedua",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
+  },
+  {
+   "Baris": 38,
+   "Instansi / lingkup": "Kemenkeu – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 1915.0,
+   "Pelamar": 49582.0,
+   "Pelamar per kursi": 25.891383812010442,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 30.872 sudah submit), semua jabatan; kebutuhan 1.915 dari portal. Prioritas kedua: Penelaah Teknis Kebijakan 11 formasi (prodi memuat Studi Pembangunan)",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
+  },
+  {
+   "Baris": 39,
+   "Instansi / lingkup": "BPKP – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 2007.0,
+   "Pelamar": 90068.0,
+   "Pelamar per kursi": 44.8769307424016,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 57.164 sudah submit), semua jabatan; kebutuhan 2.007 dari portal. Prioritas kedua: Auditor Ahli Pertama 1.050 kursi (D-IV Ilmu Ekonomi dan Studi Pembangunan)",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
+  },
+  {
+   "Baris": 40,
+   "Instansi / lingkup": "BGN – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 1618.0,
+   "Pelamar": 86876.0,
+   "Pelamar per kursi": 53.69344870210136,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 48.462 sudah submit), semua jabatan; kebutuhan 1.618 dari portal. Prioritas kedua: Penelaah Teknis Kebijakan 44 formasi (S-1 Ekonomi dan Studi Pembangunan)",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
+  },
+  {
+   "Baris": 41,
+   "Instansi / lingkup": "Kemdiktisaintek – data sementara 18 Des",
+   "Tahun": 2026.0,
+   "Formasi": 10456.0,
+   "Pelamar": 91971.0,
+   "Pelamar per kursi": 8.796002295332823,
+   "Catatan": "Pelamar per 18 Des 2026 09.00 WIB (BKN; 53.400 sudah submit), semua jabatan; kebutuhan 10.456 dari portal. Penelaah Teknis Kebijakan di 7 SMA Unggul Garuda Baru (21 formasi, 76 kursi) menerima S-1 Studi Pembangunan",
+   "Sumber": "rekrutmencpns.id (infografis BKN)"
   }
  ],
  "ringkasan": [
@@ -2055,7 +2153,7 @@
   {
    "Baris": 2,
    "Item": "Dicek",
-   "Nilai": "14 Des 2026, 18.06 WIB"
+   "Nilai": "19 Des 2026, 10.00 WIB"
   },
   {
    "Baris": 4,
@@ -2085,7 +2183,7 @@
   {
    "Baris": 9,
    "Item": "Prioritas kedua: formasi yang nama prodinya memuat \"Studi Pembangunan\"",
-   "Nilai": 63.0
+   "Nilai": 64.0
   },
   {
    "Baris": 10,
@@ -2138,7 +2236,7 @@
    "Nilai": "sscasn.bkn.go.id → Daftar Formasi → CPNS → pendidikan S-1 → jurusan STUDI PEMBANGUNAN. Ulangi tiap 1–2 hari sampai 9 Des"
   }
  ],
- "sheet_revision": 30,
+ "sheet_revision": 32,
  "pembaruan": [
   {
    "waktu": "2026-12-01T17:05:00",
@@ -3610,6 +3708,94 @@
     {
      "cek": "2026-12-14T18:06:00",
      "teks": "Tidak ada perubahan sejak cek 11 Des 17.01 WIB: data portal per 14 Des 16.43 WIB tetap 23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan (tidak berubah sejak 8 Des 12.29 WIB; ringkasan portal 14 Des 13.41 WIB juga sama). Cek sebelumnya: 11 Des 17.01 WIB (Sabtu–Minggu tidak ada jadwal). Cek ini dimulai 14.05 WIB dan tertunda sampai sekitar 18.00 WIB karena batas pemakaian alat baca web. Filter jurusan rekrutmencpns.id kini ditolak situsnya (robots), halaman jurusan S-1 Studi Pembangunan galat, dan SSCASN tidak menampilkan angka, jadi angka prioritas dibaca dari halaman Cari Jurusan rekrutmencpns.id (dibaca siang dan dibaca ulang sore): S-1 Studi Pembangunan 64/518 (daftar lain 63/517), D-IV Studi Pembangunan 41/440, S-1 Ilmu Ekonomi dan Studi Pembangunan 16/69 (daftar lain 2/6), S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053, serta dua prodi salah ketik 1/2 (formasi Kemenkeu DJA yang sudah ada di tabel); semua sama dengan 11 Des. Halaman yang sama juga memuat D-III Studi Pembangunan 27/501 serta S-2 Ekonomi Studi Pembangunan 3/8 dan S-2 Ilmu Ekonomi dan Studi Pembangunan 3/5 (di luar aturan, tidak dihitung). Prioritas utama tetap 64 formasi/518 kursi; prioritas kedua tetap 63 formasi/1.240 kursi (1 formasi/2 kursi S-1 Ilmu Ekonomi dan Studi Pembangunan masih belum teridentifikasi). Kemenpora masih belum muncul di rekap portal. Belum ada angka pelamar BKN yang lebih baru dari 886.583 (8 Des 09.30 WIB; pencarian berita 14 Des tidak menemukan angka baru), jadi Acuan Keketatan tidak diubah."
+    }
+   ]
+  },
+  {
+   "waktu": "2026-12-19T09:50:41",
+   "cek": "2026-12-19T10:00:00",
+   "ringkas": {
+    "formasi_mirip": [
+     63,
+     64
+    ],
+    "kursi_mirip": [
+     1240.0,
+     1242.0
+    ],
+    "baris_formasi": [
+     140,
+     141
+    ]
+   },
+   "formasi_baru": [
+    {
+     "key": "kemdiktisaintek|analis pengelolaan keuangan apbn ahli pertama|unit belum diketahui · portal hanya mencatat 1 formasi/2 kursi kemdiktisaintek untuk prodi ini (teridentifikasi 19 des) · cek detail di sscasn",
+     "Instansi": "Kemdiktisaintek",
+     "Jabatan": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+     "Kuota": 2.0,
+     "Status": "Mirip",
+     "Catatan": "Unit belum diketahui · portal hanya mencatat 1 formasi/2 kursi Kemdiktisaintek untuk prodi ini (teridentifikasi 19 Des) · cek detail di SSCASN"
+    }
+   ],
+   "formasi_berubah": [],
+   "formasi_dihapus": [],
+   "bidang_berubah": [],
+   "keketatan_baru": [
+    {
+     "Instansi / lingkup": "Nasional – data sementara BKN 18 Des (pendaftaran masih berjalan)",
+     "Tahun": 2026.0,
+     "Pelamar": 2190524.0,
+     "Pelamar per kursi": 14.219380468932568
+    },
+    {
+     "Instansi / lingkup": "Kemendukbangga/BKKBN – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 27787.0,
+     "Pelamar per kursi": 26.489037178265015
+    },
+    {
+     "Instansi / lingkup": "BIN – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 7215.0,
+     "Pelamar per kursi": 24.05
+    },
+    {
+     "Instansi / lingkup": "Kemendikdasmen – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 102485.0,
+     "Pelamar per kursi": 32.157201129588955
+    },
+    {
+     "Instansi / lingkup": "Kemenkeu – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 49582.0,
+     "Pelamar per kursi": 25.891383812010442
+    },
+    {
+     "Instansi / lingkup": "BPKP – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 90068.0,
+     "Pelamar per kursi": 44.8769307424016
+    },
+    {
+     "Instansi / lingkup": "BGN – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 86876.0,
+     "Pelamar per kursi": 53.69344870210136
+    },
+    {
+     "Instansi / lingkup": "Kemdiktisaintek – data sementara 18 Des",
+     "Tahun": 2026.0,
+     "Pelamar": 91971.0,
+     "Pelamar per kursi": 8.796002295332823
+    }
+   ],
+   "keketatan_berubah": [],
+   "catatan": [
+    {
+     "cek": "2026-12-19T10:00:00",
+     "teks": "Cek manual atas permintaan Ego (jadwal siang & sore sudah dimatikan sejak 11 Des; jadwal 14 Des siang gagal karena batas pemakaian). Cek sebelumnya: 14 Des 18.06 WIB. Data portal per 19 Des 08.38 WIB tetap 23 instansi, 28.683 formasi jabatan, 142.954 kebutuhan (tidak berubah sejak 8 Des 12.29 WIB); Kemenpora masih belum muncul. Filter jurusan rekrutmencpns.id tetap ditolak situsnya (robots) dan SSCASN tidak menampilkan angka, jadi angka dibaca dari halaman jurusan rekrutmencpns.id (data 19 Des 08.08–09.39 WIB): S-1 Studi Pembangunan 64/518 (BKKBN 39/438, Kemdiktisaintek 21/76, BIN 2/2, Kemendikdasmen 2/2), D-IV Studi Pembangunan 41/440, S-1 Ekonomi dan Studi Pembangunan 48/126, S-1 Ekonomi Studi Pembangunan 10/54, S-1 Ilmu Ekonomi Studi Pembangunan 7/39, D-IV Ilmu Ekonomi dan Studi Pembangunan 2/1.053; semua sama dengan 14 Des. Prioritas utama tetap 64 formasi/518 kursi. Prioritas kedua naik dari 63 ke 64 formasi (1.240 → 1.242 kursi): formasi S-1 Ilmu Ekonomi dan Studi Pembangunan yang belum teridentifikasi sejak 8 Des ternyata Kemdiktisaintek, Analis Pengelolaan Keuangan APBN Ahli Pertama, 1 formasi/2 kursi (unit belum diketahui), kini masuk tabel. BKN (infografis via rekrutmencpns.id): 2.190.524 pelamar per 18 Des 09.00 WIB, 1.329.711 sudah submit; ditambahkan ke Acuan Keketatan bersama angka per instansi (baris 34–41); D5 tidak diganti karena pendaftaran masih berjalan sampai 21 Des. Belum ada pengumuman resmi perpanjangan pendaftaran (industry.co.id 16 Des)."
     }
    ]
   }

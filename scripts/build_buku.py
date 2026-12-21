@@ -144,7 +144,7 @@ def susun(halaman):
     h += "<p class='catatan'>Setelah minggu ke-6, app memberi tugas pemeliharaan (tryout dan topik terlemah) sampai sehari sebelum SKD.</p></section>"
     h += "<section class='bab'><p class='bab-no'>SUMBER</p><h2>Sumber</h2><p class='ringkas'>Rujukan materi dan cara belajar.</p><ul>"
     for s in M["sumber"]:
-        h += f"<li>{e(s['judul'])}<br><span class='catatan'>{e(s['url'])}</span></li>"
+        h += f"<li>{e(s['judul'])}" + (f"<br><span class='catatan'>{e(s['url'])}</span>" if s['url'] else "") + "</li>"
     h += "</ul></section></body></html>"
     return h
 

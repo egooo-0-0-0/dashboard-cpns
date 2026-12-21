@@ -174,6 +174,98 @@ for a, b, c in itertools.product([True, False], repeat=3):
         if c:
             err("tiu-a05: C bisa lolos")
 
+# ---- Tambahan Desember 2026: soal model 2026 dari cakupan bahan lama ----
+harus("tiu-h06", str(int(Fraction(15, 100) * 360 + Fraction(4, 10) * 85)))
+harus("tiu-h07", str(int(Fraction(25, 10) * Fraction(4, 10) + Fraction(12, 10) / Fraction(3, 10))))
+harus("tiu-h08", str(int(Fraction(3, 8) * 640 - Fraction(5, 16) * 480)))
+assert Fraction(12, 100) ** 2 == Fraction(144, 10000)
+harus("tiu-h09", str(int(Fraction(12, 100) * 50)))
+harus("tiu-h10", "−" + str(-((-4) ** 3 + 5 ** 2 * 2)))
+harus("tiu-k07", "P < Q" if Fraction(3, 7) < Fraction(4, 9) else "P > Q")
+for x, y in itertools.product([1, 2, 7.5], [-1, -3, -0.5]):
+    assert x - y > x + y
+harus("tiu-k08", "P > Q")
+assert Fraction(12 + 15 + 18, 3) == sorted([11, 15, 30])[1]
+harus("tiu-k09", "P = Q")
+assert [a for a in range(-10, 11) if a * a == 2 * a and a != 0] == [2]
+harus("tiu-k10", "P = Q")
+harus("tiu-k11", "P > Q" if 2 ** 5 > 5 ** 2 else "P < Q")
+jam = 8 + 180 // (50 + 40)
+harus("tiu-c09", f"{jam:02d}.00")
+assert Fraction(40 * 30, 60) / (60 - 40) == 1
+harus("tiu-c10", "1 jam")
+harus("tiu-c11", f"{(100000 - 80000) * 100 // 80000}%")
+harus("tiu-c12", "Rp" + f"{int(2000000 * Fraction(6, 100) * Fraction(8, 12)):,}".replace(",", "."))
+harus("tiu-c13", f"{8 * 15 // 12} jam")
+harus("tiu-c14", f"{(46000 - 40000) * 100 // 40000}%")
+anak = [a for a in range(1, 60) if (60 - a) - 5 == 4 * (a - 5)]
+harus("tiu-c15", f"{60 - anak[0]} tahun")
+harus("tiu-c16", f"{6 * 250000 // 100000} km")
+harus("tiu-c17", "1/2" if Fraction(len([n for n in range(1, 7) if n in (2, 3, 5)]), 6) == Fraction(1, 2) else "?")
+harus("tiu-d05", str(6 ** 2))
+harus("tiu-d06", str(50 - 25))
+harus("tiu-d07", str(6 * 7))
+harus("tiu-d08", chr(ord("A") + 21 - 1))
+assert [1, 3, 6, 10, 15] == [ord(c) - 64 for c in "ACFJO"]
+harus("tiu-c11", "25%")
+
+
+def sandi(kata):
+    return "".join(chr(ord(c) + (1 if i % 2 == 0 else -1)) for i, c in enumerate(kata))
+
+
+assert sandi("SORE") == "TNSD"
+harus("tiu-i07", sandi("PINTU"))
+harus("tiu-i09", f"{210 + 30 * 2} orang")
+
+sol = []
+for p in itertools.permutations(range(1, 6)):
+    x = dict(zip("ABCDE", p))  # Ari Budi Citra Dedi Eko
+    if x["D"] == 5 and x["E"] < x["A"] and x["C"] == x["A"] + 1 and x["B"] > x["A"]:
+        sol.append(x)
+satu_jawaban("tiu-a08", sol, lambda s: [k for k, v in s.items() if v == 3][0], "C")
+nama_a08 = {"C": "Citra"}
+harus("tiu-a08", nama_a08["C"])
+
+hari = ["Senin", "Selasa", "Rabu", "Kamis"]
+sol = []
+for p in itertools.permutations(range(4)):
+    r = dict(zip("WXYZ", p))
+    if r["Y"] == 2 and r["W"] < r["X"] and r["X"] != 3 and r["Z"] != 0:
+        sol.append(r)
+satu_jawaban("tiu-a09", sol, lambda s: [k for k, v in s.items() if v == 3][0], "Z")
+
+kotak = ["Merah", "Biru", "Hijau"]
+cocok = []
+for h in kotak:
+    benar = [h == "Merah", h != "Biru", h != "Merah"]
+    if sum(benar) == 1:
+        cocok.append(h)
+if cocok != ["Biru"]:
+    err(f"tiu-a10: jawaban {cocok}")
+harus("tiu-a10", "Biru")
+
+sol = []
+for tim in itertools.product([0, 1], repeat=6):
+    t = dict(zip("ABCDEF", tim))
+    if sum(tim) != 3 or t["A"] != 0:
+        continue
+    if t["A"] == t["B"] or t["C"] != t["A"] or t["D"] != t["B"] or t["E"] == t["C"]:
+        continue
+    sol.append(t)
+satu_jawaban("tiu-a11", sol,
+             lambda s: " dan ".join(k for k in "ABCDF" if s[k] == s["E"]), "B dan D")
+
+kode = []
+for a, b, c in itertools.permutations(range(1, 10), 3):
+    if a % 2 == 0 and b % 2 == 1 and c == b + 2 and a + b + c == 14 and a > c:
+        kode.append(f"{a}{b}{c}")
+if kode != ["635"]:
+    err(f"tiu-a12: kode {kode}")
+harus("tiu-a12", "635")
+urut = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+harus("tiu-a13", urut[(1 + 100) % 7])
+
 jumlah = {"TWK": len(twk), "TIU": len(tiu), "TKP": len(tkp)}
 if salah:
     print("\n".join("SALAH: " + s for s in salah))

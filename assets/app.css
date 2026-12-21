@@ -74,7 +74,7 @@ a { color: var(--tinta); text-decoration-color: var(--garis); text-decoration-th
 strong, b { font-weight: 700; }
 
 /* ---------- Kerangka ---------- */
-.app { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+.app { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); }
 .isi { padding: 20px 18px calc(var(--nav-h) + 28px); max-width: 760px; width: 100%; margin: 0 auto; }
 .nav {
   position: fixed; inset: auto 0 0 0; z-index: 20; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
@@ -226,6 +226,18 @@ table { border-collapse: collapse; width: 100%; font-size: .96rem; line-height: 
 th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); }
 th { font-size: .86rem; color: var(--pudar); font-weight: 700; border-bottom: 2px solid var(--garis); }
 td:first-child { font-weight: 600; white-space: nowrap; }
+table.bungkus td:first-child { white-space: normal; }
+.tabel-wrap:focus-visible { outline: 3px solid var(--garis); outline-offset: 2px; }
+/* Tabel yang tidak muat di layar ditumpuk: tiap baris jadi satu blok, label kolom tampil di atas isinya.
+   Kelas "tumpuk" dipasang oleh app.js hanya kalau tabel memang lebih lebar dari layar. */
+table.tumpuk thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+table.tumpuk, table.tumpuk tbody, table.tumpuk tr, table.tumpuk td { display: block; width: 100%; }
+table.tumpuk tr { padding: 10px 0 12px; border-bottom: 1px solid var(--rule); }
+table.tumpuk tr:first-child { border-top: 2px solid var(--garis); }
+table.tumpuk td { border: 0; padding: 2px 0; white-space: normal; }
+table.tumpuk td:first-child { font-size: 1.02rem; margin-bottom: 4px; }
+table.tumpuk td + td::before { content: attr(data-k); display: block; font-size: .8rem; font-weight: 700; color: var(--pudar); margin-top: 4px; }
+
 .slide-bawah { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 
 /* ---------- Kartu hafalan ---------- */

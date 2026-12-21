@@ -10,9 +10,9 @@ Bukan situs resmi pemerintah. Pegang selalu pengumuman di [sscasn.bkn.go.id](htt
 | Menu | Isi |
 | --- | --- |
 | Hari ini | Rencana 42 hari (21 Des 2026 – 31 Jan 2027), dua sesi pendek per hari, lembar progres berbentuk bulatan LJK, timer fokus 25/50 menit. Setelah hari ke-42 ada tugas pemeliharaan sampai H-1 SKD. |
-| Materi | 15 bab (67 slide) (TWK, TIU, TKP, strategi, SKB BIN), tiap bab diakhiri uji diri 5 soal, dan buku PDF. |
-| Kartu | 84 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
-| Soal | Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
+| Materi | 19 bab (88 slide): TWK, TIU, TKP, strategi, SKB BIN, plus perbandingan buku latihan lama dengan SKD 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 82 halaman. |
+| Kartu | 107 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
+| Soal | Bank 277 soal (TWK 101, TIU 86, TKP 90) ditambah soal figural dan deret yang dibuat otomatis. Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
 | Progres | Grafik skor tryout, akurasi per topik, catatan kesamaptaan (lari 12 menit, pull-up, push-up, sit-up), pengaturan tema dan ukuran teks, ekspor/impor data. |
 
 Model soal mengikuti kisi-kisi KepmenPANRB 674/2026: TIU verbal = silogisme, penalaran induktif, analitis;
@@ -47,6 +47,13 @@ menu Progres untuk pindah perangkat.
 
 Dashboard formasi CPNS 2026 (sebelum 21 Des 2026) diarsipkan di branch `arsip-dashboard-formasi-2026`.
 Untuk mengembalikannya, cukup jadikan branch itu sumber GitHub Pages atau gabungkan ke `main`.
+
+## Bahan lama dari Drive
+
+Ebook latihan Tes CPNS 2018/2019 di Drive (aturan 100 soal / 90 menit) dipakai sebagai peta cakupan.
+Topik yang masih masuk kisi-kisi 2026 ditulis ulang sebagai soal baru (id `twk-x*`, `twk-y*`, dan nomor lanjutan
+di TIU dan TKP). Angka yang sudah kedaluwarsa dikoreksi; daftarnya ada di bab materi “Buku latihan lama vs SKD 2026”.
+Tipe soal yang sudah dihapus (sinonim, antonim, analogi kata, figural ketidaksamaan) tidak dimasukkan.
 
 ## Hak cipta
 

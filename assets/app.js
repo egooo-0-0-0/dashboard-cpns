@@ -288,7 +288,18 @@
     window.scrollTo(0, 0);
   }
   function go(hash) { if (location.hash === hash) rute(); else location.hash = hash; }
-  function render(html) { main.innerHTML = barFokus() + html; }
+  function render(html) { main.innerHTML = barFokus() + html; tandaiTabelGeser(); }
+  // Tabel yang lebih lebar dari layar ditumpuk per baris. Kalau masih kelebaran, beri fokus keyboard dan label.
+  function tandaiTabelGeser() {
+    Array.prototype.forEach.call(main.querySelectorAll('.tabel-wrap'), function (w) {
+      var t = w.querySelector('table');
+      t.classList.remove('tumpuk'); w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label');
+      if (w.scrollWidth > w.clientWidth + 1) t.classList.add('tumpuk');
+      if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Tabel, geser ke samping untuk melihat semua kolom'); }
+    });
+  }
+  var jedaUkur;
+  window.addEventListener('resize', function () { clearTimeout(jedaUkur); jedaUkur = setTimeout(tandaiTabelGeser, 150); });
 
   /* ---------- Timer fokus ---------- */
   function barFokus() {
@@ -374,7 +385,7 @@
     var grup = {};
     D.materi.bab.forEach(function (b) { (grup[b.subtes] = grup[b.subtes] || []).push(b); });
     var h = '<header class="kepala"><h1>Materi</h1><p>Konsep besar dulu, lalu langsung uji diri. Tiap bab 5–8 menit.</p></header>';
-    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">56 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
+    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">82 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
     h += '<div class="blok">';
     ['Umum', 'TWK', 'TIU', 'TKP', 'SKB'].forEach(function (g) {
       if (!grup[g]) return;
@@ -389,10 +400,15 @@
     render(h);
   }
   function htmlTabel(t) {
-    var h = '<div class="tabel-wrap"><table><thead><tr>';
-    t.kepala.forEach(function (k) { h += '<th scope="col">' + esc(k) + '</th>'; });
-    h += '</tr></thead><tbody>';
-    t.baris.forEach(function (b) { h += '<tr>' + b.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; });
+    // Di layar sempit baris tabel bisa ditumpuk jadi blok (lihat tandaiTabelGeser). Peran ARIA dipasang
+    // eksplisit supaya pembaca layar tetap membacanya sebagai tabel walau tampilannya berubah.
+    var panjang = t.baris.some(function (b) { return String(b[0]).length > 18; });
+    var h = '<div class="tabel-wrap"><table role="table"' + (panjang || t.kepala.length > 2 ? ' class="bungkus"' : '') + '><thead role="rowgroup"><tr role="row">';
+    t.kepala.forEach(function (k) { h += '<th scope="col" role="columnheader">' + esc(k) + '</th>'; });
+    h += '</tr></thead><tbody role="rowgroup">';
+    t.baris.forEach(function (b) {
+      h += '<tr role="row">' + b.map(function (c, j) { return '<td role="cell" data-k="' + esc(t.kepala[j] || '') + '">' + esc(c) + '</td>'; }).join('') + '</tr>';
+    });
     return h + '</tbody></table></div>';
   }
   function vSlide(id, i) {
@@ -823,7 +839,7 @@
     h += '<li style="padding:10px 0">' + D.kartu.kartu.length + ' kartu hafalan dengan jadwal ulang otomatis.</li></ul>';
     h += '<h2 style="margin:16px 0 8px">Cara belajar yang dipakai</h2><p>Latihan soal dan belajar berjarak dinilai paling efektif dalam kajian Dunlosky dkk. (2013). Karena itu tiap bab materi diakhiri uji diri, kartu muncul ulang dengan jeda makin panjang, dan rencana memecah belajar menjadi dua sesi pendek per hari.</p>';
     h += '<h2 style="margin:16px 0 8px">Sumber</h2><ul class="daftar">';
-    D.materi.sumber.forEach(function (s) { h += '<li style="padding:10px 0"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.judul) + '</a></li>'; });
+    D.materi.sumber.forEach(function (s) { h += '<li style="padding:10px 0">' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.judul) + '</a>' : esc(s.judul)) + '</li>'; });
     h += '</ul><p class="catatan" style="margin-top:12px">Materi versi ' + esc(D.materi.versi) + '. Soal ditulis baru dan tidak disalin dari buku atau situs lain.</p></div>';
     render(h);
   }

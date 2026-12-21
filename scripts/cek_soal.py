@@ -44,6 +44,10 @@ def cek_file(nama, subtes):
             err(f"{sid}: ada opsi kembar")
         if not s.get("q") or not s.get("bahas"):
             err(f"{sid}: q atau bahas kosong")
+        if "tabel" in s:
+            t = s["tabel"]
+            if not t.get("kepala") or not t.get("baris") or any(len(b) != len(t["kepala"]) for b in t["baris"]):
+                err(f"{sid}: tabel tidak rapi (jumlah kolom tiap baris harus sama dengan kepala)")
         if subtes == "TKP":
             if sorted(s.get("skor", [])) != [1, 2, 3, 4, 5]:
                 err(f"{sid}: skor TKP harus permutasi 1-5")
@@ -265,6 +269,84 @@ if kode != ["635"]:
 harus("tiu-a12", "635")
 urut = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 harus("tiu-a13", urut[(1 + 100) % 7])
+
+# ---- Tambahan dari pemetaan pola soal SKD 2023–2025 ----
+sol = []
+for p in itertools.permutations(range(1, 6)):
+    x = dict(zip("PQRST", p))
+    if x["R"] == x["P"] + 1 and x["Q"] == x["P"] - 1 and x["T"] not in (1, 5) and x["S"] > x["T"]:
+        sol.append(x)
+satu_jawaban("tiu-a14", sol, lambda s: [k for k, v in s.items() if v == 4][0], "T")
+
+nama = ["Gita", "Hana", "Ilham", "Joko", "Kiki", "Lala"]
+sol = []
+for p in itertools.permutations(range(1, 7)):
+    x = dict(zip(nama, p))
+    if (x["Hana"] < x["Gita"] and x["Joko"] < x["Hana"] and x["Ilham"] > x["Gita"]
+            and x["Kiki"] > x["Ilham"] and x["Lala"] == 6):
+        sol.append(x)
+satu_jawaban("tiu-a15", sol, lambda s: [k for k, v in s.items() if v == 4][0], "Ilham")
+
+tujuan = ["Bali", "Lombok", "Flores", "Toba"]
+sol = []
+for p in itertools.permutations(tujuan):
+    x = dict(zip(["Ari", "Bela", "Cici", "Dani"], p))
+    if (x["Dani"] == "Flores" and x["Ari"] != "Toba" and (x["Ari"] != "Bali" or x["Cici"] == "Toba")
+            and x["Bela"] != "Lombok" and x["Cici"] != "Bali"):
+        sol.append(x)
+satu_jawaban("tiu-a16", sol, lambda s: [k for k, v in s.items() if v == "Bali"][0], "Bela")
+
+import heapq
+jalan = {("A", "B"): 4, ("A", "C"): 2, ("C", "B"): 1, ("B", "D"): 5, ("C", "D"): 8, ("C", "E"): 10, ("D", "E"): 2}
+graf = {}
+for (u, v), w in jalan.items():
+    graf.setdefault(u, []).append((v, w)); graf.setdefault(v, []).append((u, w))
+jarak = {"A": 0}; antre = [(0, "A")]
+while antre:
+    d, u = heapq.heappop(antre)
+    for v, w in graf[u]:
+        if d + w < jarak.get(v, 1e9):
+            jarak[v] = d + w; heapq.heappush(antre, (d + w, v))
+harus("tiu-a17", f"{jarak['E']} km")
+harus("tiu-a18", "09.00, {:02d}.00, 21.00".format(9 + (21 - 9) // 2))
+
+sol = []
+for p in itertools.permutations(range(6)):
+    x = dict(zip(["Andi", "Budi", "Cici", "Dewi", "Eka", "Fani"], p))  # 0-2 depan kiri-kanan, 3-5 belakang
+    if (x["Cici"] == 0 and x["Eka"] == 3 and x["Andi"] == x["Budi"] + 3 and (x["Dewi"] < 3) != (x["Andi"] < 3)
+            and x["Fani"] == x["Andi"] + 1 and x["Andi"] // 3 == x["Fani"] // 3):
+        sol.append(x)
+satu_jawaban("tiu-a19", sol, lambda s: [k for k, v in s.items() if v == s["Fani"] - 3][0], "Dewi")
+
+def tabel_dari(sid):
+    return tiu[sid]["tabel"]["baris"]
+
+b = tabel_dari("tiu-c18")
+urut = sorted(b, key=lambda r: (-int(r[1]), int(r[2])))
+harus("tiu-c18", ", ".join(r[0] for r in urut))
+b = tabel_dari("tiu-c19")
+rata = sorted(b, key=lambda r: -(int(r[1]) + int(r[2])))
+harus("tiu-c19", f"{rata[0][0]} dan {rata[1][0]}")
+b = tabel_dari("tiu-c20")
+harus("tiu-c20", max(b, key=lambda r: abs(int(r[1]) - int(r[2])))[0])
+rp = lambda t: int(t.replace("Rp", "").replace(".", ""))
+b = tabel_dari("tiu-c21")
+harus("tiu-c21", min(b, key=lambda r: rp(r[1]) * (100 - int(r[2].rstrip("%"))))[0])
+b = tabel_dari("tiu-c22")
+untung = {r[0]: rp(r[1]) * int(r[2].rstrip("%")) * int(r[3]) for r in b}
+harus("tiu-c22", max(untung, key=untung.get))
+harus("tiu-c23", f"{int(Fraction(6, 90) * 165)} liter")
+harus("tiu-c24", f"{12 * (20 - 5) // (20 - 5 - 3) - 12} orang")
+P, Q = Fraction(25, 100) * 360, Fraction(3, 5) * 75
+assert P == 2 * Q
+harus("tiu-k12", "P = 2Q")
+X, Y = Fraction(600, 15), 30
+assert 3 * X == 4 * Y
+harus("tiu-k13", "3X = 4Y")
+assert sorted({x for x in range(-10, 11) if x * x == 16}) == [-4, 4]
+harus("tiu-k14", "Hubungan P dan Q tidak dapat ditentukan")
+harus("tiu-h11", str(int(Fraction(125, 1000) * 64 + Fraction(75, 100) * 48)))
+harus("tiu-h12", str(int(Fraction(125, 1000) * 480 + Fraction(2, 3) * 270)))
 
 jumlah = {"TWK": len(twk), "TIU": len(tiu), "TKP": len(tkp)}
 if salah:

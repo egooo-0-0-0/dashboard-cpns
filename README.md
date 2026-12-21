@@ -10,9 +10,9 @@ Bukan situs resmi pemerintah. Pegang selalu pengumuman di [sscasn.bkn.go.id](htt
 | Menu | Isi |
 | --- | --- |
 | Hari ini | Rencana 42 hari (21 Des 2026 – 31 Jan 2027), dua sesi pendek per hari, lembar progres berbentuk bulatan LJK, timer fokus 25/50 menit. Setelah hari ke-42 ada tugas pemeliharaan sampai H-1 SKD. |
-| Materi | 19 bab (88 slide): TWK, TIU, TKP, strategi, SKB BIN, plus perbandingan buku latihan lama dengan SKD 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 82 halaman. |
-| Kartu | 107 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
-| Soal | Bank 277 soal (TWK 101, TIU 86, TKP 90) ditambah soal figural dan deret yang dibuat otomatis. Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
+| Materi | 20 bab (103 slide): TWK, TIU, TKP, strategi, SKB BIN, pola soal asli SKD 2023–2025, dan perbandingan buku latihan lama dengan SKD 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 94 halaman. |
+| Kartu | 118 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
+| Soal | Bank 341 soal (TWK 131, TIU 108, TKP 102) ditambah soal figural dan deret yang dibuat otomatis. Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
 | Progres | Grafik skor tryout, akurasi per topik, catatan kesamaptaan (lari 12 menit, pull-up, push-up, sit-up), pengaturan tema dan ukuran teks, ekspor/impor data. |
 
 Model soal mengikuti kisi-kisi KepmenPANRB 674/2026: TIU verbal = silogisme, penalaran induktif, analitis;
@@ -37,6 +37,7 @@ menu Progres untuk pindah perangkat.
 
 1. Soal: tambahkan objek ke `data/soal-*.json`. TWK/TIU pakai `kunci` (indeks opsi 0–4), TKP pakai `skor`
    (permutasi 1–5). Opsi selalu diacak saat tampil, jadi jangan tulis “Opsi A” di pembahasan.
+   Soal boleh punya `tabel` berbentuk `{"kepala": [...], "baris": [[...], ...]}`; tabel tampil di bawah teks soal.
    Lalu jalankan `python3 scripts/cek_soal.py` (cek format, kunci, dan hitungan TIU).
 2. Materi: ubah `data/materi.json`, lalu `python3 scripts/build_buku.py` untuk menyusun ulang PDF
    (butuh `pip install playwright pypdf` dan `playwright install chromium`).
@@ -54,6 +55,10 @@ Ebook latihan Tes CPNS 2018/2019 di Drive (aturan 100 soal / 90 menit) dipakai s
 Topik yang masih masuk kisi-kisi 2026 ditulis ulang sebagai soal baru (id `twk-x*`, `twk-y*`, dan nomor lanjutan
 di TIU dan TKP). Angka yang sudah kedaluwarsa dikoreksi; daftarnya ada di bab materi “Buku latihan lama vs SKD 2026”.
 Tipe soal yang sudah dihapus (sinonim, antonim, analogi kata, figural ketidaksamaan) tidak dimasukkan.
+
+Buku latihan SKD 2026 berisi soal ingatan peserta 2023–2025 (hasil pindai, dibaca dengan OCR) dipakai untuk memetakan
+bentuk soal yang sering keluar. Hasilnya soal baru `twk-z*`, TIU dan TKP bernomor lanjutan, soal TIU bertabel
+(field `tabel`), dan bab “Pola soal asli SKD 2023–2025”. Butir soal dari buku itu tidak disalin.
 
 ## Hak cipta
 

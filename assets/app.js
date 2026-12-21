@@ -177,7 +177,7 @@
     if (item.g) { var g = item.g; return { id: g.id, subtes: 'TIU', topik: g.topik, q: g.q, fig: g.fig, opsi: g.opsi, kunci: g.kunci, bahas: g.bahas }; }
     var b = D.bank[item.r];
     if (!b) return null;
-    var o = { id: b.id, subtes: b.subtes, topik: b.topik, q: b.q, opsi: item.p.map(function (i) { return b.opsi[i]; }), bahas: b.bahas };
+    var o = { id: b.id, subtes: b.subtes, topik: b.topik, q: b.q, tabel: b.tabel, opsi: item.p.map(function (i) { return b.opsi[i]; }), bahas: b.bahas };
     if (b.subtes === 'TKP') o.skor = item.p.map(function (i) { return b.skor[i]; });
     else o.kunci = item.p.indexOf(b.kunci);
     return o;
@@ -385,7 +385,7 @@
     var grup = {};
     D.materi.bab.forEach(function (b) { (grup[b.subtes] = grup[b.subtes] || []).push(b); });
     var h = '<header class="kepala"><h1>Materi</h1><p>Konsep besar dulu, lalu langsung uji diri. Tiap bab 5–8 menit.</p></header>';
-    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">82 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
+    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">94 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
     h += '<div class="blok">';
     ['Umum', 'TWK', 'TIU', 'TKP', 'SKB'].forEach(function (g) {
       if (!grup[g]) return;
@@ -591,7 +591,7 @@
     var h = '<div class="soal-atas"><a class="btn btn-tenang btn-kecil" href="#/soal" data-act="keluar-latihan">Berhenti</a><span class="label-tes">' + q.subtes + ': ' + esc(namaTopik(q.topik)) + '</span><span class="mono pudar">' + (sesi.i + 1) + ' / ' + sesi.items.length + '</span></div>';
     h += '<div class="batang" aria-hidden="true">' + sesi.items.map(function (_, k) { return '<i class="' + (k <= sesi.i ? 'aktif' : '') + '"></i>'; }).join('') + '</div>';
     h += '<h1 class="sr-only">Soal ' + (sesi.i + 1) + '</h1>';
-    h += htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>';
+    h += htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>' + (q.tabel ? htmlTabel(q.tabel) : '');
     if (!sudah && sesi.i === 0) h += '<p class="catatan" style="margin:-6px 0 12px">Pilih satu jawaban. Pembahasan langsung muncul.</p>';
     h += htmlOpsi(q, sudah ? pilih : null, sudah, 'lat');
     h += '<div aria-live="polite">';
@@ -653,12 +653,13 @@
     var sub = q.subtes;
     var h = '<div class="cat-atas"><span class="waktu" data-waktu role="timer" aria-label="Sisa waktu">' + (A.batas ? mmss(A.batas - Date.now()) : '∞') + '</span><span class="posisi" aria-label="Soal ' + (i + 1) + ' dari ' + A.items.length + '">' + (i + 1) + '/' + A.items.length + '</span><button class="btn btn-tenang btn-kecil" data-act="buka-grid">Daftar</button><button class="btn btn-kecil" data-act="tryout-selesai">Selesai</button></div>';
     h += '<span class="label-tes" style="margin-bottom:12px">' + sub + '</span><h1 class="sr-only">Soal ' + (i + 1) + ', ' + sub + '</h1>';
-    h += htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>' + htmlOpsi(q, A.jawab[i], false, 'cat');
+    h += htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>' + (q.tabel ? htmlTabel(q.tabel) : '') + htmlOpsi(q, A.jawab[i], false, 'cat');
     h += '<p class="catatan hint-kb" style="margin-top:14px">Pintasan papan ketik: A–E memilih jawaban, panah kiri dan kanan berpindah soal, R menandai ragu-ragu.</p>';
     h += '<div class="cat-bawah"><button class="btn btn-dua" data-act="cat-geser" data-arah="-1"' + (i === 0 ? ' disabled' : '') + '>Sebelumnya</button><button class="btn btn-tenang btn-ragu" data-act="cat-ragu" aria-pressed="' + !!A.ragu[i] + '">Ragu-ragu</button><button class="btn" data-act="cat-geser" data-arah="1">' + (i === A.items.length - 1 ? 'Ke daftar' : 'Berikutnya') + '</button></div>';
     h += '<dialog id="dlg-grid" aria-labelledby="h-grid"><h2 id="h-grid" style="margin-bottom:8px">Daftar soal</h2><p class="catatan">Hitam: sudah dijawab. Kuning: ragu-ragu. Garis merah muda: soal ini.</p><div id="grid-isi">' + gridNomor() + '</div><div class="deret-btn" style="margin-top:14px"><button class="btn btn-dua" data-act="tutup-dlg">Tutup</button></div></dialog>';
     h += '<dialog id="dlg-selesai" aria-labelledby="h-sls"><h2 id="h-sls" style="margin-bottom:8px">Selesaikan tryout?</h2><p id="sls-info" style="margin-bottom:14px"></p><div class="deret-btn"><button class="btn btn-dua" data-act="tutup-dlg">Kembali mengerjakan</button><button class="btn" data-act="tryout-kumpul">Ya, nilai sekarang</button></div></dialog>';
     main.innerHTML = h;
+    tandaiTabelGeser();
     var h1 = main.querySelector('h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
     mulaiDetik();
@@ -739,7 +740,7 @@
     i = Math.max(0, Math.min(t.items.length - 1, i));
     var q = tampil(t.items[i]);
     var h = '<div class="soal-atas"><a class="btn btn-tenang btn-kecil" href="#/hasil/' + t.id + '">Ringkasan hasil</a><span class="label-tes">' + q.subtes + ': ' + esc(namaTopik(q.topik)) + '</span><span class="mono pudar">' + (i + 1) + ' / ' + t.items.length + '</span></div>';
-    h += '<h1 class="sr-only">Pembahasan soal ' + (i + 1) + '</h1>' + htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>' + htmlOpsi(q, t.jawab[i], true, 'bhs');
+    h += '<h1 class="sr-only">Pembahasan soal ' + (i + 1) + '</h1>' + htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>' + (q.tabel ? htmlTabel(q.tabel) : '') + htmlOpsi(q, t.jawab[i], true, 'bhs');
     var n = nilaiJawab(q, t.jawab[i]);
     var ok = q.subtes === 'TKP' ? n >= 4 : n === 5;
     h += '<div class="umpan ' + (t.jawab[i] == null ? 'no' : ok ? 'ok' : 'no') + '"><p class="vonis">' + (t.jawab[i] == null ? 'Tidak dijawab (nilai 0)' : q.subtes === 'TKP' ? 'Nilai ' + n + ' dari 5' : ok ? '✓ Benar' : '✕ Salah') + '</p><p>' + esc(q.bahas) + '</p></div>';

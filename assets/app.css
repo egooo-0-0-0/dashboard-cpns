@@ -369,3 +369,6 @@ hr.putus { border: 0; border-top: 2px dashed var(--garis-tipis); margin: 18px 0;
 @media print {
   .nav, .bar-aksi, .cat-bawah, .fokus { display: none !important; }
 }
+
+/* Tabel di dalam soal: beri jarak ke petunjuk dan opsi di bawahnya. */
+.soal-teks + .tabel-wrap { margin-bottom: 20px; }

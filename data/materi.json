@@ -55,6 +55,17 @@
       ]
     },
     {
+      "id": "pola-asli", "subtes": "Umum", "judul": "Pola soal asli SKD 2023–2025", "menit": 6,
+      "ringkas": "Bentuk soal yang paling sering muncul menurut kumpulan soal ingatan peserta, dan cara menghadapinya.",
+      "slide": [
+        {"judul": "Yang paling sering muncul", "isi": "Diringkas dari buku latihan SKD 2026 yang memuat soal ingatan peserta 2023–2025.", "tabel": {"kepala": ["Subtes", "Bentuk yang sering keluar"], "baris": [["TWK", "Soal kasus “bagaimana/mengapa”, pengamalan sila, hubungan antarlembaga negara, nilai dari tokoh sejarah, bela negara di era digital"], ["TIU", "Silogisme dengan kalimat sehari-hari, penalaran analitis (tumpukan, kursi, kelompok, rute), tabel data, perbandingan kuantitatif berkoefisien, soal cerita perbandingan"], ["TKP", "Pelayanan dengan dilema: darurat vs antrean, warga rentan, anggaran terbatas, keluhan publik"]]}, "catatan": "App menulis soal baru dengan pola yang sama. Butir soal dari buku tidak disalin."},
+        {"judul": "TWK: soal pernyataan bernomor", "isi": "Contoh: “Perilaku yang mencerminkan sila keempat ditunjukkan nomor …”", "poin": ["Nilai tiap nomor dulu: tulis B atau S di kertas buram.", "Coret semua opsi yang memuat nomor bernilai S.", "Biasanya tersisa satu opsi. Kalau tersisa dua, cek ulang nomor yang kamu ragukan saja."]},
+        {"judul": "TWK: soal kasus “bagaimana/mengapa”", "isi": "Jawaban yang benar biasanya paling langsung menjawab inti kasus.", "poin": ["Cari kata kunci nilai di soal: keadilan, persatuan, musyawarah, integritas, bela negara.", "Buang opsi yang benar secara umum tapi tidak menjawab kasusnya.", "Buang opsi ekstrem: melarang, menghapus, memaksa, mengabaikan."], "jebakan": "Opsi yang terdengar paling nasionalis belum tentu paling tepat. Pilih yang paling sesuai dengan nilai yang ditanya."},
+        {"judul": "TKP: dilema pelayanan yang sering keluar", "isi": "Arah jawaban bernilai 5 untuk situasi yang berulang.", "tabel": {"kepala": ["Situasi", "Arah jawaban bernilai 5"], "baris": [["Pasien gawat di tengah antrean", "Tangani dulu sesuai prosedur darurat, lalu jelaskan ke antrean"], ["Warga lansia atau disabilitas kesulitan", "Datangi dan layani langsung, lalu usulkan perbaikan fasilitas"], ["Anggaran atau stok terbatas", "Prioritas sesuai aturan, terbuka, dan ajukan tambahan lewat jalur resmi"], ["Keluhan viral", "Akui, telusuri dua pihak, perbaiki standar layanan"], ["Pihak minta didahulukan tanpa alasan sah", "Tolak dengan santun dan tawarkan jalur yang lebih praktis"]]}},
+        {"judul": "Isi buku 2026 yang sudah tidak dipakai", "isi": "Buku latihan terbitan 2025 masih memakai kisi-kisi KepmenPANRB 321/2024. SKD Februari 2027 memakai KepmenPANRB 674/2026.", "tabel": {"kepala": ["Di buku", "Status di 2026"], "baris": [["Analogi kata dan kalimat", "Diganti penalaran induktif"], ["Figural ketidaksamaan", "Diganti penalaran matriks"], ["Pola kalimat (SPOK) sebagai TIU", "Tidak ada di kisi-kisi TIU"]]}, "catatan": "Bagian lain buku itu, seperti TWK, silogisme, analitis, tabel, dan TKP, masih sesuai."}
+      ]
+    },
+    {
       "id": "pancasila", "subtes": "TWK", "judul": "Pancasila: sejarah dan kedudukan", "menit": 7, "latihan": ["pilar-negara"],
       "ringkas": "Dari BPUPKI sampai 18 Agustus 1945, plus kedudukan Pancasila dalam hukum.",
       "slide": [
@@ -136,7 +147,8 @@
         {"judul": "DPR: fungsi dan hak", "isi": "Pasal 20A membedakan hak lembaga dan hak anggota.", "tabel": {"kepala": ["Jenis", "Isi"], "baris": [["Fungsi", "Legislasi, anggaran, pengawasan"], ["Hak DPR", "Interpelasi (meminta keterangan), angket (menyelidiki), menyatakan pendapat"], ["Hak anggota", "Mengajukan pertanyaan, menyampaikan usul dan pendapat, imunitas"]]}, "jebakan": "Hak imunitas milik anggota DPR, bukan lembaga DPR."},
         {"judul": "Wewenang presiden yang butuh lembaga lain", "isi": "Pasangkan wewenang dengan lembaga yang memberi pertimbangan atau persetujuan.", "tabel": {"kepala": ["Wewenang presiden", "Dengan", "Pasal"], "baris": [["Grasi dan rehabilitasi", "Pertimbangan MA", "14 (1)"], ["Amnesti dan abolisi", "Pertimbangan DPR", "14 (2)"], ["Mengangkat dan menerima duta", "Pertimbangan DPR", "13"], ["Menyatakan perang, membuat perdamaian dan perjanjian", "Persetujuan DPR", "11"], ["Perppu", "Persetujuan DPR di sidang berikutnya. Kalau ditolak, harus dicabut", "22"]]}},
         {"judul": "Otonomi daerah", "isi": "UU 23/2014 tentang Pemerintahan Daerah, beserta perubahannya.", "tabel": {"kepala": ["Asas", "Artinya"], "baris": [["Desentralisasi", "Pusat menyerahkan urusan pemerintahan kepada daerah otonom"], ["Dekonsentrasi", "Pusat melimpahkan sebagian urusan kepada gubernur sebagai wakil pemerintah pusat, atau kepada instansi vertikal"], ["Tugas pembantuan", "Pusat menugasi daerah melaksanakan sebagian urusan pusat"]]}, "jebakan": "Buku lama masih memakai UU 32/2004 yang sudah tidak berlaku."},
-        {"judul": "Pemilu dan HAM", "isi": "Nomor undang-undang yang perlu kamu pegang.", "tabel": {"kepala": ["Topik", "Yang perlu diingat"], "baris": [["Asas pemilu", "Langsung, umum, bebas, rahasia, jujur, adil; lima tahun sekali (Pasal 22E)"], ["UU 7/2017", "Penyelenggara pemilu: KPU, Bawaslu, DKPP"], ["UU 39/1999", "Hak asasi manusia, dasar Komnas HAM"], ["UU 26/2000", "Pengadilan HAM. Pelanggaran HAM berat: genosida dan kejahatan terhadap kemanusiaan"], ["DUHAM", "Disahkan PBB 10 Desember 1948"]]}}
+        {"judul": "Pemilu dan HAM", "isi": "Nomor undang-undang yang perlu kamu pegang.", "tabel": {"kepala": ["Topik", "Yang perlu diingat"], "baris": [["Asas pemilu", "Langsung, umum, bebas, rahasia, jujur, adil; lima tahun sekali (Pasal 22E)"], ["UU 7/2017", "Penyelenggara pemilu: KPU, Bawaslu, DKPP"], ["UU 39/1999", "Hak asasi manusia, dasar Komnas HAM"], ["UU 26/2000", "Pengadilan HAM. Pelanggaran HAM berat: genosida dan kejahatan terhadap kemanusiaan"], ["DUHAM", "Disahkan PBB 10 Desember 1948"]]}},
+        {"judul": "Lembaga pengawas dan peradilan", "isi": "Soal 2023–2025 sering menanyakan hubungan antarlembaga.", "tabel": {"kepala": ["Lembaga", "Tugas yang sering ditanya"], "baris": [["Mahkamah Agung", "Kasasi; menguji peraturan di bawah UU terhadap UU; pertimbangan grasi dan rehabilitasi"], ["Mahkamah Konstitusi", "Menguji UU terhadap UUD, sengketa kewenangan lembaga, pembubaran partai, perselisihan hasil pemilu. Putusannya final"], ["Komisi Yudisial", "Mengusulkan pengangkatan hakim agung; menjaga kehormatan dan perilaku hakim"], ["BPK", "Memeriksa keuangan negara; hasilnya diserahkan ke DPR, DPD, DPRD"], ["Ombudsman", "Mengawasi pelayanan publik dan maladministrasi (UU 37/2008)"], ["PTUN", "Mengadili sengketa keputusan tata usaha negara"]]}, "catatan": "APBN: kalau DPR tidak menyetujui RAPBN, pemerintah menjalankan APBN tahun lalu (Pasal 23 ayat 3)."}
       ]
     },
     {
@@ -167,7 +179,10 @@
          "poin": ["Cinta tanah air.", "Sadar berbangsa dan bernegara.", "Setia pada Pancasila sebagai ideologi negara.", "Rela berkorban untuk bangsa dan negara.", "Kemampuan awal bela negara: sehat jasmani-rohani, disiplin, ulet."],
          "contoh": "Ancaman nonmiliter: narkoba, serangan siber, hoaks yang memecah belah, krisis ekonomi. Bela negara bagi ASN: bekerja jujur, profesional, dan menjaga rahasia negara."},
         {"judul": "Nilai dasar ASN", "isi": "BerAKHLAK menjadi nilai dasar ASN dalam UU 20/2023.",
-         "poin": ["Berorientasi pelayanan dan Akuntabel.", "Kompeten dan Harmonis.", "Loyal dan Adaptif.", "Kolaboratif."]}
+         "poin": ["Berorientasi pelayanan dan Akuntabel.", "Kompeten dan Harmonis.", "Loyal dan Adaptif.", "Kolaboratif."]},
+        {"judul": "Tokoh dan nilai yang sering ditanya", "isi": "Soal menanyakan nilai yang bisa diteladani, bukan sekadar tahun.", "tabel": {"kepala": ["Tokoh", "Kisah", "Nilai"], "baris": [["Mohammad Hatta", "Hidup sederhana, tidak memakai fasilitas negara untuk kepentingan pribadi", "Integritas"], ["Ki Hajar Dewantara", "Mendirikan Taman Siswa (3 Juli 1922) yang mandiri dari pemerintah kolonial", "Kemandirian, keberanian memegang prinsip"], ["dr. Wahidin Sudirohusodo", "Menggalang dana pendidikan pelajar pribumi, mengilhami Budi Utomo", "Kepedulian, inisiatif"], ["H.O.S. Tjokroaminoto", "Memimpin Sarekat Islam menjadi gerakan rakyat", "Kepemimpinan, keberpihakan pada rakyat"], ["B.J. Habibie", "Ilmuwan teknologi, memimpin masa transisi reformasi", "Profesionalisme, keilmuan"]]}},
+        {"judul": "Gratifikasi dan pelaporan", "isi": "Aturan yang sering muncul di soal integritas.", "poin": ["Gratifikasi yang berhubungan dengan jabatan wajib ditolak atau dilaporkan ke KPK paling lambat 30 hari kerja (UU 20/2001 Pasal 12C).", "Dugaan kecurangan rekan dilaporkan lewat saluran pengaduan resmi (whistleblowing system), bukan disebar di grup.", "Konflik kepentingan: jangan ikut memproses urusan pihak yang punya hubungan pribadi atau bisnis denganmu."]},
+        {"judul": "Empat bentuk bela negara (UU 3/2002)", "isi": "Pasal 9 ayat (2): keikutsertaan warga dalam bela negara.", "tabel": {"kepala": ["Bentuk", "Contoh"], "baris": [["Pendidikan kewarganegaraan", "Pelajaran PPKn, pendidikan bela negara di kampus"], ["Pelatihan dasar kemiliteran secara wajib", "Latihan dasar bagi Komponen Cadangan"], ["Pengabdian sebagai prajurit TNI", "Secara sukarela atau wajib"], ["Pengabdian sesuai profesi", "Dokter di daerah terpencil saat wabah, ASN yang jujur melayani"]]}, "catatan": "ZEE: Indonesia punya hak berdaulat atas sumber daya alamnya, bukan kedaulatan penuh (UNCLOS 1982)."}
       ]
     },
     {
@@ -184,7 +199,8 @@
          "tabel": {"kepala": ["Baku", "Tidak baku"],
                    "baris": [["analisis", "analisa"], ["praktik", "praktek"], ["risiko", "resiko"], ["apotek", "apotik"], ["kualitas", "kwalitas"], ["jadwal", "jadual"], ["izin", "ijin"], ["nasihat", "nasehat"], ["zaman", "jaman"], ["kuitansi", "kwitansi"]]}},
         {"judul": "Huruf kapital (EYD V)", "isi": "Tiga aturan yang paling sering diuji.",
-         "poin": ["Nama geografi: Gunung Bromo, Sungai Brantas (kata umumnya ikut kapital karena bagian dari nama).", "Nama hari dan bulan kapital (Senin, Januari), tetapi kata “hari” dan “bulan” tidak.", "Jabatan diikuti nama orang ditulis kapital: Presiden Soekarno. Tanpa nama: presiden itu."]}
+         "poin": ["Nama geografi: Gunung Bromo, Sungai Brantas (kata umumnya ikut kapital karena bagian dari nama).", "Nama hari dan bulan kapital (Senin, Januari), tetapi kata “hari” dan “bulan” tidak.", "Jabatan diikuti nama orang ditulis kapital: Presiden Soekarno. Tanpa nama: presiden itu."]},
+        {"judul": "Gagasan utama dan letaknya", "isi": "Gagasan utama adalah ide yang dijelaskan oleh kalimat-kalimat lain.", "tabel": {"kepala": ["Letak", "Jenis paragraf", "Tanda"], "baris": [["Awal", "Deduktif", "Kalimat pertama umum, sisanya contoh atau rincian"], ["Akhir", "Induktif", "Kalimat terakhir menyimpulkan, sering diawali “jadi” atau “dengan demikian”"], ["Awal dan akhir", "Campuran", "Kalimat akhir menegaskan ulang kalimat pertama"]]}, "jebakan": "Opsi yang hanya menyebut satu contoh (misalnya satu angka atau satu tempat) biasanya bukan gagasan utama."}
       ]
     },
     {
@@ -200,7 +216,8 @@
          "tabel": {"kepala": ["Bentuk", "Premis", "Simpulan"],
                    "baris": [["Modus ponens", "Jika p maka q. p.", "q"], ["Modus tollens", "Jika p maka q. Bukan q.", "Bukan p"], ["Silogisme", "Jika p maka q. Jika q maka r.", "Jika p maka r"], ["Jebakan", "Jika p maka q. q.", "Tidak pasti p"], ["Jebakan", "Jika p maka q. Bukan p.", "Tidak pasti bukan q"]]}},
         {"judul": "Ingkaran dan kesetaraan", "isi": "Dua bentuk ini sering ditanya langsung.",
-         "poin": ["Ingkaran “semua A adalah B” adalah “ada A yang bukan B”.", "Ingkaran “p dan q” adalah “bukan p atau bukan q”.", "“Jika p maka q” setara dengan kontraposisinya, “jika bukan q maka bukan p”.", "“Jika p maka q” juga setara dengan “bukan p atau q”."]}
+         "poin": ["Ingkaran “semua A adalah B” adalah “ada A yang bukan B”.", "Ingkaran “p dan q” adalah “bukan p atau bukan q”.", "“Jika p maka q” setara dengan kontraposisinya, “jika bukan q maka bukan p”.", "“Jika p maka q” juga setara dengan “bukan p atau q”."]},
+        {"judul": "Pasti, mungkin, atau tidak bisa disimpulkan", "isi": "Soal 2023–2025 sering memakai kalimat sehari-hari dan opsi “pasti/mungkin”.", "poin": ["Simpulan harus selalu benar jika semua premis benar. Kalau hanya mungkin benar, itu bukan simpulan pasti.", "Jika premis tidak menghubungkan dua hal yang ditanya, jawabannya “tidak dapat dipastikan”.", "Soal tiga premis: rangkai dulu dua premis yang punya kata sama, lalu gabungkan dengan premis ketiga."], "contoh": "Rina hanya minum kopi tanpa gula; kafe kantor hanya punya kopi bergula. Yang pasti: Rina tidak minum kopi dari kafe kantor. Bukan: Rina tidak minum kopi sama sekali."}
       ]
     },
     {
@@ -214,7 +231,8 @@
         {"judul": "Analitis: langkah kerja", "isi": "Teka-teki posisi, jadwal, dan peringkat diselesaikan dengan tabel, bukan di kepala.",
          "poin": ["1. Tulis kotak posisi atau hari.", "2. Isi dulu syarat yang pasti (misalnya “P hari Rabu”).", "3. Pakai syarat “tepat sebelum/sesudah” untuk mempersempit.", "4. Coba tiap kemungkinan yang tersisa, coret yang bertentangan."]},
         {"judul": "Analitis: jebakan umum", "isi": "Baca kata kuncinya teliti.",
-         "poin": ["“Tepat di sebelah” berbeda dengan “di sebelah”.", "“Pasti benar” berarti benar di semua kemungkinan, “mungkin benar” cukup di satu.", "Meja bundar: cari pasangan berhadapan dengan menghitung setengah putaran."]}
+         "poin": ["“Tepat di sebelah” berbeda dengan “di sebelah”.", "“Pasti benar” berarti benar di semua kemungkinan, “mungkin benar” cukup di satu.", "Meja bundar: cari pasangan berhadapan dengan menghitung setengah putaran."]},
+        {"judul": "Tipe analitis yang sering keluar", "isi": "Kenali tipenya, lalu pakai alat bantu yang cocok.", "tabel": {"kepala": ["Tipe", "Alat bantu di kertas buram"], "baris": [["Tumpukan atau antrean", "Garis tegak bernomor 1 sampai 5 dari bawah"], ["Kursi dua baris", "Kotak 2 × 3, tandai depan dan belakang"], ["Urutan waktu atau berat", "Tanda < dan >, “tidak lebih cepat dari” berarti sesudahnya"], ["Pilihan dengan syarat “jika … maka”", "Tabel nama × pilihan, coret yang mustahil"], ["Rute terpendek", "Gambar titik dan garis, tulis jarak di tiap garis"], ["Jadwal berjarak sama", "Bagi rentang waktu dengan banyaknya jarak, bukan banyaknya dosis"]]}}
       ]
     },
     {
@@ -231,7 +249,8 @@
          "contoh": "4, 9, 7, 12, 10, 15, … polanya +5, −2, jadi berikutnya 13."},
         {"judul": "Perbandingan kuantitatif", "isi": "Bandingkan P dan Q, lalu pilih hubungan yang PASTI.",
          "poin": ["Hitung keduanya ke bentuk paling sederhana.", "Ada variabel? Coba nilai positif, negatif, nol, dan pecahan.", "Kalau hasilnya bisa berbeda-beda, jawabannya “tidak dapat ditentukan”."],
-         "jebakan": "x² = 49 berarti x bisa 7 atau −7."}
+         "jebakan": "x² = 49 berarti x bisa 7 atau −7."},
+        {"judul": "Perbandingan kuantitatif berkoefisien", "isi": "Opsinya bukan hanya P > Q, tapi juga seperti 2P = 3Q.", "poin": ["Hitung nilai pasti P dan Q dulu, lalu uji tiap opsi.", "Jika variabel bisa bernilai lebih dari satu, misalnya x² = 16, coba semua nilainya.", "Jika hasil perbandingannya berubah-ubah, jawabannya “tidak dapat ditentukan”."]}
       ]
     },
     {
@@ -245,7 +264,8 @@
         {"judul": "Untung, rugi, diskon", "isi": "Selalu hitung dari harga dasar yang tepat.",
          "poin": ["Untung% = untung ÷ modal × 100%.", "Diskon bertingkat dikalikan: 20% lalu 10% berarti ×0,8×0,9 = ×0,72 (bukan 30%).", "Naik 20% lalu turun 20% hasilnya 96% dari harga awal."]},
         {"judul": "Rata-rata, umur, campuran", "isi": "Tiga pola yang tinggal dimasukkan angka.",
-         "poin": ["Rata-rata: jumlah = rata-rata × banyak data.", "Umur dengan perbandingan: selisih bagian = selisih umur.", "Campuran: zat terlarut tetap, volume berubah."]}
+         "poin": ["Rata-rata: jumlah = rata-rata × banyak data.", "Umur dengan perbandingan: selisih bagian = selisih umur.", "Campuran: zat terlarut tetap, volume berubah."]},
+        {"judul": "Soal tabel", "isi": "Muncul di TIU 2024–2025: urutkan, bandingkan, atau hitung dari tabel.", "poin": ["Baca aturan urut sampai habis, termasuk aturan seri (misalnya usia termuda didahulukan).", "Hitung hanya kolom yang ditanya. Jangan menghitung semua sel.", "Diskon terbesar belum tentu harga termurah.", "Untung dari harga jual dan untung dari modal dihitung berbeda."]}
       ]
     },
     {
@@ -313,6 +333,7 @@
   ],
   "sumber": [
     {"judul": "KepmenPANRB Nomor 674 Tahun 2026 tentang Mekanisme Seleksi Pengadaan PNS dan Nilai Ambang Batas SKD (ringkasan di media nasional, November–Desember 2026)", "url": "https://jdih.menpan.go.id"},
+    {"judul": "Buku latihan SKD CPNS & Kedinasan 2026 berisi soal ingatan peserta 2023–2025 (koleksi pribadi, kisi-kisi KepmenPANRB 321/2024). Dipakai sebagai peta pola soal; butir soalnya tidak disalin.", "url": ""},
     {"judul": "Pengumuman Seleksi CPNS Badan Intelijen Negara Tahun Anggaran 2026", "url": "https://sscasn.bkn.go.id"},
     {"judul": "Dunlosky dkk. (2013), Improving Students’ Learning With Effective Learning Techniques, Psychological Science in the Public Interest", "url": "https://scholars.duke.edu/publication/954654"},
     {"judul": "UUD Negara Republik Indonesia Tahun 1945", "url": "https://jdih.mkri.id"},

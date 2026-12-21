@@ -1,0 +1,276 @@
+{
+  "versi": "21 Desember 2026",
+  "judul": "Buku Materi SKD CPNS 2026",
+  "sub": "Ringkas, berbasis kisi-kisi KepmenPANRB 674/2026",
+  "bab": [
+    {
+      "id": "peta-skd", "subtes": "Umum", "judul": "Peta SKD 2026", "menit": 6,
+      "ringkas": "Format tes, cara skor dihitung, dan target realistis.",
+      "slide": [
+        {"judul": "SKD dalam satu layar", "isi": "SKD adalah tes berbasis komputer (CAT BKN): 110 soal dalam 100 menit.",
+         "tabel": {"kepala": ["Tes", "Soal", "Skor per soal", "Maksimal", "Ambang batas"],
+                   "baris": [["TWK", "30", "benar 5, salah/kosong 0", "150", "65"],
+                             ["TIU", "35", "benar 5, salah/kosong 0", "175", "80"],
+                             ["TKP", "45", "1–5 per opsi, kosong 0", "225", "166"],
+                             ["Total", "110", "", "550", "semua tes wajib lolos"]]},
+         "catatan": "Ambang batas formasi umum menurut KepmenPANRB 674/2026."},
+        {"judul": "Lolos ambang batas belum berarti lanjut", "isi": "Yang lanjut ke SKB adalah peringkat teratas, maksimal 3 kali jumlah kebutuhan formasi.",
+         "poin": ["Formasi dengan 1 kursi: biasanya hanya 3 peringkat teratas yang lanjut.", "Kalau nilai total sama, urutan penentu tahun-tahun sebelumnya: TKP, lalu TIU, lalu TWK.", "Targetkan total jauh di atas 311. Untuk formasi ketat, 450+ jadi patokan aman."]},
+        {"judul": "Tidak ada nilai minus", "isi": "Jawaban salah tidak mengurangi nilai. Jangan pernah mengosongkan soal.",
+         "poin": ["Ragu? Pilih jawaban terbaik, tandai, lalu lanjut.", "Soal TKP yang dijawab minimal bernilai 1, kosong bernilai 0.", "Sisakan 3 menit terakhir untuk mengisi semua soal yang masih kosong."]},
+        {"judul": "Atur waktu 100 menit", "isi": "Rata-rata 55 detik per soal. Tiap tes butuh kecepatan yang berbeda.",
+         "tabel": {"kepala": ["Urutan saran", "Waktu", "Alasan"],
+                   "baris": [["TKP (45 soal)", "± 25 menit", "Cepat dan semua soal ada nilainya"],
+                             ["TWK (30 soal)", "± 25 menit", "Sebagian hafalan, sebagian penalaran"],
+                             ["TIU (35 soal)", "± 45 menit", "Paling makan waktu"],
+                             ["Cadangan", "± 5 menit", "Isi soal yang kosong"]]},
+         "catatan": "Coba dua urutan di tryout, lalu pakai yang skornya paling stabil."},
+        {"judul": "Jadwal yang perlu kamu tahu", "isi": "Jadwal SKD per peserta muncul di kartu ujian. Cek SSCASN rutin.",
+         "poin": ["5–8 Januari 2027: pengumuman seleksi administrasi.", "9–11 Januari 2027: masa sanggah.", "2–21 Februari 2027: SKD.", "1–7 Maret 2027: pengumuman hasil SKD.", "BIN: SKB 30 Maret–6 April 2027 di Jakarta (bobot SKD 40%, SKB 60%)."]}
+      ]
+    },
+    {
+      "id": "cara-belajar", "subtes": "Umum", "judul": "Cara belajar yang terbukti", "menit": 5,
+      "ringkas": "Kenapa app ini lebih banyak menyuruhmu menjawab daripada membaca.",
+      "slide": [
+        {"judul": "Dua cara paling ampuh", "isi": "Kajian Dunlosky dkk. (2013) menilai 10 teknik belajar. Dua yang terbaik: menguji diri sendiri dan belajar berjarak.",
+         "poin": ["Menguji diri: latihan soal dan kartu hafalan, bukan membaca ulang.", "Belajar berjarak: sedikit tiap hari lebih awet daripada sistem kebut semalam.", "Membaca ulang dan menandai teks hasilnya kecil, jadi jangan jadikan cara utama."]},
+        {"judul": "Campur topiknya", "isi": "Setelah paham dasar, latihan campuran membuatmu terbiasa memilih cara yang tepat, seperti di ujian.",
+         "poin": ["Minggu 1–2: satu topik per sesi.", "Minggu 3 dan seterusnya: latihan campuran dan tryout.", "Setiap salah, baca pembahasan lalu jelaskan ulang dengan kata-katamu sendiri."]},
+        {"judul": "Sesi pendek, jelas, selesai", "isi": "Otak yang gampang bosan butuh struktur dari luar: waktu yang terlihat, tugas kecil, dan umpan balik cepat.",
+         "poin": ["Satu sesi 25 menit, jeda 5 menit. Lagi lancar? Boleh lanjut 50 menit, jeda 10.", "Mulai dari tugas terkecil: 5 soal saja. Biasanya kamu akan lanjut sendiri.", "Taruh ponsel di ruangan lain saat sesi.", "Bolong sehari bukan gagal. Lanjut dari hari ini."]},
+        {"judul": "Cara pakai app ini", "isi": "Satu alur harian yang sama supaya kamu tidak perlu mikir mau belajar apa.",
+         "poin": ["Buka Hari ini, kerjakan tugas dari atas ke bawah.", "Slide dulu untuk konsep besar, lalu langsung tes diri.", "Kartu hafalan muncul lagi tepat sebelum kamu lupa.", "Tryout penuh seminggu sekali, lalu dua hari sekali di minggu terakhir."]}
+      ]
+    },
+    {
+      "id": "pancasila", "subtes": "TWK", "judul": "Pancasila: sejarah dan kedudukan", "menit": 7, "latihan": ["pilar-negara"],
+      "ringkas": "Dari BPUPKI sampai 18 Agustus 1945, plus kedudukan Pancasila dalam hukum.",
+      "slide": [
+        {"judul": "Garis waktu perumusan", "isi": "Hafalkan urutannya, bukan sekadar tanggal.",
+         "tabel": {"kepala": ["Tanggal", "Peristiwa"],
+                   "baris": [["29 April 1945", "BPUPKI dibentuk (dilantik 28 Mei), ketua dr. Radjiman Wedyodiningrat"],
+                             ["29 Mei–1 Juni 1945", "Sidang I BPUPKI membahas dasar negara"],
+                             ["1 Juni 1945", "Pidato Soekarno memakai istilah Pancasila, kini Hari Lahir Pancasila (Keppres 24/2016)"],
+                             ["22 Juni 1945", "Panitia Sembilan menyusun Piagam Jakarta"],
+                             ["10–17 Juli 1945", "Sidang II BPUPKI membahas rancangan UUD"],
+                             ["7 Agustus 1945", "PPKI dibentuk, ketua Soekarno, wakil Hatta"],
+                             ["18 Agustus 1945", "PPKI mengesahkan UUD 1945 dan rumusan final Pancasila"]]}},
+        {"judul": "Perubahan sila pertama", "isi": "Piagam Jakarta memuat tujuh kata tentang kewajiban menjalankan syariat bagi pemeluknya.",
+         "poin": ["Pada 18 Agustus 1945 rumusan itu diganti menjadi “Ketuhanan Yang Maha Esa”.", "Alasannya menjaga persatuan seluruh wilayah dan golongan.", "Inti yang ditanya soal: persatuan di atas kepentingan golongan."]},
+        {"judul": "Hasil sidang PPKI", "isi": "Soal sering menanyakan yang BUKAN hasil sidang tanggal tertentu.",
+         "tabel": {"kepala": ["Sidang", "Hasil utama"],
+                   "baris": [["18 Agustus 1945", "Mengesahkan UUD, memilih presiden dan wakil presiden, presiden sementara dibantu komite nasional"],
+                             ["19 Agustus 1945", "Membagi wilayah menjadi 8 provinsi dan membentuk kementerian"],
+                             ["22 Agustus 1945", "Membentuk KNI, PNI sebagai partai negara, dan BKR"]]}},
+        {"judul": "Kedudukan Pancasila", "isi": "Satu Pancasila, beberapa fungsi.",
+         "poin": ["Dasar negara (Pembukaan UUD alinea IV).", "Sumber segala sumber hukum negara (UU 12/2011 Pasal 2).", "Ideologi negara dan pandangan hidup bangsa.", "Bersifat terbuka: nilai dasarnya tetap, penerapannya mengikuti zaman."]},
+        {"judul": "Hierarki peraturan", "isi": "UU 12/2011 Pasal 7, dari yang tertinggi.",
+         "poin": ["UUD NRI 1945", "Ketetapan MPR", "UU atau Perppu", "Peraturan Pemerintah", "Peraturan Presiden, lalu Perda provinsi dan Perda kabupaten/kota"],
+         "jebakan": "Pancasila tidak masuk daftar hierarki karena ia sumber dari semua peraturan itu."}
+      ]
+    },
+    {
+      "id": "uud", "subtes": "TWK", "judul": "UUD NRI 1945", "menit": 8, "latihan": ["pilar-negara"],
+      "ringkas": "Amendemen, pasal yang sering keluar, dan wewenang lembaga negara.",
+      "slide": [
+        {"judul": "Empat kali amendemen", "isi": "MPR mengubah UUD empat kali, tiap kali di sidang MPR.",
+         "tabel": {"kepala": ["Perubahan", "Disahkan"], "baris": [["Pertama", "19 Oktober 1999"], ["Kedua", "18 Agustus 2000"], ["Ketiga", "9 November 2001"], ["Keempat", "10 Agustus 2002"]]},
+         "poin": ["Kesepakatan dasar: Pembukaan tidak diubah, NKRI dipertahankan, sistem presidensial dipertegas, Penjelasan ditiadakan, perubahan dengan cara adendum."]},
+        {"judul": "Pembukaan: empat alinea", "isi": "Tiap alinea punya pesan sendiri.",
+         "poin": ["I: kemerdekaan hak segala bangsa, penjajahan harus dihapus.", "II: perjuangan pergerakan sampai ke pintu gerbang kemerdekaan.", "III: pernyataan kemerdekaan atas berkat rahmat Allah.", "IV: tujuan negara dan dasar negara (Pancasila)."],
+         "contoh": "Tujuan negara: melindungi segenap bangsa dan tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, ikut melaksanakan ketertiban dunia."},
+        {"judul": "Pasal yang sering keluar (1)", "isi": "Kenali pasalnya dari kata kunci.",
+         "tabel": {"kepala": ["Pasal", "Isi singkat"],
+                   "baris": [["1 (1)", "Negara kesatuan berbentuk republik"], ["1 (2)", "Kedaulatan di tangan rakyat, dilaksanakan menurut UUD"], ["1 (3)", "Indonesia negara hukum"], ["6A", "Presiden dan wakil dipilih langsung oleh rakyat"], ["7", "Masa jabatan 5 tahun, maksimal 2 periode"], ["18", "Pemerintahan daerah dan otonomi"], ["25A", "Negara kepulauan berciri Nusantara"], ["27 (3)", "Hak dan kewajiban bela negara"]]}},
+        {"judul": "Pasal yang sering keluar (2)", "isi": "Pasal HAM, pendidikan, ekonomi, dan simbol negara.",
+         "tabel": {"kepala": ["Pasal", "Isi singkat"],
+                   "baris": [["28A–28J", "Hak asasi manusia; 28I (1) hak yang tidak dapat dikurangi; 28J pembatasan dengan UU"], ["29 (2)", "Kemerdekaan memeluk agama dan beribadah"], ["30 (1)", "Hak dan kewajiban usaha pertahanan dan keamanan"], ["31 (4)", "Anggaran pendidikan minimal 20% APBN dan APBD"], ["33 (3)", "Bumi, air, dan kekayaan alam dikuasai negara untuk kemakmuran rakyat"], ["35–36B", "Bendera, bahasa, lambang (36A), lagu kebangsaan (36B)"], ["37 (5)", "Bentuk NKRI tidak dapat diubah"]]}},
+        {"judul": "Siapa berwenang apa", "isi": "Jebakan favorit: menukar wewenang MA, MK, dan KY.",
+         "tabel": {"kepala": ["Lembaga", "Wewenang kunci"],
+                   "baris": [["MPR", "Mengubah dan menetapkan UUD, melantik presiden dan wakil"], ["DPR", "Membentuk UU, anggaran, pengawasan"], ["DPD", "Mengajukan dan ikut membahas RUU terkait daerah"], ["MA", "Kasasi, menguji peraturan di bawah UU terhadap UU"], ["MK", "Menguji UU terhadap UUD, sengketa lembaga negara, pembubaran parpol, hasil pemilu"], ["KY", "Mengusulkan pengangkatan hakim agung, menjaga kehormatan hakim"], ["BPK", "Memeriksa pengelolaan dan tanggung jawab keuangan negara"]]}}
+      ]
+    },
+    {
+      "id": "nkri-bti", "subtes": "TWK", "judul": "NKRI dan Bhinneka Tunggal Ika", "menit": 6, "latihan": ["pilar-negara"],
+      "ringkas": "Wilayah, Wawasan Nusantara, dan lambang negara.",
+      "slide": [
+        {"judul": "Laut yang menyatukan", "isi": "Deklarasi Djuanda 13 Desember 1957 menyatakan laut di antara pulau sebagai bagian wilayah Indonesia.",
+         "poin": ["Sebelumnya berlaku aturan kolonial (TZMKO 1939): laut teritorial hanya 3 mil.", "Prinsip negara kepulauan diakui UNCLOS 1982 dan diratifikasi lewat UU 17/1985.", "13 Desember diperingati sebagai Hari Nusantara."]},
+        {"judul": "Wawasan Nusantara", "isi": "Cara pandang bangsa yang melihat Indonesia sebagai satu kesatuan.",
+         "poin": ["Kesatuan politik: satu wilayah, satu bangsa, satu hukum nasional.", "Kesatuan ekonomi: kekayaan alam milik bersama dan merata.", "Kesatuan sosial budaya: keberagaman sebagai kekayaan.", "Kesatuan pertahanan keamanan: ancaman terhadap satu daerah adalah ancaman bagi semua."]},
+        {"judul": "Bhinneka Tunggal Ika", "isi": "Berbeda-beda tetapi tetap satu.",
+         "poin": ["Berasal dari Kakawin Sutasoma karya Mpu Tantular (Majapahit).", "Ditetapkan pada lambang negara lewat PP 66/1951, dikukuhkan Pasal 36A UUD.", "Diatur juga dalam UU 24/2009 tentang Bendera, Bahasa, Lambang Negara, dan Lagu Kebangsaan."]},
+        {"judul": "Membaca Garuda Pancasila", "isi": "Jumlah bulu menunjukkan tanggal proklamasi.",
+         "tabel": {"kepala": ["Bagian", "Jumlah"], "baris": [["Sayap (tiap sisi)", "17"], ["Ekor", "8"], ["Pangkal ekor", "19"], ["Leher", "45"]]},
+         "poin": ["Perisai: bintang (sila 1), rantai (sila 2), beringin (sila 3), kepala banteng (sila 4), padi dan kapas (sila 5)."]}
+      ]
+    },
+    {
+      "id": "nib", "subtes": "TWK", "judul": "Nasionalisme, integritas, bela negara", "menit": 8, "latihan": ["nasionalisme", "integritas", "bela-negara"],
+      "ringkas": "Tiga topik yang kebanyakan keluar sebagai soal situasi.",
+      "slide": [
+        {"judul": "Pola jawaban soal situasi TWK", "isi": "Soal TWK 2026 banyak berupa kasus. Jawaban benar biasanya memenuhi empat syarat ini.",
+         "poin": ["Taat hukum dan prosedur resmi.", "Mengutamakan kepentingan bangsa di atas pribadi atau golongan.", "Tanpa kekerasan dan tanpa main hakim sendiri.", "Bertindak nyata, bukan sekadar diam atau mengeluh."],
+         "jebakan": "Opsi yang terlalu keras (melapor semua orang, membakar, memecat) atau terlalu pasif (diam, menunggu) biasanya salah."},
+        {"judul": "Nasionalisme", "isi": "Mewujudkan kepentingan nasional dengan tetap menjaga identitas bangsa.",
+         "poin": ["Cinta tanah air, menghargai keberagaman, menjaga persatuan.", "Bukan chauvinisme: tidak merendahkan bangsa lain.", "Bukan kosmopolitanisme: tidak larut sepenuhnya dalam budaya global.", "Contoh nyata: mengutamakan produk dalam negeri, memakai bahasa Indonesia di ruang publik."]},
+        {"judul": "Integritas", "isi": "Pikiran, ucapan, dan tindakan selaras, termasuk saat tidak diawasi.",
+         "poin": ["Sembilan nilai antikorupsi: jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil.", "Gratifikasi dari pihak berkepentingan: tolak, atau laporkan ke KPK paling lambat 30 hari kerja.", "Konflik kepentingan: ungkapkan lalu mundur dari keputusan.", "Perintah atasan yang melanggar hukum: tolak dengan santun dan tawarkan jalan yang sah."]},
+        {"judul": "Bela negara", "isi": "Lima nilai dasar menurut UU 23/2019.",
+         "poin": ["Cinta tanah air.", "Sadar berbangsa dan bernegara.", "Setia pada Pancasila sebagai ideologi negara.", "Rela berkorban untuk bangsa dan negara.", "Kemampuan awal bela negara: sehat jasmani-rohani, disiplin, ulet."],
+         "contoh": "Ancaman nonmiliter: narkoba, serangan siber, hoaks yang memecah belah, krisis ekonomi. Bela negara bagi ASN: bekerja jujur, profesional, dan menjaga rahasia negara."},
+        {"judul": "Nilai dasar ASN", "isi": "BerAKHLAK menjadi nilai dasar ASN dalam UU 20/2023.",
+         "poin": ["Berorientasi pelayanan dan Akuntabel.", "Kompeten dan Harmonis.", "Loyal dan Adaptif.", "Kolaboratif."]}
+      ]
+    },
+    {
+      "id": "bahasa", "subtes": "TWK", "judul": "Bahasa Indonesia dan literasi", "menit": 6, "latihan": ["bahasa"],
+      "ringkas": "2026 menekankan memahami, mengevaluasi, dan merefleksi informasi.",
+      "slide": [
+        {"judul": "Yang diuji di 2026", "isi": "Bukan cuma ejaan. Kamu diminta membaca teks lalu menilai isinya.",
+         "poin": ["Menemukan gagasan utama dan simpulan.", "Membedakan fakta dan opini.", "Menilai klaim: mana informasi yang memperkuat atau melemahkan.", "Kalimat efektif, kata baku, dan ejaan (EYD Edisi V)."]},
+        {"judul": "Cara cepat membaca soal teks", "isi": "Baca pertanyaannya dulu, baru teksnya.",
+         "poin": ["Gagasan utama biasanya di kalimat pertama atau terakhir.", "Simpulan tidak boleh lebih luas dari data: waspadai kata “pasti”, “semua”, “satu-satunya”.", "Untuk soal melemahkan, cari informasi yang memutus hubungan sebab-akibat di klaim."]},
+        {"judul": "Kalimat efektif", "isi": "Hemat kata, punya subjek dan predikat, tidak rancu.",
+         "poin": ["Hindari pemborosan: “para hadirin”, “sangat … sekali”, “agar supaya”.", "Jangan buka kalimat dengan “kepada”, “bagi”, atau “di dalam” sebelum subjek, karena subjeknya bisa hilang.", "Hindari kerancuan: “mengenyampingkan” (yang benar “mengesampingkan”)."]},
+        {"judul": "Kata baku yang sering keluar", "isi": "Hafalkan pasangan ini.",
+         "tabel": {"kepala": ["Baku", "Tidak baku"],
+                   "baris": [["analisis", "analisa"], ["praktik", "praktek"], ["risiko", "resiko"], ["apotek", "apotik"], ["kualitas", "kwalitas"], ["jadwal", "jadual"], ["izin", "ijin"], ["nasihat", "nasehat"], ["zaman", "jaman"], ["kuitansi", "kwitansi"]]}},
+        {"judul": "Huruf kapital (EYD V)", "isi": "Tiga aturan yang paling sering diuji.",
+         "poin": ["Nama geografi: Gunung Bromo, Sungai Brantas (kata umumnya ikut kapital karena bagian dari nama).", "Nama hari dan bulan kapital (Senin, Januari), tetapi kata “hari” dan “bulan” tidak.", "Jabatan diikuti nama orang ditulis kapital: Presiden Soekarno. Tanpa nama: presiden itu."]}
+      ]
+    },
+    {
+      "id": "silogisme", "subtes": "TIU", "judul": "Silogisme", "menit": 6, "latihan": ["silogisme"],
+      "ringkas": "Menarik simpulan yang pasti benar dari dua pernyataan.",
+      "slide": [
+        {"judul": "Aturan emas", "isi": "Simpulan harus PASTI benar dari premis, bukan sekadar masuk akal.",
+         "poin": ["Abaikan pengetahuanmu di luar soal.", "Gambar diagram lingkaran untuk “semua/sebagian/tidak ada”.", "Kalau ada kemungkinan lain, pilih “tidak dapat disimpulkan”."]},
+        {"judul": "Pola kategori", "isi": "Empat pola yang paling sering muncul.",
+         "tabel": {"kepala": ["Premis", "Simpulan"],
+                   "baris": [["Semua A adalah B. Semua B adalah C.", "Semua A adalah C"], ["Semua A adalah B. Sebagian C adalah A.", "Sebagian C adalah B"], ["Tidak ada A yang B. Sebagian C adalah A.", "Sebagian C bukan B"], ["Semua A adalah B. Sebagian A adalah C.", "Sebagian B adalah C"]]}},
+        {"judul": "Pola jika–maka", "isi": "Tiga pola sah dan dua jebakan.",
+         "tabel": {"kepala": ["Bentuk", "Premis", "Simpulan"],
+                   "baris": [["Modus ponens", "Jika p maka q. p.", "q"], ["Modus tollens", "Jika p maka q. Bukan q.", "Bukan p"], ["Silogisme", "Jika p maka q. Jika q maka r.", "Jika p maka r"], ["Jebakan", "Jika p maka q. q.", "Tidak pasti p"], ["Jebakan", "Jika p maka q. Bukan p.", "Tidak pasti bukan q"]]}},
+        {"judul": "Ingkaran dan kesetaraan", "isi": "Dua bentuk ini sering ditanya langsung.",
+         "poin": ["Ingkaran “semua A adalah B” adalah “ada A yang bukan B”.", "Ingkaran “p dan q” adalah “bukan p atau bukan q”.", "“Jika p maka q” setara dengan kontraposisinya, “jika bukan q maka bukan p”.", "“Jika p maka q” juga setara dengan “bukan p atau q”."]}
+      ]
+    },
+    {
+      "id": "induktif-analitis", "subtes": "TIU", "judul": "Penalaran induktif dan analitis", "menit": 6, "latihan": ["induktif", "analitis"],
+      "ringkas": "Mencari pola dari contoh, dan memecahkan teka-teki susunan.",
+      "slide": [
+        {"judul": "Induktif: dari contoh ke pola", "isi": "Kamu diberi beberapa kasus, lalu diminta menemukan aturan umumnya.",
+         "poin": ["Cari apa yang sama di semua kasus.", "Pilih simpulan yang sebanding dengan bukti: “kemungkinan” lebih aman daripada “pasti”.", "Sampel kecil tanpa pembanding adalah kelemahan klasik."]},
+        {"judul": "Induktif: pola angka dan huruf", "isi": "Kadang pola berupa sandi atau tren data.",
+         "poin": ["Sandi huruf: hitung geseran posisi (A=1, B=2, …).", "Tren data: hitung perubahan per langkah lalu teruskan.", "Cek polanya di semua contoh, jangan hanya satu."]},
+        {"judul": "Analitis: langkah kerja", "isi": "Teka-teki posisi, jadwal, dan peringkat diselesaikan dengan tabel, bukan di kepala.",
+         "poin": ["1. Tulis kotak posisi atau hari.", "2. Isi dulu syarat yang pasti (misalnya “P hari Rabu”).", "3. Pakai syarat “tepat sebelum/sesudah” untuk mempersempit.", "4. Coba tiap kemungkinan yang tersisa, coret yang bertentangan."]},
+        {"judul": "Analitis: jebakan umum", "isi": "Baca kata kuncinya teliti.",
+         "poin": ["“Tepat di sebelah” berbeda dengan “di sebelah”.", "“Pasti benar” berarti benar di semua kemungkinan, “mungkin benar” cukup di satu.", "Meja bundar: cari pasangan berhadapan dengan menghitung setengah putaran."]}
+      ]
+    },
+    {
+      "id": "numerik", "subtes": "TIU", "judul": "Berhitung, deret, perbandingan", "menit": 7, "latihan": ["berhitung", "deret", "perbandingan-kuantitatif"],
+      "ringkas": "Trik hitung cepat dan pola deret yang sering muncul.",
+      "slide": [
+        {"judul": "Pecahan yang harus hafal", "isi": "Ubah persen dan desimal ke pecahan supaya hitungan jadi sederhana.",
+         "tabel": {"kepala": ["Persen", "Desimal", "Pecahan"],
+                   "baris": [["12,5%", "0,125", "1/8"], ["20%", "0,2", "1/5"], ["25%", "0,25", "1/4"], ["33,3%", "0,333…", "1/3"], ["37,5%", "0,375", "3/8"], ["62,5%", "0,625", "5/8"], ["75%", "0,75", "3/4"]]}},
+        {"judul": "Trik hitung cepat", "isi": "Hemat detik di setiap soal.",
+         "poin": ["a% dari b sama dengan b% dari a (16% dari 25 = 25% dari 16 = 4).", "Kali 5 = kali 10 lalu bagi 2.", "Kuadrat ujung 5: 35² = (3×4) lalu tulis 25 = 1.225.", "Cek jawaban dengan angka satuan sebelum menghitung penuh."]},
+        {"judul": "Pola deret", "isi": "Cek berurutan dari yang paling sederhana.",
+         "poin": ["Selisih tetap (+3, +3, …).", "Selisih bertingkat (+2, +4, +6, …).", "Kali tetap atau kali-tambah (×2+1).", "Dua deret selang-seling: suku ganjil dan genap punya pola sendiri.", "Jumlah dua suku sebelumnya (Fibonacci)."],
+         "contoh": "4, 9, 7, 12, 10, 15, … polanya +5, −2, jadi berikutnya 13."},
+        {"judul": "Perbandingan kuantitatif", "isi": "Bandingkan P dan Q, lalu pilih hubungan yang PASTI.",
+         "poin": ["Hitung keduanya ke bentuk paling sederhana.", "Ada variabel? Coba nilai positif, negatif, nol, dan pecahan.", "Kalau hasilnya bisa berbeda-beda, jawabannya “tidak dapat ditentukan”."],
+         "jebakan": "x² = 49 berarti x bisa 7 atau −7."}
+      ]
+    },
+    {
+      "id": "soal-cerita", "subtes": "TIU", "judul": "Soal cerita", "menit": 6, "latihan": ["soal-cerita"],
+      "ringkas": "Enam rumus yang menutup sebagian besar soal cerita.",
+      "slide": [
+        {"judul": "Kerja bersama dan pekerja", "isi": "Ubah semuanya menjadi “bagian pekerjaan per jam”.",
+         "poin": ["Bersama: 1/T = 1/A + 1/B.", "Contoh A 6 jam, B 3 jam: 1/6 + 1/3 = 1/2, jadi 2 jam.", "Pekerja × hari = tetap: 12 orang × 15 hari = 18 orang × 10 hari."]},
+        {"judul": "Jarak, kecepatan, waktu", "isi": "J = K × W. Satuan harus sama.",
+         "poin": ["Berpapasan: waktu = jarak ÷ (K1 + K2).", "Menyusul: waktu = selisih jarak ÷ (K1 − K2).", "Ubah menit ke jam: 45 menit = 0,75 jam."]},
+        {"judul": "Untung, rugi, diskon", "isi": "Selalu hitung dari harga dasar yang tepat.",
+         "poin": ["Untung% = untung ÷ modal × 100%.", "Diskon bertingkat dikalikan: 20% lalu 10% berarti ×0,8×0,9 = ×0,72 (bukan 30%).", "Naik 20% lalu turun 20% hasilnya 96% dari harga awal."]},
+        {"judul": "Rata-rata, umur, campuran", "isi": "Tiga pola yang tinggal dimasukkan angka.",
+         "poin": ["Rata-rata: jumlah = rata-rata × banyak data.", "Umur dengan perbandingan: selisih bagian = selisih umur.", "Campuran: zat terlarut tetap, volume berubah."]}
+      ]
+    },
+    {
+      "id": "figural", "subtes": "TIU", "judul": "Figural: serial, analogi, matriks", "menit": 5, "latihan": ["figural-serial", "figural-analogi", "figural-matriks"],
+      "ringkas": "Cara membaca pola gambar tanpa menebak.",
+      "slide": [
+        {"judul": "Daftar periksa atribut", "isi": "Setiap gambar punya beberapa atribut. Periksa satu per satu.",
+         "poin": ["Bentuk: lingkaran, segitiga, persegi, dan sebagainya.", "Jumlah: banyaknya titik, garis, atau sisi.", "Arah: rotasi 45°, 90°, atau cermin.", "Isian: kosong, arsir, atau penuh.", "Posisi: pindah searah jarum jam atau bolak-balik."]},
+        {"judul": "Serial", "isi": "Gambar berurutan berubah dengan aturan tetap.",
+         "poin": ["Bandingkan gambar 1 dengan 2, lalu 2 dengan 3.", "Biasanya ada 1–2 atribut yang berubah, sisanya tetap.", "Terapkan perubahan yang sama ke gambar terakhir."]},
+        {"judul": "Analogi", "isi": "A berubah menjadi B. Terapkan perubahan yang sama pada C.",
+         "poin": ["Tulis perubahannya dengan kata: “berputar 90° dan menjadi penuh”.", "Hati-hati dengan perubahan ganda.", "Jawaban harus cocok dengan semua perubahan, bukan hanya satu."]},
+        {"judul": "Penalaran matriks", "isi": "Kotak 3×3 dengan satu sel kosong. Pola berlaku per baris dan per kolom.",
+         "poin": ["Cek baris dulu: apakah tiap baris memuat tiga bentuk berbeda?", "Lalu cek kolom: apakah tiap kolom punya isian atau jumlah yang sama?", "Sel kosong adalah pertemuan aturan baris dan aturan kolom."]}
+      ]
+    },
+    {
+      "id": "tkp-dasar", "subtes": "TKP", "judul": "Cara kerja nilai TKP", "menit": 6, "latihan": ["pelayanan-publik", "profesionalisme"],
+      "ringkas": "Kamu sedang diuji sebagai pelayan publik profesional, bukan sebagai dirimu sehari-hari.",
+      "slide": [
+        {"judul": "Semua opsi punya nilai", "isi": "Opsi bernilai 1 sampai 5. Tugasmu memilih yang paling ideal untuk ASN.",
+         "poin": ["Tidak ada nilai 0 kalau dijawab, jadi jangan kosongkan.", "Target realistis: rata-rata 4,2 per soal, sekitar 190 dari 225.", "Ambang batas 166 setara rata-rata 3,7 per soal."]},
+        {"judul": "Ciri opsi bernilai 5", "isi": "Opsi terbaik biasanya paling lengkap dan proaktif.",
+         "poin": ["Menyelesaikan masalah saat itu juga, bukan menunda.", "Tetap sesuai aturan, tanpa melanggar demi cepat.", "Melibatkan pihak yang tepat dan berkomunikasi jelas.", "Menambah perbaikan supaya masalah tidak terulang."]},
+        {"judul": "Ciri opsi bernilai rendah", "isi": "Coret dulu opsi seperti ini.",
+         "poin": ["Menolak tanpa solusi atau berkata “bukan urusan saya”.", "Menyerahkan semua ke atasan atau orang lain.", "Emosional, membalas, atau mempermalukan.", "Melanggar aturan, misalnya meminjamkan akun atau mendahulukan kenalan."]},
+        {"judul": "Cara memilih dalam 30 detik", "isi": "Urutkan, jangan mencari jawaban sempurna.",
+         "poin": ["1. Coret 1–2 opsi yang jelas buruk.", "2. Bandingkan sisanya: mana yang paling proaktif dan tuntas?", "3. Kalau dua opsi mirip, pilih yang juga memikirkan pihak lain atau perbaikan sistem."]}
+      ]
+    },
+    {
+      "id": "tkp-aspek", "subtes": "TKP", "judul": "Enam aspek TKP 2026", "menit": 7, "latihan": ["jejaring-kerja", "sosial-budaya", "adaptasi-tik", "anti-radikalisme"],
+      "ringkas": "Logika nilai tertinggi untuk tiap aspek.",
+      "slide": [
+        {"judul": "Pelayanan publik", "isi": "Ramah, cekatan, tanpa pamrih, dan terus memperbaiki kualitas layanan.",
+         "poin": ["Empati dulu, lalu solusi nyata dan kepastian waktu.", "Semua warga sama: tidak ada jalur kenalan.", "Arahkan warga dengan lengkap walau bukan wewenangmu."]},
+        {"judul": "Jejaring kerja", "isi": "Membangun kerja sama di dalam dan di luar instansi.",
+         "poin": ["Komunikasi langsung dan saling menguntungkan.", "Sepakati peran dan jadwal sejak awal.", "Bagikan informasi yang berguna untuk tim."]},
+        {"judul": "Sosial budaya", "isi": "Bekerja efektif di tengah perbedaan agama, suku, budaya, dan generasi.",
+         "poin": ["Pelajari dan hormati adat setempat.", "Tegur stereotip secara santun dan pribadi.", "Rancang kegiatan yang inklusif."]},
+        {"judul": "Adaptasi TIK", "isi": "Baru di 2026: menyesuaikan diri dengan perubahan teknologi dan memakainya secara bijak serta etis.",
+         "poin": ["Cepat belajar aplikasi baru, lalu bantu rekan.", "Pakai AI dan aplikasi sesuai izin instansi, lindungi data pribadi (UU 27/2022).", "Verifikasi informasi sebelum membagikan.", "Akun dan kata sandi tidak pernah dipinjamkan."]},
+        {"judul": "Profesionalisme", "isi": "Keahlian, akuntabilitas, komitmen, dan kontribusi untuk organisasi.",
+         "poin": ["Atur prioritas dan komunikasikan dampaknya.", "Terima kritik sebagai bahan perbaikan.", "Usulkan inovasi lewat jalur resmi dengan data."]},
+        {"judul": "Anti-radikalisme", "isi": "Berpikir dan bertindak bijak, menolak kekerasan dan pemaksaan keyakinan, menerima perbedaan yang tidak bertentangan dengan Pancasila.",
+         "poin": ["Dialog persuasif lebih dulu.", "Ajakan kekerasan atau mengganti dasar negara dilaporkan ke pihak berwenang.", "Jangan berdebat di kolom komentar konten radikal, karena itu menaikkan jangkauannya."]}
+      ]
+    },
+    {
+      "id": "skb-bin", "subtes": "SKB", "judul": "Persiapan SKB BIN", "menit": 6,
+      "ringkas": "Bobotnya 60%. Mulai siapkan fisik dari sekarang.",
+      "slide": [
+        {"judul": "Isi SKB BIN", "isi": "SKB BIN dipusatkan di Jakarta dan bukan sekadar tes tulis.",
+         "poin": ["Psikotes.", "Tes kesehatan.", "Tes kesamaptaan jasmani.", "Pendalaman mental ideologi.", "Pemeriksaan minat dan bakat.", "Sidang penentuan akhir (Pantukhir)."]},
+        {"judul": "Syarat fisik yang dicek ulang", "isi": "Pastikan dari sekarang, jangan menunggu SKB.",
+         "poin": ["Tinggi minimal 160 cm untuk pria, dengan berat badan ideal.", "Tidak buta warna. Kacamata maksimal ±1.", "Tidak bertato atau bertindik, termasuk bekasnya.", "Belum menikah dan bersedia tidak menikah selama CPNS."]},
+        {"judul": "Latihan kesamaptaan", "isi": "Kesamaptaan umumnya menguji lari 12 menit, pull-up, sit-up, push-up, dan shuttle run.",
+         "poin": ["Lari 3 kali seminggu, naikkan durasi pelan-pelan.", "Latihan beban bagus, tetapi tidak menggantikan latihan lari.", "Catat jarak lari 12 menitmu di halaman Progres."],
+         "tabel": {"kepala": ["Acuan umum lari 12 menit (pria 20–29 tahun)", "Jarak"], "baris": [["Sangat baik", "> 2.800 m"], ["Baik", "2.400–2.800 m"], ["Cukup", "2.200–2.399 m"]]},
+         "catatan": "Acuan uji Cooper umum, bukan standar resmi BIN."},
+        {"judul": "Psikotes dan wawancara", "isi": "Jenis psikotes yang umum di seleksi CPNS sudah lama sama.",
+         "poin": ["Tes kecepatan dan ketelitian hitung seperti Kraepelin atau Pauli: latih ritme stabil, bukan cepat lalu lelah.", "Tes menggambar (orang, pohon, rumah): gambar lengkap, rapi, dan proporsional.", "Wawancara dan mental ideologi: jawab jujur, konsisten, dan tunjukkan alasan memilih BIN."]}
+      ]
+    }
+  ],
+  "sumber": [
+    {"judul": "KepmenPANRB Nomor 674 Tahun 2026 tentang Mekanisme Seleksi Pengadaan PNS dan Nilai Ambang Batas SKD (ringkasan di media nasional, November–Desember 2026)", "url": "https://jdih.menpan.go.id"},
+    {"judul": "Pengumuman Seleksi CPNS Badan Intelijen Negara Tahun Anggaran 2026", "url": "https://sscasn.bkn.go.id"},
+    {"judul": "Dunlosky dkk. (2013), Improving Students’ Learning With Effective Learning Techniques, Psychological Science in the Public Interest", "url": "https://scholars.duke.edu/publication/954654"},
+    {"judul": "UUD Negara Republik Indonesia Tahun 1945", "url": "https://jdih.mkri.id"},
+    {"judul": "UU 12/2011, UU 24/2009, UU 23/2019, UU 20/2023, UU 27/2022", "url": "https://peraturan.go.id"},
+    {"judul": "Simulasi CAT BKN (latihan resmi tampilan ujian)", "url": "https://cat.bkn.go.id/simulasi"}
+  ]
+}

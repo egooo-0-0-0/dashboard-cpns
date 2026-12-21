@@ -1,0 +1,502 @@
+{
+ "mulai": "2026-12-21",
+ "skd": "2027-02-02",
+ "minggu": [
+  {
+   "n": 1,
+   "judul": "Fondasi",
+   "fokus": "Kenali format SKD, konsep besar tiap tes, dan ukur titik awalmu."
+  },
+  {
+   "n": 2,
+   "judul": "Perluas",
+   "fokus": "Tuntaskan semua topik sekali jalan, lalu tryout penuh pertama."
+  },
+  {
+   "n": 3,
+   "judul": "Figural dan campuran",
+   "fokus": "Kuasai soal gambar dan mulai latihan campuran."
+  },
+  {
+   "n": 4,
+   "judul": "Perkuat yang lemah",
+   "fokus": "Fokus ke topik dengan akurasi terendah."
+  },
+  {
+   "n": 5,
+   "judul": "Tryout rapat",
+   "fokus": "Tryout dua hari sekali untuk melatih tempo 100 menit."
+  },
+  {
+   "n": 6,
+   "judul": "Tajamkan dan pulihkan",
+   "fokus": "Kurangi beban, jaga kondisi, datang ke ujian dengan segar."
+  }
+ ],
+ "hari": [
+  {
+   "tgl": "2026-12-21",
+   "minggu": 1,
+   "s1": [
+    "sl:peta-skd",
+    "sl:cara-belajar"
+   ],
+   "s2": [
+    "to:mini"
+   ]
+  },
+  {
+   "tgl": "2026-12-22",
+   "minggu": 1,
+   "s1": [
+    "sl:pancasila",
+    "lt:pilar-negara:10"
+   ],
+   "s2": [
+    "sl:silogisme",
+    "lt:silogisme:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2026-12-23",
+   "minggu": 1,
+   "s1": [
+    "kt:20",
+    "sl:uud",
+    "lt:pilar-negara:10"
+   ],
+   "s2": [
+    "sl:numerik",
+    "lt:berhitung:10"
+   ]
+  },
+  {
+   "tgl": "2026-12-24",
+   "minggu": 1,
+   "s1": [
+    "sl:tkp-dasar",
+    "lt:pelayanan-publik:10"
+   ],
+   "s2": [
+    "lt:deret:10",
+    "kt:20",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2026-12-25",
+   "minggu": 1,
+   "s1": [
+    "sl:nkri-bti",
+    "lt:pilar-negara:10"
+   ],
+   "s2": [
+    "sl:soal-cerita",
+    "lt:soal-cerita:10"
+   ]
+  },
+  {
+   "tgl": "2026-12-26",
+   "minggu": 1,
+   "s1": [
+    "kt:30"
+   ],
+   "s2": [
+    "rv",
+    "ek:Opsional: kerjakan bagian TWK satu paket dari ebook latihanmu (lewati sinonim, antonim, dan analogi kata)"
+   ]
+  },
+  {
+   "tgl": "2026-12-27",
+   "minggu": 1,
+   "s1": [
+    "sl:nib",
+    "lt:nasionalisme:10"
+   ],
+   "s2": [
+    "lt:perbandingan-kuantitatif:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2026-12-28",
+   "minggu": 2,
+   "s1": [
+    "lt:integritas:10",
+    "kt:20"
+   ],
+   "s2": [
+    "sl:induktif-analitis",
+    "lt:analitis:10"
+   ]
+  },
+  {
+   "tgl": "2026-12-29",
+   "minggu": 2,
+   "s1": [
+    "lt:bela-negara:10"
+   ],
+   "s2": [
+    "sl:tkp-aspek",
+    "lt:jejaring-kerja:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2026-12-30",
+   "minggu": 2,
+   "s1": [
+    "kt:20",
+    "lt:soal-cerita:10"
+   ],
+   "s2": [
+    "lt:sosial-budaya:10"
+   ]
+  },
+  {
+   "tgl": "2026-12-31",
+   "minggu": 2,
+   "s1": [
+    "kt:20"
+   ],
+   "s2": [
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-01",
+   "minggu": 2,
+   "s1": [
+    "sl:bahasa",
+    "lt:bahasa:10"
+   ],
+   "s2": [
+    "lt:induktif:10",
+    "lt:silogisme:10"
+   ]
+  },
+  {
+   "tgl": "2027-01-02",
+   "minggu": 2,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-03",
+   "minggu": 2,
+   "s1": [
+    "kt:20",
+    "lt:adaptasi-tik:10"
+   ],
+   "s2": [
+    "lt:profesionalisme:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-04",
+   "minggu": 3,
+   "s1": [
+    "sl:figural",
+    "lt:figural-serial:10"
+   ],
+   "s2": [
+    "lt:campur:15"
+   ]
+  },
+  {
+   "tgl": "2027-01-05",
+   "minggu": 3,
+   "s1": [
+    "lt:anti-radikalisme:10",
+    "kt:20"
+   ],
+   "s2": [
+    "lt:figural-matriks:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-06",
+   "minggu": 3,
+   "s1": [
+    "lt:campur-twk:15"
+   ],
+   "s2": [
+    "lt:figural-analogi:10",
+    "lt:deret:10"
+   ]
+  },
+  {
+   "tgl": "2027-01-07",
+   "minggu": 3,
+   "s1": [
+    "kt:20",
+    "lt:terlemah:15"
+   ],
+   "s2": [
+    "lt:analitis:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-08",
+   "minggu": 3,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-09",
+   "minggu": 3,
+   "s1": [
+    "kt:30"
+   ],
+   "s2": [
+    "ek:Opsional: bagian TKP satu paket dari ebook latihanmu, cocokkan dengan logika 6 aspek 2026"
+   ]
+  },
+  {
+   "tgl": "2027-01-10",
+   "minggu": 3,
+   "s1": [
+    "lt:terlemah:15"
+   ],
+   "s2": [
+    "lt:campur:20",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-11",
+   "minggu": 4,
+   "s1": [
+    "kt:20",
+    "lt:campur-tiu:15"
+   ],
+   "s2": [
+    "lt:campur-tkp:15"
+   ]
+  },
+  {
+   "tgl": "2027-01-12",
+   "minggu": 4,
+   "s1": [
+    "to:mini"
+   ],
+   "s2": [
+    "rv",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-13",
+   "minggu": 4,
+   "s1": [
+    "lt:terlemah:20"
+   ],
+   "s2": [
+    "kt:20",
+    "lt:bahasa:10"
+   ]
+  },
+  {
+   "tgl": "2027-01-14",
+   "minggu": 4,
+   "s1": [
+    "lt:campur:20"
+   ],
+   "s2": [
+    "lt:figural-matriks:10",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-15",
+   "minggu": 4,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-16",
+   "minggu": 4,
+   "s1": [
+    "kt:30"
+   ],
+   "s2": [
+    "ek:Coba simulasi resmi di cat.bkn.go.id/simulasi supaya terbiasa dengan tampilan ujian"
+   ]
+  },
+  {
+   "tgl": "2027-01-17",
+   "minggu": 4,
+   "s1": [
+    "lt:terlemah:20"
+   ],
+   "s2": [
+    "lt:campur:20",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-18",
+   "minggu": 5,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-19",
+   "minggu": 5,
+   "s1": [
+    "kt:20",
+    "lt:terlemah:20"
+   ],
+   "s2": [
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-20",
+   "minggu": 5,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-21",
+   "minggu": 5,
+   "s1": [
+    "kt:20",
+    "lt:campur:20"
+   ],
+   "s2": [
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-22",
+   "minggu": 5,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-23",
+   "minggu": 5,
+   "s1": [
+    "kt:30"
+   ],
+   "s2": [
+    "ek:Istirahat aktif: jalan santai atau olahraga ringan"
+   ]
+  },
+  {
+   "tgl": "2027-01-24",
+   "minggu": 5,
+   "s1": [
+    "lt:terlemah:20"
+   ],
+   "s2": [
+    "lt:campur:15",
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-25",
+   "minggu": 6,
+   "s1": [
+    "to:penuh",
+    "ek:Kerjakan tryout di jam yang sama dengan jadwal ujianmu"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-26",
+   "minggu": 6,
+   "s1": [
+    "kt:20",
+    "lt:terlemah:15"
+   ],
+   "s2": [
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-27",
+   "minggu": 6,
+   "s1": [
+    "kt:20",
+    "lt:campur:15"
+   ],
+   "s2": [
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-28",
+   "minggu": 6,
+   "s1": [
+    "to:penuh"
+   ],
+   "s2": [
+    "rv"
+   ]
+  },
+  {
+   "tgl": "2027-01-29",
+   "minggu": 6,
+   "s1": [
+    "kt:30",
+    "sl:peta-skd"
+   ],
+   "s2": [
+    "lr"
+   ]
+  },
+  {
+   "tgl": "2027-01-30",
+   "minggu": 6,
+   "s1": [
+    "lt:campur:20"
+   ],
+   "s2": [
+    "kt:20"
+   ]
+  },
+  {
+   "tgl": "2027-01-31",
+   "minggu": 6,
+   "s1": [
+    "kt:20",
+    "lt:terlemah:10"
+   ],
+   "s2": [
+    "ek:Siapkan KTP dan cek kartu ujian di SSCASN begitu terbit"
+   ]
+  }
+ ]
+}

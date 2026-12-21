@@ -1,70 +1,53 @@
-# Dashboard CPNS 2026 – S-1 Studi Pembangunan
+# Belajar SKD CPNS 2026
 
-Website statis (GitHub Pages) untuk memantau formasi CPNS 2026 yang terbuka untuk lulusan S-1 Studi Pembangunan:
-jumlah formasi dan kursi, kursi per provinsi, kuota 13 bidang, perkembangan rincian yang tayang, dan keketatan.
+App belajar statis (GitHub Pages) untuk persiapan SKD CPNS 2026 dan SKB BIN. Bisa dipasang di HP
+(menu browser > Tambahkan ke layar utama) dan dipakai offline setelah sekali dibuka.
 
-Bukan situs resmi. Pegang selalu pengumuman di [sscasn.bkn.go.id](https://sscasn.bkn.go.id).
+Bukan situs resmi pemerintah. Pegang selalu pengumuman di [sscasn.bkn.go.id](https://sscasn.bkn.go.id).
 
-## Cara kerja
+## Isi app
 
-```
-Sheet CPNS (Claude Sheets)  ──Sen–Jum 12.30 & 17.00 WIB──▶  raw/*.json  ──scripts/build_data.py──▶  data/data.json  ──▶  index.html
-```
+| Menu | Isi |
+| --- | --- |
+| Hari ini | Rencana 42 hari (21 Des 2026 – 31 Jan 2027), dua sesi pendek per hari, lembar progres berbentuk bulatan LJK, timer fokus 25/50 menit. Setelah hari ke-42 ada tugas pemeliharaan sampai H-1 SKD. |
+| Materi | 15 bab (67 slide) (TWK, TIU, TKP, strategi, SKB BIN), tiap bab diakhiri uji diri 5 soal, dan buku PDF. |
+| Kartu | 84 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
+| Soal | Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
+| Progres | Grafik skor tryout, akurasi per topik, catatan kesamaptaan (lari 12 menit, pull-up, push-up, sit-up), pengaturan tema dan ukuran teks, ekspor/impor data. |
 
-1. Dua kali sehari pada hari kerja (Senin–Jumat; Sabtu dan Minggu libur), sekitar pukul 12.30 dan 17.00 WIB, tugas terjadwal di Claude memperbarui Sheet sumber, lalu membaca lima tabnya
-   dan menyimpan hasil `readCells` apa adanya ke `raw/`:
+Model soal mengikuti kisi-kisi KepmenPANRB 674/2026: TIU verbal = silogisme, penalaran induktif, analitis;
+figural = serial, analogi, penalaran matriks; TKP 6 aspek termasuk adaptasi TIK dan anti-radikalisme;
+TWK bahasa menekankan memahami, mengevaluasi, dan merefleksi teks.
 
-   | File | Tab | Rentang |
-   | --- | --- | --- |
-   | `raw/formasi.json` | Formasi Tayang | `A3:G600` |
-   | `raw/riwayat.json` | Riwayat Cek | `A1:E400` |
-   | `raw/bidang.json` | Peta 13 Bidang | `A3:I40` |
-   | `raw/keketatan.json` | Acuan Keketatan | `A3:G200` |
-   | `raw/ringkasan.json` | Ringkasan | `A1:B60` |
-
-2. `python3 scripts/build_data.py` mengubahnya jadi `data/data.json`. Kalau satu bagian rusak atau kolomnya berubah,
-   bagian itu memakai data sebelumnya dan peringatannya tampil di halaman (website tidak pernah kosong).
-   Skrip yang sama membandingkan data baru dengan `data/data.json` sebelumnya dan menambah satu catatan di
-   `pembaruan` (formasi baru/berubah/dihapus, perubahan Peta 13 bidang, data keketatan baru, catatan Riwayat Cek).
-   Catatan ini yang tampil di bagian "Yang baru di tiap pembaruan" dan menandai baris "Baru" di tabel.
-   Kalau tidak ada yang berubah, tidak ada catatan yang ditambah.
-3. Commit dan push ke `main`; GitHub Pages menerbitkan ulang dalam 1–2 menit.
-
-## Halaman
-
-- `index.html`: ringkasan (angka utama, sebaran per instansi, kuota bidang, keketatan, tabel formasi).
-- `formasi.html`: detail tiap formasi (lokasi, jalur, gaji, syarat) dan ringkasan tugas jabatannya.
-  Tautan langsung: `formasi.html#f=<id>`, dengan id = hash FNV-1a dari `Instansi|Jabatan|Catatan`
-  (fungsi `fid()` di `assets/app.js` dan `assets/formasi.js` harus sama). Nama jabatan di tabel ringkasan
-  menaut ke sini.
-
-## Ringkasan tugas jabatan (`data/jobdesk.json`)
-
-Satu entri per nama jabatan (tanpa akhiran seperti " – Rumpun Akuntansi"): `jenis`, `ringkas`, `tugas_judul`,
-`tugas` (daftar), `catatan` (opsional), dan `dasar` (judul + url peraturan). Isinya diringkas dari peraturan resmi
-(PermenPANRB/KepmenPANRB/peraturan instansi pembina). Jabatan yang belum punya entri tetap tampil dengan pesan
-"belum tersedia". Saat formasi dengan jabatan baru masuk, tambahkan entrinya di sini dengan sumber resmi.
-
-Setelah `build_data.py`, jalankan `python3 scripts/cek_jobdesk.py`. Skrip ini mencetak `BELUM ADA: ...` untuk
-jabatan yang belum punya ringkasan, `SALAH FORMAT: ...` bila entri tidak sesuai format, atau `OK: ...` bila semuanya
-lengkap. Tugas terjadwal menjalankannya di tiap pembaruan dan menambah entri baru bila dasar resminya ditemukan.
-
-## Update manual
-
-Ganti isi file di `raw/` (format sama), lalu:
-
-```bash
-python3 scripts/build_data.py
-git add raw data && git commit -m "Update data" && git push
-```
+Progres disimpan di `localStorage` browser (kunci `skd26`), tidak dikirim ke mana pun. Pakai Ekspor/Impor di
+menu Progres untuk pindah perangkat.
 
 ## Isi repo
 
-- `index.html`, `assets/style.css`, `assets/app.js` – halaman dan logikanya (tanpa build step).
-- `assets/d3.v7.min.js` – pustaka grafik D3 v7 (disimpan lokal supaya tidak bergantung CDN).
-- `scripts/build_data.py` – pengubah data Sheet → `data/data.json`, dengan validasi dan fallback.
-- `formasi.html`, `assets/formasi.js`, `data/jobdesk.json` – halaman detail formasi dan ringkasan tugas jabatan.
-- `scripts/cek_jobdesk.py` – cek jabatan yang belum punya ringkasan tugas dan format `data/jobdesk.json`.
-- `.nojekyll` – supaya GitHub Pages menyajikan file apa adanya.
+- `index.html`, `assets/app.css`, `assets/app.js` – app satu halaman tanpa build step.
+- `assets/gen.js` – pembuat soal otomatis: figural serial, analogi, matriks, dan deret angka.
+- `assets/fonts/` – Atkinson Hyperlegible Next dan Mono (SIL OFL, lihat `OFL.txt`), dipilih karena dirancang untuk keterbacaan.
+- `data/soal-twk.json`, `data/soal-tiu.json`, `data/soal-tkp.json` – bank soal orisinal dengan pembahasan.
+- `data/materi.json` – sumber tunggal materi: dipakai slide di app dan buku PDF.
+- `data/kartu.json` – kartu hafalan. `data/rencana.json` – rencana harian (dibuat oleh skrip).
+- `buku/Buku-Materi-SKD-2026.pdf` – buku materi, format 100 × 178 mm (layar ponsel), bisa dicetak.
+- `sw.js`, `manifest.webmanifest` – supaya bisa dipasang dan dipakai offline.
 
-Jangan ganti nama tab atau judul kolom di Sheet tanpa menyesuaikan `scripts/build_data.py`.
+## Menambah atau mengubah isi
+
+1. Soal: tambahkan objek ke `data/soal-*.json`. TWK/TIU pakai `kunci` (indeks opsi 0–4), TKP pakai `skor`
+   (permutasi 1–5). Opsi selalu diacak saat tampil, jadi jangan tulis “Opsi A” di pembahasan.
+   Lalu jalankan `python3 scripts/cek_soal.py` (cek format, kunci, dan hitungan TIU).
+2. Materi: ubah `data/materi.json`, lalu `python3 scripts/build_buku.py` untuk menyusun ulang PDF
+   (butuh `pip install playwright pypdf` dan `playwright install chromium`).
+3. Rencana: ubah daftar di `scripts/buat_rencana.py`, lalu jalankan skrip itu.
+4. Naikkan `VERSI` di `sw.js` supaya HP yang sudah memasang app mengambil file baru.
+
+## Dashboard formasi lama
+
+Dashboard formasi CPNS 2026 (sebelum 21 Des 2026) diarsipkan di tag git `arsip-dashboard-formasi-2026`.
+Untuk melihatnya: `git checkout arsip-dashboard-formasi-2026`.
+
+## Hak cipta
+
+Semua soal, ringkasan, dan kartu ditulis baru. Tidak ada isi yang disalin dari buku atau situs latihan lain.

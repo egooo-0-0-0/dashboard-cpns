@@ -29,14 +29,14 @@ H = [
     # Minggu 2: perluas
     (["lt:integritas:10", "kt:20"], ["sl:induktif-analitis", "lt:analitis:10"]),
     (["sl:sejarah", "lt:bela-negara:10"], ["sl:tkp-aspek", "lt:jejaring-kerja:10", "lr"]),
-    (["kt:20", "lt:soal-cerita:10"], ["lt:sosial-budaya:10", "sl:skb-bin"]),
+    (["kt:20", "sl:literasi-data", "lt:soal-cerita:10"], ["lt:sosial-budaya:10", "sl:skb-bin"]),
     (["kt:20", "sl:konstitusi", "lt:pilar-negara:10"], ["lr"]),
     (["sl:bahasa", "lt:bahasa:10"], ["lt:induktif:10", "lt:silogisme:10"]),
     (["to:penuh"], ["rv"]),
     (["kt:20", "lt:adaptasi-tik:10"], ["lt:profesionalisme:10", "lr"]),
     # Minggu 3: figural dan campuran
     (["sl:figural", "lt:figural-serial:10"], ["lt:campur:15"]),
-    (["lt:anti-radikalisme:10", "kt:20"], ["lt:figural-matriks:10", "lr"]),
+    (["lt:anti-radikalisme:10", "kt:20"], ["sl:uu-intelijen", "lt:figural-matriks:10", "lr"]),
     (["sl:ketatanegaraan", "lt:campur-twk:15"], ["lt:figural-analogi:10", "lt:deret:10"]),
     (["kt:20", "lt:terlemah:15"], ["lt:analitis:10", "lr"]),
     (["to:penuh"], ["rv"]),

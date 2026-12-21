@@ -348,6 +348,21 @@ harus("tiu-k14", "Hubungan P dan Q tidak dapat ditentukan")
 harus("tiu-h11", str(int(Fraction(125, 1000) * 64 + Fraction(75, 100) * 48)))
 harus("tiu-h12", str(int(Fraction(125, 1000) * 480 + Fraction(2, 3) * 270)))
 
+# ---- Tambahan dari pengecekan dokumen pendalaman BIN Moneter ----
+b = tabel_dari("tiu-c25")
+tertinggi = max(b, key=lambda r: float(r[1].rstrip("%").replace(",", ".")))[0]
+andil = max(b, key=lambda r: float(r[2].replace(",", ".")))[0]
+assert abs(sum(float(r[2].replace(",", ".")) for r in b) - 3.01) < 1e-9
+harus("tiu-c25", f"{tertinggi} dan {andil.lower()}")
+P = (Fraction(625, 100) - Fraction(600, 100)) * 100
+Q = (Fraction(625, 100) - Fraction(600, 100)) / Fraction(600, 100) * 100
+assert P == 25 and P > Q and P != 4 * Q
+harus("tiu-k15", "P > Q")
+b = tabel_dari("tiu-i13")
+angka = lambda t: float(t.split()[0].replace("Rp", "").replace(",", "."))
+rata = [angka(r[1]) * 1e12 / (angka(r[2]) * 1e6) for r in b]  # rupiah per transaksi
+assert round(rata[0], -3) == 570000 and round(rata[1], -3) == 186000 and rata[1] < rata[0]
+
 jumlah = {"TWK": len(twk), "TIU": len(tiu), "TKP": len(tkp)}
 if salah:
     print("\n".join("SALAH: " + s for s in salah))

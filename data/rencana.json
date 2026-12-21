@@ -151,6 +151,7 @@
    "minggu": 2,
    "s1": [
     "kt:20",
+    "sl:literasi-data",
     "lt:soal-cerita:10"
    ],
    "s2": [
@@ -223,6 +224,7 @@
     "kt:20"
    ],
    "s2": [
+    "sl:uu-intelijen",
     "lt:figural-matriks:10",
     "lr"
    ]

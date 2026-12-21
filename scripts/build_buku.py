@@ -62,7 +62,7 @@ tr { break-inside: avoid; }
 .kotak { margin-top: 2mm; padding: 2mm 2.5mm; background: #EEF1ED; border-radius: 1.5mm; font-size: 9.5pt; }
 .kotak.jebakan { background: #FBE6E3; }
 .kotak b { display: block; }
-.catatan { color: #4A514C; font-size: 8.5pt; margin-top: 1.5mm; }
+.catatan { color: #4A514C; font-size: 8.5pt; margin-top: 1.5mm; overflow-wrap: anywhere; }
 .toc { list-style: none; }
 .toc li { padding-left: 0; display: flex; gap: 2mm; margin-bottom: 1.6mm; }
 .toc li::before { display: none; }

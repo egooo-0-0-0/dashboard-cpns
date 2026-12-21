@@ -1,6 +1,6 @@
 /* Service worker: simpan semua file app supaya bisa dipakai offline.
    Ganti VERSI setiap kali isi app berubah. */
-var VERSI = 'skd26-v4';
+var VERSI = 'skd26-v5';
 var FILE = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/app.css', 'assets/app.js', 'assets/gen.js', 'assets/ikon.svg', 'assets/ikon-192.png',

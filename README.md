@@ -10,9 +10,9 @@ Bukan situs resmi pemerintah. Pegang selalu pengumuman di [sscasn.bkn.go.id](htt
 | Menu | Isi |
 | --- | --- |
 | Hari ini | Rencana 42 hari (21 Des 2026 – 31 Jan 2027), dua sesi pendek per hari, lembar progres berbentuk bulatan LJK, timer fokus 25/50 menit. Setelah hari ke-42 ada tugas pemeliharaan sampai H-1 SKD. |
-| Materi | 20 bab (105 slide): TWK, TIU, TKP, strategi, SKB BIN, pola soal asli SKD 2023–2025, dan perbandingan buku latihan lama dengan SKD 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 96 halaman. |
-| Kartu | 118 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
-| Soal | Bank 341 soal (TWK 131, TIU 108, TKP 102) ditambah soal figural dan deret yang dibuat otomatis. Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
+| Materi | 22 bab (118 slide): TWK, TIU, TKP, strategi, membaca data ekonomi, UU 17/2011 tentang Intelijen Negara, SKB BIN, pola soal asli SKD 2023–2025, dan perbandingan buku latihan lama dengan SKD 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 109 halaman. |
+| Kartu | 129 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
+| Soal | Bank 351 soal (TWK 137, TIU 111, TKP 103) ditambah soal figural dan deret yang dibuat otomatis. Latihan per topik dengan pembahasan langsung, dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
 | Progres | Grafik skor tryout, akurasi per topik, catatan kesamaptaan (lari 12 menit, pull-up, push-up, sit-up), pengaturan tema dan ukuran teks, ekspor/impor data. |
 
 Model soal mengikuti kisi-kisi KepmenPANRB 674/2026: TIU verbal = silogisme, penalaran induktif, analitis;

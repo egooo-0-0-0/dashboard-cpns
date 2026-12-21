@@ -45,8 +45,8 @@ menu Progres untuk pindah perangkat.
 
 ## Dashboard formasi lama
 
-Dashboard formasi CPNS 2026 (sebelum 21 Des 2026) diarsipkan di tag git `arsip-dashboard-formasi-2026`.
-Untuk melihatnya: `git checkout arsip-dashboard-formasi-2026`.
+Dashboard formasi CPNS 2026 (sebelum 21 Des 2026) diarsipkan di branch `arsip-dashboard-formasi-2026`.
+Untuk mengembalikannya, cukup jadikan branch itu sumber GitHub Pages atau gabungkan ke `main`.
 
 ## Hak cipta
 

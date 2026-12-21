@@ -29,7 +29,7 @@ H = [
     # Minggu 2: perluas
     (["lt:integritas:10", "kt:20"], ["sl:induktif-analitis", "lt:analitis:10"]),
     (["sl:sejarah", "lt:bela-negara:10"], ["sl:tkp-aspek", "lt:jejaring-kerja:10", "lr"]),
-    (["kt:20", "lt:soal-cerita:10"], ["lt:sosial-budaya:10"]),
+    (["kt:20", "lt:soal-cerita:10"], ["lt:sosial-budaya:10", "sl:skb-bin"]),
     (["kt:20", "sl:konstitusi", "lt:pilar-negara:10"], ["lr"]),
     (["sl:bahasa", "lt:bahasa:10"], ["lt:induktif:10", "lt:silogisme:10"]),
     (["to:penuh"], ["rv"]),

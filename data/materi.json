@@ -315,19 +315,15 @@
       ]
     },
     {
-      "id": "skb-bin", "subtes": "SKB", "judul": "Persiapan SKB BIN", "menit": 6,
+      "id": "skb-bin", "subtes": "SKB", "judul": "Persiapan SKB BIN", "menit": 8,
       "ringkas": "Bobotnya 60%. Mulai siapkan fisik dari sekarang.",
       "slide": [
-        {"judul": "Isi SKB BIN", "isi": "SKB BIN dipusatkan di Jakarta dan bukan sekadar tes tulis.",
-         "poin": ["Psikotes.", "Tes kesehatan.", "Tes kesamaptaan jasmani.", "Pendalaman mental ideologi.", "Pemeriksaan minat dan bakat.", "Sidang penentuan akhir (Pantukhir)."]},
-        {"judul": "Syarat fisik yang dicek ulang", "isi": "Pastikan dari sekarang, jangan menunggu SKB.",
-         "poin": ["Tinggi minimal 160 cm untuk pria, dengan berat badan ideal.", "Tidak buta warna. Kacamata maksimal ±1.", "Tidak bertato atau bertindik, termasuk bekasnya.", "Belum menikah dan bersedia tidak menikah selama CPNS."]},
-        {"judul": "Latihan kesamaptaan", "isi": "Kesamaptaan umumnya menguji lari 12 menit, pull-up, sit-up, push-up, dan shuttle run.",
-         "poin": ["Lari 3 kali seminggu, naikkan durasi pelan-pelan.", "Latihan beban bagus, tetapi tidak menggantikan latihan lari.", "Catat jarak lari 12 menitmu di halaman Progres."],
-         "tabel": {"kepala": ["Acuan umum lari 12 menit (pria 20–29 tahun)", "Jarak"], "baris": [["Sangat baik", "> 2.800 m"], ["Baik", "2.400–2.800 m"], ["Cukup", "2.200–2.399 m"]]},
-         "catatan": "Acuan uji Cooper umum, bukan standar resmi BIN."},
-        {"judul": "Psikotes dan wawancara", "isi": "Jenis psikotes yang umum di seleksi CPNS sudah lama sama.",
-         "poin": ["Tes kecepatan dan ketelitian hitung seperti Kraepelin atau Pauli: latih ritme stabil, bukan cepat lalu lelah.", "Tes menggambar (orang, pohon, rumah): gambar lengkap, rapi, dan proporsional.", "Wawancara dan mental ideologi: jawab jujur, konsisten, dan tunjukkan alasan memilih BIN."]}
+        {"judul": "Isi SKB BIN", "isi": "SKB BIN dipusatkan di Jakarta dan bukan sekadar tes tulis.", "poin": ["Psikotes.", "Tes kesehatan.", "Tes kesamaptaan jasmani.", "Pendalaman mental ideologi.", "Pemeriksaan minat dan bakat.", "Sidang penentuan akhir (Pantukhir)."]},
+        {"judul": "Tujuan tiap tahap", "isi": "Yang dicari BIN dari tiap tahap SKB.", "tabel": {"kepala": ["Tahap", "Yang dicari"], "baris": [["Psikotes", "Cara berpikir, kepribadian, kestabilan emosi, dan daya tahan kerja"], ["Kesehatan", "Badan memenuhi syarat jabatan: mata, tinggi dan berat badan, tato atau tindik, penyakit"], ["Kesegaran jasmani", "Daya tahan dan kekuatan fisik"], ["Pendalaman mental ideologi", "Setia pada Pancasila, UUD, dan NKRI; bebas paham radikal; rekam jejak bersih, termasuk media sosial"], ["Bakat dan minat", "Minat dan motivasi cocok dengan bidang tugas"], ["Sidang Pantukhir", "Keputusan akhir dari gabungan semua hasil"]]}, "catatan": "Bobot tiap tahap dan aturan gugurnya belum diumumkan, jadi anggap setiap tahap bisa menggugurkan. Tabel ini ringkasan umum, bukan kutipan pengumuman BIN."},
+        {"judul": "Syarat fisik yang dicek ulang", "isi": "Pastikan dari sekarang, jangan menunggu SKB.", "poin": ["Tinggi minimal 160 cm untuk pria, dengan berat badan ideal.", "Tidak buta warna. Kacamata maksimal ±1.", "Tidak bertato atau bertindik, kecuali karena agama atau adat.", "Belum menikah dan bersedia tidak menikah selama CPNS."]},
+        {"judul": "Latihan kesamaptaan", "isi": "Kesamaptaan umumnya menguji lari 12 menit, pull-up, sit-up, push-up, dan shuttle run.", "poin": ["Lari 3 kali seminggu, naikkan durasi pelan-pelan.", "Latihan beban bagus, tetapi tidak menggantikan latihan lari.", "Catat jarak lari 12 menitmu di halaman Progres."], "tabel": {"kepala": ["Acuan umum lari 12 menit (pria 20–29 tahun)", "Jarak"], "baris": [["Sangat baik", "> 2.800 m"], ["Baik", "2.400–2.800 m"], ["Cukup", "2.200–2.399 m"]]}, "catatan": "Acuan uji Cooper umum, bukan standar resmi BIN."},
+        {"judul": "Psikotes dan mental ideologi", "isi": "Daftar tahap resmi BIN tidak menyebut wawancara. Bentuk pendalaman mental ideologi belum diumumkan, jadi siapkan diri untuk tanya jawab maupun kuesioner.", "poin": ["Tes hitung panjang seperti Kraepelin atau Pauli: jaga ritme stabil, jangan cepat di awal lalu lelah.", "Tes menggambar (orang, pohon, rumah): gambar lengkap, rapi, dan proporsional.", "Mental ideologi dan bakat minat: jawab jujur dan konsisten dengan jawaban psikotes. Siapkan alasan memilih BIN dan bidang tugasmu."]},
+        {"judul": "Bercerita soal pengembangan diri", "isi": "Ingin terus belajar itu nilai plus, asal arahnya untuk tugas.", "poin": ["Kaitkan rencana belajar dengan kebutuhan unit kerja. Tugas belajar PNS disusun berdasarkan kebutuhan organisasi, bukan selera pribadi.", "Tunjukkan komitmen jangka panjang dan kesiapan ditempatkan di mana pun.", "Hindari kesan bahwa BIN hanya batu loncatan."], "contoh": "Kurang pas: “Saya mau kerja dulu, nanti lanjut S2 di bidang lain.” Lebih pas: “Saya ingin memperdalam analisis data ekonomi supaya telaahan saya untuk unit makin tajam.”"}
       ]
     }
   ],

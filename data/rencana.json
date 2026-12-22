@@ -101,12 +101,11 @@
    "minggu": 1,
    "s1": [
     "kt:30",
-    "sl:buku-lama",
     "sl:pola-asli"
    ],
    "s2": [
     "rv",
-    "ek:Opsional: kerjakan satu tema TWK di buku latihan SKD 2026-mu (lewati analogi kata, pola kalimat, dan figural ketidaksamaan)"
+    "lt:fokus:10"
    ]
   },
   {
@@ -271,7 +270,8 @@
     "kt:30"
    ],
    "s2": [
-    "ek:Opsional: kerjakan tema TIU tabel atau penalaran analitis di buku latihan SKD 2026-mu, lalu cocokkan dengan pembahasannya"
+    "lt:analitis:10",
+    "lt:soal-cerita:10"
    ]
   },
   {

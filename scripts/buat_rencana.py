@@ -24,7 +24,7 @@ H = [
     (["kt:20", "sl:uud", "lt:pilar-negara:10"], ["sl:numerik", "lt:berhitung:10"]),
     (["sl:tkp-dasar", "lt:pelayanan-publik:10"], ["lt:deret:10", "kt:20", "lr"]),
     (["sl:nkri-bti", "lt:pilar-negara:10"], ["sl:soal-cerita", "lt:soal-cerita:10"]),
-    (["kt:30", "sl:buku-lama", "sl:pola-asli"], ["rv", "ek:Opsional: kerjakan satu tema TWK di buku latihan SKD 2026-mu (lewati analogi kata, pola kalimat, dan figural ketidaksamaan)"]),
+    (["kt:30", "sl:pola-asli"], ["rv", "lt:fokus:10"]),
     (["sl:nib", "lt:nasionalisme:10"], ["lt:perbandingan-kuantitatif:10", "lr"]),
     # Minggu 2: perluas
     (["lt:integritas:10", "kt:20"], ["sl:induktif-analitis", "lt:analitis:10"]),
@@ -40,7 +40,7 @@ H = [
     (["sl:ketatanegaraan", "lt:campur-twk:15"], ["lt:figural-analogi:10", "lt:deret:10"]),
     (["kt:20", "lt:terlemah:15"], ["lt:analitis:10", "lr"]),
     (["to:penuh"], ["rv"]),
-    (["kt:30"], ["ek:Opsional: kerjakan tema TIU tabel atau penalaran analitis di buku latihan SKD 2026-mu, lalu cocokkan dengan pembahasannya"]),
+    (["kt:30"], ["lt:analitis:10", "lt:soal-cerita:10"]),
     (["lt:terlemah:15"], ["lt:fokus:20", "lr"]),
     # Minggu 4: perkuat yang lemah
     (["kt:20", "lt:campur-tiu:15"], ["lt:campur-tkp:15"]),

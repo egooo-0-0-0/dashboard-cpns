@@ -388,7 +388,7 @@
     var grup = {};
     D.materi.bab.forEach(function (b) { (grup[b.subtes] = grup[b.subtes] || []).push(b); });
     var h = '<header class="kepala"><h1>Materi</h1><p>Konsep besar dulu, lalu langsung uji diri. Tiap bab 5–8 menit.</p></header>';
-    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">111 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
+    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">105 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
     h += '<div class="blok">';
     ['Umum', 'TWK', 'TIU', 'TKP', 'SKB'].forEach(function (g) {
       if (!grup[g]) return;

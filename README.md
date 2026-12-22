@@ -10,7 +10,7 @@ Bukan situs resmi pemerintah. Pegang selalu pengumuman di [sscasn.bkn.go.id](htt
 | Menu | Isi |
 | --- | --- |
 | Hari ini | Rencana 42 hari (21 Des 2026 – 31 Jan 2027), dua sesi pendek per hari, lembar progres berbentuk bulatan LJK, timer fokus 25/50 menit. Setelah hari ke-42 ada tugas pemeliharaan sampai H-1 SKD. |
-| Materi | 22 bab (119 slide): TWK, TIU, TKP, strategi, membaca data ekonomi, UU 17/2011 tentang Intelijen Negara, SKB BIN, pola soal asli SKD 2023–2025, dan perbandingan buku latihan lama dengan SKD 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 111 halaman. |
+| Materi | 21 bab (113 slide): TWK, TIU, TKP, strategi, membaca data ekonomi, UU 17/2011 tentang Intelijen Negara, SKB BIN, dan pola soal yang sering muncul sejak 2023 dan masih ada di kisi-kisi 2026. Tiap bab diakhiri uji diri 5 soal. Ada juga buku PDF 105 halaman. |
 | Kartu | 129 kartu hafalan dengan jadwal ulang sistem kotak Leitner (jeda 1, 2, 4, 8, 16 hari). |
 | Soal | Bank 561 soal (TWK 227, TIU 161, TKP 173) ditambah soal figural dan deret yang dibuat otomatis. Latihan per topik dengan pembahasan langsung, mode Fokus kisi-kisi 2026 (empat konsensus, literasi, induktif, matriks, TIK, anti-radikalisme), dan tryout model SKD: penuh 110 soal / 100 menit atau mini 37 soal / 34 menit, daftar nomor, tanda ragu-ragu, nilai per tes dengan ambang batas 65 / 80 / 166. |
 | Progres | Grafik skor tryout, akurasi per topik, catatan kesamaptaan (lari 12 menit, pull-up, push-up, sit-up), pengaturan tema dan ukuran teks, ekspor/impor data. |
@@ -49,16 +49,11 @@ menu Progres untuk pindah perangkat.
 Dashboard formasi CPNS 2026 (sebelum 21 Des 2026) diarsipkan di branch `arsip-dashboard-formasi-2026`.
 Untuk mengembalikannya, cukup jadikan branch itu sumber GitHub Pages atau gabungkan ke `main`.
 
-## Bahan lama dari Drive
+## Sumber cakupan soal
 
-Ebook latihan Tes CPNS 2018/2019 di Drive (aturan 100 soal / 90 menit) dipakai sebagai peta cakupan.
-Topik yang masih masuk kisi-kisi 2026 ditulis ulang sebagai soal baru (id `twk-x*`, `twk-y*`, dan nomor lanjutan
-di TIU dan TKP). Angka yang sudah kedaluwarsa dikoreksi; daftarnya ada di bab materi “Buku latihan lama vs SKD 2026”.
-Tipe soal yang sudah dihapus (sinonim, antonim, analogi kata, figural ketidaksamaan) tidak dimasukkan.
-
-Buku latihan SKD 2026 berisi soal ingatan peserta 2023–2025 (hasil pindai, dibaca dengan OCR) dipakai untuk memetakan
-bentuk soal yang sering keluar. Hasilnya soal baru `twk-z*`, TIU dan TKP bernomor lanjutan, soal TIU bertabel
-(field `tabel`), dan bab “Pola soal asli SKD 2023–2025”. Butir soal dari buku itu tidak disalin.
+Soal disusun ulang dari cakupan bahan di Drive dan buku soal ingatan SKD 2023–2025, lalu dicocokkan dengan kisi-kisi
+KepmenPANRB 674/2026. Bentuk yang tidak ada lagi di kisi-kisi 2026 (sinonim, antonim, analogi kata, pola kalimat,
+figural ketidaksamaan) tidak dipakai, dan materi pembanding buku lama sudah dihapus dari app.
 
 ## Hak cipta
 

@@ -14,13 +14,13 @@
   },
   {
    "n": 3,
-   "judul": "Figural dan campuran",
-   "fokus": "Kuasai soal gambar dan mulai latihan campuran."
+   "judul": "Figural dan fokus 2026",
+   "fokus": "Kuasai soal gambar, terutama penalaran matriks, lalu mulai latihan fokus kisi-kisi 2026."
   },
   {
    "n": 4,
    "judul": "Perkuat yang lemah",
-   "fokus": "Fokus ke topik dengan akurasi terendah."
+   "fokus": "Perkuat topik dengan akurasi terendah dan topik yang paling berubah di kisi-kisi 2026."
   },
   {
    "n": 5,
@@ -168,6 +168,7 @@
     "lt:pilar-negara:10"
    ],
    "s2": [
+    "lt:induktif:10",
     "lr"
    ]
   },
@@ -210,10 +211,10 @@
    "minggu": 3,
    "s1": [
     "sl:figural",
-    "lt:figural-serial:10"
+    "lt:figural-matriks:10"
    ],
    "s2": [
-    "lt:campur:15"
+    "lt:fokus:15"
    ]
   },
   {
@@ -280,7 +281,7 @@
     "lt:terlemah:15"
    ],
    "s2": [
-    "lt:campur:20",
+    "lt:fokus:20",
     "lr"
    ]
   },
@@ -321,10 +322,10 @@
    "tgl": "2027-01-14",
    "minggu": 4,
    "s1": [
-    "lt:campur:20"
+    "lt:fokus:20"
    ],
    "s2": [
-    "lt:figural-matriks:10",
+    "lt:figural-serial:10",
     "lr"
    ]
   },
@@ -355,7 +356,7 @@
     "lt:terlemah:20"
    ],
    "s2": [
-    "lt:campur:20",
+    "lt:fokus:20",
     "lr"
    ]
   },
@@ -428,7 +429,7 @@
     "lt:terlemah:20"
    ],
    "s2": [
-    "lt:campur:15",
+    "lt:fokus:15",
     "lr"
    ]
   },
@@ -459,7 +460,7 @@
    "minggu": 6,
    "s1": [
     "kt:20",
-    "lt:campur:15"
+    "lt:fokus:15"
    ],
    "s2": [
     "lr"

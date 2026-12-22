@@ -20,12 +20,14 @@
     'adaptasi-tik': ['TKP', 'Adaptasi TIK'], 'profesionalisme': ['TKP', 'Profesionalisme'], 'anti-radikalisme': ['TKP', 'Anti-radikalisme']
   };
   var GEN = { 'figural-serial': 1, 'figural-analogi': 1, 'figural-matriks': 1 };
+  // Topik yang paling berubah di kisi-kisi KepmenPANRB 674/2026
+  var FOKUS = ['pilar-negara', 'bahasa', 'induktif', 'figural-matriks', 'adaptasi-tik', 'anti-radikalisme'];
   var KOMPOSISI = {
-    penuh: { menit: 100, TWK: { 'nasionalisme': 6, 'integritas': 6, 'bela-negara': 6, 'pilar-negara': 8, 'bahasa': 4 },
-      TIU: { 'silogisme': 4, 'induktif': 3, 'analitis': 4, 'berhitung': 3, 'deret': 4, 'perbandingan-kuantitatif': 3, 'soal-cerita': 5, 'figural-serial': 3, 'figural-analogi': 3, 'figural-matriks': 3 },
+    penuh: { menit: 100, TWK: { 'nasionalisme': 6, 'integritas': 5, 'bela-negara': 6, 'pilar-negara': 8, 'bahasa': 5 },
+      TIU: { 'silogisme': 4, 'induktif': 5, 'analitis': 4, 'berhitung': 3, 'deret': 3, 'perbandingan-kuantitatif': 3, 'soal-cerita': 4, 'figural-serial': 3, 'figural-analogi': 2, 'figural-matriks': 4 },
       TKP: { 'pelayanan-publik': 8, 'jejaring-kerja': 8, 'sosial-budaya': 7, 'adaptasi-tik': 7, 'profesionalisme': 8, 'anti-radikalisme': 7 } },
     mini: { menit: 34, TWK: { 'nasionalisme': 2, 'integritas': 2, 'bela-negara': 2, 'pilar-negara': 3, 'bahasa': 1 },
-      TIU: { 'silogisme': 1, 'induktif': 1, 'analitis': 2, 'berhitung': 1, 'deret': 1, 'perbandingan-kuantitatif': 1, 'soal-cerita': 2, 'figural-serial': 1, 'figural-analogi': 1, 'figural-matriks': 1 },
+      TIU: { 'silogisme': 1, 'induktif': 2, 'analitis': 2, 'berhitung': 1, 'deret': 1, 'perbandingan-kuantitatif': 1, 'soal-cerita': 1, 'figural-serial': 1, 'figural-analogi': 1, 'figural-matriks': 1 },
       TKP: { 'pelayanan-publik': 3, 'jejaring-kerja': 3, 'sosial-budaya': 2, 'adaptasi-tik': 2, 'profesionalisme': 3, 'anti-radikalisme': 2 } }
   };
   var PENGINGAT = {
@@ -110,7 +112,7 @@
     if (j === 'sl') { var b = D.babById[p[1]]; return { label: 'Slide: ' + (b ? b.judul : p[1]), menit: b ? b.menit : 5, href: '#/materi/' + p[1] + '/0' }; }
     if (j === 'lt') {
       var n = +p[2], t = p[1];
-      var nama = t === 'campur' ? 'campuran TWK, TIU, TKP' : t === 'campur-twk' ? 'campuran TWK' : t === 'campur-tiu' ? 'campuran TIU' : t === 'campur-tkp' ? 'campuran TKP' : t === 'terlemah' ? 'topik terlemahmu' : namaTopik(t);
+      var nama = t === 'campur' ? 'campuran TWK, TIU, TKP' : t === 'campur-twk' ? 'campuran TWK' : t === 'campur-tiu' ? 'campuran TIU' : t === 'campur-tkp' ? 'campuran TKP' : t === 'terlemah' ? 'topik terlemahmu' : t === 'fokus' ? 'fokus kisi-kisi 2026' : namaTopik(t);
       return { label: 'Latihan ' + nama, sub: n + ' soal dengan pembahasan langsung', menit: Math.round(n * 1.1), aksi: 'latihan', topik: t, n: n };
     }
     if (j === 'kt') return { label: 'Kartu hafalan', sub: p[1] + ' kartu', menit: Math.ceil(+p[1] / 4), aksi: 'kartu', n: +p[1] };
@@ -213,6 +215,7 @@
     else if (topik === 'campur-tiu') daftar = Object.keys(TOPIK).filter(function (t) { return TOPIK[t][0] === 'TIU'; });
     else if (topik === 'campur-tkp') daftar = Object.keys(TOPIK).filter(function (t) { return TOPIK[t][0] === 'TKP'; });
     else if (topik === 'terlemah') daftar = topikTerlemah(null, 3);
+    else if (topik === 'fokus') daftar = FOKUS;
     else return itemsTopik(topik, n);
     var per = {};
     for (var i = 0; i < n; i++) { var t = daftar[i % daftar.length]; per[t] = (per[t] || 0) + 1; }
@@ -385,7 +388,7 @@
     var grup = {};
     D.materi.bab.forEach(function (b) { (grup[b.subtes] = grup[b.subtes] || []).push(b); });
     var h = '<header class="kepala"><h1>Materi</h1><p>Konsep besar dulu, lalu langsung uji diri. Tiap bab 5–8 menit.</p></header>';
-    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">109 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
+    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">111 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
     h += '<div class="blok">';
     ['Umum', 'TWK', 'TIU', 'TKP', 'SKB'].forEach(function (g) {
       if (!grup[g]) return;
@@ -539,7 +542,8 @@
   function htmlSetupLatihan() {
     var n = S.set.nLatihan || 10;
     var h = '<div class="blok"><div class="blok-kepala"><h2>Cepat mulai</h2></div><div class="deret-btn">';
-    h += '<button class="btn" data-act="latihan" data-topik="campur">Campuran semua tes</button>';
+    h += '<button class="btn" data-act="latihan" data-topik="fokus">Fokus kisi-kisi 2026</button>';
+    h += '<button class="btn btn-dua" data-act="latihan" data-topik="campur">Campuran semua tes</button>';
     h += '<button class="btn btn-dua" data-act="latihan" data-topik="terlemah">Topik terlemahku</button>';
     h += '<button class="btn btn-dua" data-act="latihan" data-topik="ulang"' + (S.salah.length ? '' : ' disabled') + '>Ulangi yang salah (' + S.salah.length + ')</button></div>';
     h += '<div class="field" style="margin:14px 0 0"><label for="n-latihan">Jumlah soal per sesi</label><select id="n-latihan" data-act="n-latihan">' + [5, 10, 15, 20].map(function (x) { return '<option value="' + x + '"' + (x === n ? ' selected' : '') + '>' + x + ' soal</option>'; }).join('') + '</select></div></div>';

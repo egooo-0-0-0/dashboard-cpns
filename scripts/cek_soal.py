@@ -363,6 +363,19 @@ angka = lambda t: float(t.split()[0].replace("Rp", "").replace(",", "."))
 rata = [angka(r[1]) * 1e12 / (angka(r[2]) * 1e6) for r in b]  # rupiah per transaksi
 assert round(rata[0], -3) == 570000 and round(rata[1], -3) == 186000 and rata[1] < rata[0]
 
+# ---- Bias panjang opsi: jawaban terbaik jangan selalu kalimat terpanjang ----
+def persen_terpanjang(bank, tkp=False):
+    n = 0
+    for s in bank:
+        b = s["skor"].index(5) if tkp else s["kunci"]
+        pj = [len(o) for o in s["opsi"]]
+        n += pj[b] > max(p for i, p in enumerate(pj) if i != b)
+    return 100 * n // len(bank)
+for nama, bank, t in (("TWK", list(twk.values()), False), ("TIU", list(tiu.values()), False), ("TKP", list(tkp.values()), True)):
+    pr = persen_terpanjang(bank, t)
+    if pr > 40:
+        print(f"PERINGATAN: di {nama}, {pr}% jawaban terbaik adalah opsi terpanjang. Panjangkan pengecohnya.")
+
 jumlah = {"TWK": len(twk), "TIU": len(tiu), "TKP": len(tkp)}
 if salah:
     print("\n".join("SALAH: " + s for s in salah))

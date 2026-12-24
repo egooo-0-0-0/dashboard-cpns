@@ -70,7 +70,9 @@
         : [[50, 50], [40, 50, 60, 50], [50, 40, 40, 58, 60, 58], [40, 40, 60, 40, 40, 60, 60, 60]];
       if (m > 0 && f.isi !== 'penuh') {
         var c = pos[m - 1];
+        out += '<g' + tr + '>'; // titik ikut berputar supaya tetap di dalam bentuk
         for (var k = 0; k < c.length; k += 2) out += '<circle cx="' + c[k] + '" cy="' + c[k + 1] + '" r="4.5" fill="currentColor"/>';
+        out += '</g>';
       }
     }
     return out + '</svg>';

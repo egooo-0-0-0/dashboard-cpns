@@ -1,0 +1,16 @@
+{
+  "name": "dashboard-cpns",
+  "private": true,
+  "description": "Alat uji untuk app belajar SKD. App-nya sendiri statis dan tidak butuh npm.",
+  "scripts": {
+    "lint": "eslint .",
+    "build": "node scripts/cek_situs.js && python3 scripts/cek_soal.py",
+    "test": "node --test tests/unit/*.test.js",
+    "e2e": "node --test tests/e2e/*.test.js",
+    "cek": "npm run lint && npm run build && npm test && npm run e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0"
+  }
+}

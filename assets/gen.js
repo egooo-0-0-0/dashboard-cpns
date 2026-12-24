@@ -1,4 +1,4 @@
-/* Pembuat soal otomatis: figural (serial, analogi, matriks) dan deret angka.
+/* Pembuat soal otomatis: figural (serial, analogi, matriks), deret angka, dan perbandingan kuantitatif.
    Setiap fungsi mengembalikan objek soal dengan format yang sama seperti bank soal.
    Opsi figural berupa objek "gambar" yang digambar oleh Gen.svg(). */
 (function () {
@@ -242,13 +242,63 @@
     };
   }
 
+  /* ---------- Perbandingan kuantitatif dari tabel 2-3 data ---------- */
+  // Tiap pembuat menerima nilai tujuan v dan mengembalikan teks yang hasilnya tepat v, atau null kalau tidak pas.
+  var WUJUD = [
+    function (r, v) { var p = pick(r, [15, 20, 25, 30, 40, 45, 60, 75, 80].filter(function (x) { return v * 100 % x === 0; }).concat([50])); return p + '% dari ' + fmt(v * 100 / p); },
+    function (r, v) { var f = [[3, 4], [2, 3], [3, 5], [2, 5], [5, 8], [3, 8], [5, 6]].filter(function (x) { return v * x[1] % x[0] === 0; }); if (!f.length) return null; var x = pick(r, f); return x[0] + '/' + x[1] + ' dari ' + fmt(v * x[1] / x[0]); },
+    function (r, v) { var a = int(r, 3, 12), b = int(r, 1, 9); return 'Rata-rata dari ' + (v - a) + ', ' + (v + b) + ', dan ' + (v + a - b); },
+    function (r, v) { var a = int(r, 2, 5), b = int(r, 3, 20); return 'Nilai x jika ' + a + 'x + ' + b + ' = ' + fmt(a * v + b); },
+    function (r, v) { var f = []; for (var a = 4; a * a <= v; a++) if (v % a === 0) f.push(a); if (!f.length) return null; var x = pick(r, f); return x * x === v ? x + '²' : 'Luas persegi panjang ' + (v / x) + ' × ' + x; },
+    function (r, v) { var f = [2, 3, 4, 5].filter(function (t) { return v % t === 0 && v / t >= 12; }); if (!f.length) return null; var t = pick(r, f); return 'Jarak (km) yang ditempuh ' + t + ' jam dengan kecepatan ' + (v / t) + ' km/jam'; }
+  ];
+  function banding(seed) {
+    var r = rng(seed), H = ['P', 'Q', 'R'], RAGU = 'Hubungan P dan Q tidak dapat ditentukan';
+    var tiga = r() < 0.6, n = tiga ? 3 : 2, nilai = [], teks = [], bahas, benar, opsi;
+    if (!tiga && r() < 0.2) {
+      var x = int(r, 4, 15), m = int(r, 1, x);
+      nilai = [[x, -x], m]; teks = ['Nilai x jika x² = ' + x * x, String(m)]; benar = RAGU;
+      bahas = 'x bisa ' + x + ' atau −' + x + '. Kalau x = ' + x + ', P ' + (x > m ? 'lebih besar dari' : 'sama dengan') + ' Q. Kalau x = −' + x + ', P lebih kecil dari Q. Karena ada dua kemungkinan, hubungannya tidak dapat ditentukan.';
+    } else {
+      var v0 = int(r, 6, 30) * 6;
+      nilai.push(v0);
+      while (nilai.length < n) {
+        var v = !tiga && r() < 0.3 ? v0 : v0 + pick(r, [-1, 1]) * int(r, 1, Math.max(3, Math.floor(v0 / 6)));
+        if (!tiga || nilai.indexOf(v) < 0) nilai.push(v);
+      }
+      var wujud = shuffle(r, WUJUD);
+      nilai = shuffle(r, nilai);
+      nilai.forEach(function (v) { var t = null; while (!t) t = wujud.shift()(r, v); teks.push(t); });
+      var urut = H.slice(0, n).sort(function (a, b) { return nilai[H.indexOf(b)] - nilai[H.indexOf(a)]; });
+      benar = tiga ? urut.join(' > ') : nilai[0] === nilai[1] ? 'P = Q' : nilai[0] > nilai[1] ? 'P > Q' : 'P < Q';
+      bahas = 'Hitung satu per satu: ' + nilai.map(function (v, i) { return H[i] + ' = ' + fmt(v); }).join(', ') + '. Jadi ' + benar + '.';
+    }
+    if (tiga) {
+      opsi = ['P > Q > R', 'P > R > Q', 'Q > P > R', 'Q > R > P', 'R > P > Q', 'R > Q > P'].filter(function (o) { return o !== benar; });
+      opsi = shuffle(r, shuffle(r, opsi).slice(0, 4).concat([benar]));
+    } else opsi = shuffle(r, ['P > Q', 'P < Q', 'P = Q', 'P = 2Q', RAGU]);
+    return {
+      id: 'gen-banding-' + seed, subtes: 'TIU', topik: 'perbandingan-kuantitatif',
+      q: 'Perhatikan ' + (tiga ? 'tiga' : 'dua') + ' data pada tabel.\n\n' + (tiga ? 'Urutan nilai dari yang terbesar adalah…' : 'Hubungan P dan Q yang tepat adalah…'),
+      tabel: { kepala: ['Data', 'Nilai'], baris: teks.map(function (t, i) { return [H[i], t]; }) },
+      opsi: opsi, kunci: opsi.indexOf(benar), bahas: bahas, nilai: nilai
+    };
+  }
+
+  var PEMBUAT = { 'serial': serial, 'analogi': analogi, 'matriks': matriks, 'deret': deret, 'banding': banding };
   window.Gen = {
+    // Soal otomatis selalu sama untuk seed yang sama, jadi cukup id-nya yang disimpan di log kesalahan.
+    dariId: function (id) {
+      var m = /^gen-([a-z]+)-(\d+)$/.exec(id);
+      return m && Object.prototype.hasOwnProperty.call(PEMBUAT, m[1]) ? PEMBUAT[m[1]](+m[2]) : null;
+    },
     svg: svg,
     buat: function (topik, seed) {
       if (topik === 'figural-serial') return serial(seed);
       if (topik === 'figural-analogi') return analogi(seed);
       if (topik === 'figural-matriks') return matriks(seed);
       if (topik === 'deret') return deret(seed);
+      if (topik === 'perbandingan-kuantitatif') return banding(seed);
       return null;
     }
   };

@@ -84,7 +84,7 @@
   function migrasi(s) {
     s = obj(s);
     var lama = s.v !== 2;
-    ['hari', 'bab', 'kartu', 'stat', 'riwayat', 'log', 'ceklis', 'set'].forEach(function (k) { s[k] = obj(s[k]); });
+    ['hari', 'bab', 'kartu', 'stat', 'riwayat', 'log', 'ceklis', 'alat', 'set'].forEach(function (k) { s[k] = obj(s[k]); });
     ['salah', 'tryout', 'lari'].forEach(function (k) { s[k] = arr(s[k]); });
     Object.keys(s.kartu).forEach(function (id) {
       var k = s.kartu[id];

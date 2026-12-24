@@ -1,7 +1,7 @@
 const js = require('@eslint/js');
 const g = (s) => Object.fromEntries(s.split(' ').map((k) => [k, 'readonly']));
-const BROWSER = 'window document location history localStorage navigator fetch setTimeout clearTimeout setInterval clearInterval Blob URL FileReader confirm';
-const NODE = 'require module exports process __dirname console setTimeout URL';
+const BROWSER = 'window document location history localStorage navigator fetch setTimeout clearTimeout setInterval clearInterval Blob URL FileReader confirm getComputedStyle';
+const NODE = 'require module exports process __dirname console setTimeout URL Buffer innerWidth Event caches';
 
 module.exports = [
   { ignores: ['node_modules/'] },

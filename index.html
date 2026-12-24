@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Belajar SKD CPNS 2026</title>
 <meta name="description" content="Belajar SKD CPNS 2026: rencana 6 minggu, slide materi, kartu hafalan, latihan soal model 2026, dan tryout model SKD 110 soal 100 menit. Bisa dipakai offline.">
-<meta name="theme-color" content="#EEF1ED" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141716" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EBDA">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/ikon-192.png">
@@ -15,7 +14,7 @@
 <script>
   try {
     var s = JSON.parse(localStorage.getItem('skd26') || '{}').set || {};
-    if (s.tema === 'terang' || s.tema === 'gelap') document.documentElement.setAttribute('data-tema', s.tema);
+    document.documentElement.setAttribute('data-tema', s.tema === 'gelap' || s.tema === 'otomatis' ? s.tema : 'terang');
     if (s.teks) document.documentElement.setAttribute('data-teks', s.teks);
   } catch (e) {}
 </script>
@@ -36,8 +35,12 @@
     <noscript><p>App ini butuh JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p></noscript>
     <p class="catatan" id="memuat">Memuat materi dan bank soal…</p>
   </main>
+  <button type="button" class="tombol-tema" data-act="ganti-tema" aria-label="Ganti tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/><g class="surya"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
 </div>
+<dialog id="dlg-zoom" class="dlg-besar" aria-label="Gambar soal diperbesar"><div id="zoom-isi"></div><div class="deret-btn"><button class="btn btn-dua" data-act="tutup-dlg">Tutup</button></div></dialog>
+<dialog id="dlg-alarm" class="dlg-alarm" aria-labelledby="h-alarm"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="assets/skd.js"></script>
 <script src="assets/gen.js"></script>
 <script src="assets/app.js"></script>
 </body>

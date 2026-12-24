@@ -1,9 +1,9 @@
 /* Service worker: simpan semua file app supaya bisa dipakai offline.
    Ganti VERSI setiap kali isi app berubah. */
-var VERSI = 'skd26-v7';
+var VERSI = 'skd26-v9';
 var FILE = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/app.css', 'assets/app.js', 'assets/gen.js', 'assets/ikon.svg', 'assets/ikon-192.png',
+  'assets/app.css', 'assets/app.js', 'assets/skd.js', 'assets/gen.js', 'assets/ikon.svg', 'assets/ikon-192.png',
   'assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2',
   'assets/fonts/atkinson-hyperlegible-next-latin-400-italic.woff2',
   'assets/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2',
@@ -11,7 +11,7 @@ var FILE = [
   'assets/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2',
   'assets/fonts/atkinson-hyperlegible-mono-latin-600-normal.woff2',
   'data/soal-twk.json', 'data/soal-tiu.json', 'data/soal-tkp.json',
-  'data/materi.json', 'data/kartu.json', 'data/rencana.json',
+  'data/materi.json', 'data/kartu.json', 'data/rencana.json', 'data/ceklis.json',
   'buku/Buku-Materi-SKD-2026.pdf'
 ];
 self.addEventListener('install', function (e) {

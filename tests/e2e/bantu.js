@@ -83,5 +83,8 @@ function skenario(nama, opsi, jalan) {
 }
 const data = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 const bank = Object.fromEntries(['twk', 'tiu', 'tkp'].flatMap((f) => { const j = data(`soal-${f}.json`); return j.soal.map((q) => [q.id, { ...q, subtes: j.subtes }]); }));
+// Soal sesi tryout tetap: terpisah dari bank latihan, tetapi dinilai dengan cara yang sama
+const sesi = [1, 2, 3, 4, 5].map((n) => data(`tryout/sesi-${n}.json`));
+sesi.forEach((s) => s.soal.forEach((q) => { bank[q.id] = q; }));
 const kunciItem = (it) => { if (it.g) return it.g.kunci; const q = bank[it.r]; return it.p.indexOf(q.skor ? q.skor.indexOf(5) : q.kunci); };
-module.exports = { bersamaan, skenario, assert, data, bank, kunciItem, HP, PC };
+module.exports = { bersamaan, skenario, assert, data, bank, sesi, kunciItem, HP, PC };

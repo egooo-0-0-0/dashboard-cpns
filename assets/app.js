@@ -25,13 +25,14 @@
   var BARU26 = FOKUS.concat(['perbandingan-kuantitatif']);
   var KOMPOSISI = Skd.KOMPOSISI, nilaiJawab = Skd.nilaiJawab;
   var KILAT = { 5: 5, 10: 9 }; // menit: jumlah soal
+  var SARAN_DI_ATAS = '2027-01-25'; // sesi di atas tes asli disarankan mulai tanggal ini, tidak dikunci
   var PENGINGAT = {
     '2027-01-05': 'Pengumuman seleksi administrasi keluar 5–8 Januari. Cek di SSCASN.',
     '2027-01-06': 'Sudah cek hasil seleksi administrasi di SSCASN?',
     '2027-01-09': 'Masa sanggah 9–11 Januari, khusus kalau hasil administrasimu belum memenuhi syarat.'
   };
 
-  var D = { bank: {}, perTopik: {}, materi: null, kartu: null, rencana: null, ceklis: null };
+  var D = { bank: {}, perTopik: {}, sesi: [], sesiById: {}, materi: null, kartu: null, rencana: null, ceklis: null };
   var S = muat();
   var sesi = null;
   var tugasTertunda = null;
@@ -98,10 +99,16 @@
 
   /* ---------- Data ---------- */
   function ambil(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
-  Promise.all([ambil('data/soal-twk.json'), ambil('data/soal-tiu.json'), ambil('data/soal-tkp.json'), ambil('data/materi.json'), ambil('data/kartu.json'), ambil('data/rencana.json'), ambil('data/ceklis.json')])
+  Promise.all([ambil('data/soal-twk.json'), ambil('data/soal-tiu.json'), ambil('data/soal-tkp.json'), ambil('data/materi.json'), ambil('data/kartu.json'), ambil('data/rencana.json'), ambil('data/ceklis.json'),
+    ambil('data/tryout/indeks.json'), ambil('data/tryout/sesi-1.json'), ambil('data/tryout/sesi-2.json'), ambil('data/tryout/sesi-3.json'), ambil('data/tryout/sesi-4.json'), ambil('data/tryout/sesi-5.json')])
     .then(function (r) {
       [r[0], r[1], r[2]].forEach(function (f) {
-        f.soal.forEach(function (q) { q.subtes = f.subtes; if (q.topik === 'perbandingan-kuantitatif') jadikanTabel(q); D.bank[q.id] = q; (D.perTopik[q.topik] = D.perTopik[q.topik] || []).push(q.id); });
+        f.soal.forEach(function (q) { q.subtes = f.subtes; masukBank(q); (D.perTopik[q.topik] = D.perTopik[q.topik] || []).push(q.id); });
+      });
+      // Soal sesi tryout sengaja tidak masuk perTopik: kalau muncul di latihan, skor sesinya jadi semu
+      r.slice(8).forEach(function (f) {
+        f.soal.forEach(masukBank);
+        D.sesi.push(D.sesiById[f.id] = { id: f.id, nama: f.nama, level: f.level, labelLevel: r[7].level[f.level], soal: f.soal.map(function (q) { return q.id; }) });
       });
       D.materi = r[3]; D.kartu = r[4]; D.rencana = r[5]; D.ceklis = r[6];
       D.babById = {}; D.materi.bab.forEach(function (b) { D.babById[b.id] = b; });
@@ -139,6 +146,10 @@
       return { label: 'Latihan ' + namaLatihan(t), sub: n + ' soal dengan pembahasan langsung', menit: Math.round(n * 1.1), aksi: 'latihan', topik: t, n: n };
     }
     if (j === 'kt') return { label: 'Kartu hafalan', sub: p[1] + ' kartu', menit: Math.ceil(+p[1] / 4), aksi: 'kartu', n: +p[1] };
+    if (j === 'to' && D.sesiById[p[1]]) {
+      var x = D.sesiById[p[1]];
+      return { label: 'Tryout ' + x.nama, sub: '110 soal, ' + x.labelLevel.toLowerCase(), menit: 100, aksi: 'tryout', mode: 'penuh', sesi: x.id };
+    }
     if (j === 'to') return p[1] === 'mini'
       ? { label: 'Tryout mini model SKD', sub: '37 soal untuk mengukur kemampuan', menit: 34, aksi: 'tryout', mode: 'mini' }
       : { label: 'Tryout SKD penuh', sub: '110 soal, urutan TWK, TIU, TKP', menit: 100, aksi: 'tryout', mode: 'penuh' };
@@ -147,7 +158,10 @@
     if (j === 'ek') return { label: p.slice(1).join(':'), sub: 'Opsional', menit: 0, opsional: true };
     return { label: k, menit: 0 };
   }
-  function tugasSelesai(tgl, k) { return !!(S.hari[tgl] && S.hari[tgl].done && S.hari[tgl].done[k]); }
+  function adaCentang(tgl) { return !!S.hari[tgl] && Object.keys(S.hari[tgl].done || {}).length > 0; }
+  // Tugas sesi tryout ikut selesai kalau sesinya sudah dikerjakan lebih awal
+  function sesiTugas(k) { return k.indexOf('to:') === 0 ? hasilSesi(k.slice(3)) : null; }
+  function tugasSelesai(tgl, k) { return !!(S.hari[tgl] && S.hari[tgl].done && S.hari[tgl].done[k]) || !!sesiTugas(k); }
   function tandaiTugas(tgl, k, nilai) {
     S.hari[tgl] = S.hari[tgl] || { done: {} };
     if (nilai) S.hari[tgl].done[k] = true; else delete S.hari[tgl].done[k];
@@ -157,15 +171,14 @@
     var r = rencanaHari(tgl);
     var wajib = r.s1.concat(r.s2).filter(function (k) { return k.indexOf('ek:') !== 0; });
     var selesai = wajib.filter(function (k) { return tugasSelesai(tgl, k); }).length;
-    var manapun = S.hari[tgl] && Object.keys(S.hari[tgl].done || {}).length > 0;
     if (wajib.length && selesai === wajib.length) return 'penuh';
-    if (selesai > 0 || manapun) return 'sebagian';
+    if (selesai > 0 || adaCentang(tgl)) return 'sebagian';
     return 'kosong';
   }
   function runtun() {
     var n = 0, t = hariIni();
-    if (statusHari(t) === 'kosong') t = tambahHari(t, -1);
-    while (statusHari(t) !== 'kosong' && n < 400) { n++; t = tambahHari(t, -1); }
+    if (!adaCentang(t)) t = tambahHari(t, -1);
+    while (adaCentang(t) && n < 400) { n++; t = tambahHari(t, -1); }
     return n;
   }
   // Sesi yang dimulai sebelum tengah malam dicatat di tanggal mulainya.
@@ -175,10 +188,10 @@
   }
 
   /* ---------- Statistik ---------- */
-  function catatJawaban(q, nilai, yakin) {
+  function catatJawaban(q, nilai, yakin, ulangan) {
     // nilai: 0..1 (TWK/TIU benar=1, TKP skor/5). yakin: 'ragu', 'tebak', atau kosong
-    var st = S.stat[q.topik] = S.stat[q.topik] || { n: 0, b: 0 };
-    st.n += 1; st.b += nilai;
+    // Ulangan sesi tidak mengubah akurasi topik, karena soalnya sudah pernah dilihat
+    if (!ulangan) { var st = S.stat[q.topik] = S.stat[q.topik] || { n: 0, b: 0 }; st.n += 1; st.b += nilai; }
     if (q.id.indexOf('gen-') !== 0) {
       var rw = S.riwayat[q.id] = S.riwayat[q.id] || { n: 0, b: 0 };
       rw.n += 1; rw.b += nilai; rw.t = Date.now();
@@ -205,6 +218,7 @@
   /* ---------- Bentuk soal untuk ditampilkan ---------- */
   function soalDari(id) { return D.bank[id] || Gen.dariId(id); }
   function itemBank(id) { return D.bank[id] ? { r: id, p: acak([0, 1, 2, 3, 4]) } : { g: Gen.dariId(id) }; }
+  function masukBank(q) { if (q.topik === 'perbandingan-kuantitatif') jadikanTabel(q); D.bank[q.id] = q; }
   // Bentuk 2026: data yang dibandingkan disajikan dalam tabel. Baris "P = …" di teks soal dipindah ke tabel.
   function jadikanTabel(q) {
     var data = [], sisa = [];
@@ -218,7 +232,7 @@
     if (item.g) { var g = item.g; return { id: g.id, subtes: 'TIU', topik: g.topik, q: g.q, fig: g.fig, tabel: g.tabel, opsi: g.opsi, kunci: g.kunci, bahas: g.bahas }; }
     var b = D.bank[item.r];
     if (!b) return null;
-    var o = { id: b.id, subtes: b.subtes, topik: b.topik, q: b.q, tabel: b.tabel, opsi: item.p.map(function (i) { return b.opsi[i]; }), bahas: b.bahas };
+    var o = { id: b.id, subtes: b.subtes, topik: b.topik, tingkat: b.tingkat, q: b.q, fig: b.fig, tabel: b.tabel, opsi: item.p.map(function (i) { return b.opsi[i]; }), bahas: b.bahas };
     if (b.subtes === 'TKP') o.skor = item.p.map(function (i) { return b.skor[i]; });
     else o.kunci = item.p.indexOf(b.kunci);
     return o;
@@ -685,9 +699,25 @@
     h += '<p class="catatan">Persen di samping topik adalah akurasimu. Tanda 2026: bentuk soalnya baru atau ditekankan di kisi-kisi 2026. Soal figural serta sebagian deret dan perbandingan kuantitatif dibuat otomatis, jadi tidak pernah habis.</p>';
     return h;
   }
+  function htmlDaftarSesi(utama) {
+    var h = '<section class="blok" id="daftar-sesi" aria-labelledby="h-sesi"><div class="blok-kepala"><h2 id="h-sesi">Sesi tryout</h2><span class="ket">110 soal, ' + (S.set.tanpaBatas ? 'tanpa batas waktu' : KOMPOSISI.penuh[S.set.waktu130 ? 'menitKhusus' : 'menit'] + ' menit') + '</span></div><ul class="tugas">';
+    D.sesi.forEach(function (x) {
+      var t = hasilSesi(x.id), jalan = S.aktif && S.aktif.sesi === x.id, d = keTgl(SARAN_DI_ATAS);
+      var st = jalan ? (S.aktif.ulangan ? 'Ulangan sedang' : 'Sedang') + ' dikerjakan, ' + S.aktif.jawab.filter(function (j) { return j != null; }).length + ' dari 110 dijawab'
+        : t ? '<a href="#/hasil/' + esc(t.id) + '">Selesai, skor ' + t.total + '</a>' : 'Belum dikerjakan';
+      h += '<li><span class="bul' + (t ? ' terisi' : '') + '" aria-hidden="true">' + (t ? '✓' : '') + '</span><div class="judul-tugas">' + esc(x.nama) + '<small>' + esc(x.labelLevel) + '</small><small>' + st + '</small>'
+        + (x.level === 'di-atas' && !t && !jalan ? '<small>Disarankan mulai ' + d.getDate() + ' ' + BULAN[d.getMonth()] + '</small>' : '') + '</div>';
+      h += jalan ? '<a class="btn btn-kecil btn-dua" href="#/tryout/kerjakan">Lanjutkan</a></li>'
+        : '<button class="btn btn-kecil' + (t ? ' btn-tenang' : x === utama ? '' : ' btn-dua') + '" data-act="mulai-sesi" data-sesi="' + x.id + '" aria-label="' + (t ? 'Ulangi ' : 'Mulai ') + esc(x.nama) + '"' + (S.aktif ? ' disabled' : '') + '>' + (t ? 'Ulangi' : 'Mulai') + '</button></li>';
+    });
+    return h + '</ul><p class="catatan" style="margin-top:8px">Soalnya tetap dan tidak muncul di latihan. Skor yang dihitung hanya percobaan pertama.</p></section>';
+  }
   function htmlSetupTryout() {
     var h = '';
-    if (S.aktif) h += '<div class="blok" style="border-color:var(--garis)"><div class="blok-kepala"><h2>Tryout belum selesai</h2><span class="ket">' + (S.aktif.batas ? 'Sisa ' + mmss(S.aktif.batas - Date.now()) : 'Tanpa batas waktu') + '</span></div><div class="deret-btn"><a class="btn" href="#/tryout/kerjakan">Lanjutkan tryout</a><button class="btn btn-dua" data-act="tryout-akhiri">Akhiri dan nilai</button></div></div>';
+    // Satu tombol utama: sesi berikutnya yang sudah waktunya, atau tryout acak kalau tidak ada
+    var utama = S.aktif ? null : D.sesi.filter(function (x) { return !hasilSesi(x.id) && (x.level !== 'di-atas' || hariIni() >= SARAN_DI_ATAS); })[0];
+    if (S.aktif) h += '<div class="blok" style="border-color:var(--garis)"><div class="blok-kepala"><h2>' + (S.aktif.sesi ? namaTryout(S.aktif) : 'Tryout') + ' belum selesai</h2><span class="ket">' + (S.aktif.batas ? 'Sisa ' + mmss(S.aktif.batas - Date.now()) : 'Tanpa batas waktu') + '</span></div><div class="deret-btn"><a class="btn" href="#/tryout/kerjakan">Lanjutkan tryout</a><button class="btn btn-dua" data-act="tryout-akhiri">Akhiri dan nilai</button></div></div>';
+    h += htmlDaftarSesi(utama);
     h += '<div class="blok"><div class="blok-kepala"><h2>Model tes SKD 2026</h2></div><ul class="tugas" style="margin-bottom:6px">';
     h += '<li><span class="bul terisi">1</span><span>Urutan seperti CAT: TWK, lalu TIU, lalu TKP. Boleh lompat nomor.</span><span></span></li>';
     h += '<li><span class="bul terisi">2</span><span>Jawaban baru tersimpan setelah kamu menekan Simpan dan Lanjutkan. Lewatkan Soal Ini tidak menyimpan pilihan.</span><span></span></li>';
@@ -695,12 +725,12 @@
     var khusus = !!S.set.waktu130;
     h += '<label class="toggle"><input type="checkbox" id="waktu-130"' + (khusus ? ' checked' : '') + ' data-act="waktu-130"><span>Waktu 130 menit<small>Untuk pelamar disabilitas sensorik netra di kebutuhan khusus disabilitas</small></span></label>';
     h += '<label class="toggle"><input type="checkbox" id="tanpa-batas"' + (S.set.tanpaBatas ? ' checked' : '') + ' data-act="tanpa-batas">Tanpa batas waktu (untuk belajar santai)</label>';
-    h += '<div class="deret-btn" style="margin-top:10px"><button class="btn" data-act="mulai-tryout" data-mode="penuh"' + (S.aktif ? ' disabled' : '') + '>Tryout penuh: 110 soal, ' + KOMPOSISI.penuh[khusus ? 'menitKhusus' : 'menit'] + ' menit</button><button class="btn btn-dua" data-act="mulai-tryout" data-mode="mini"' + (S.aktif ? ' disabled' : '') + '>Tryout mini: 37 soal, ' + KOMPOSISI.mini[khusus ? 'menitKhusus' : 'menit'] + ' menit</button></div></div>';
+    h += '<div class="deret-btn" style="margin-top:10px"><button class="btn' + (utama ? ' btn-dua' : '') + '" data-act="mulai-tryout" data-mode="penuh"' + (S.aktif ? ' disabled' : '') + '>Penuh acak: 110 soal, ' + KOMPOSISI.penuh[khusus ? 'menitKhusus' : 'menit'] + ' menit</button><button class="btn btn-dua" data-act="mulai-tryout" data-mode="mini"' + (S.aktif ? ' disabled' : '') + '>Mini acak: 37 soal, ' + KOMPOSISI.mini[khusus ? 'menitKhusus' : 'menit'] + ' menit</button></div></div>';
     if (S.tryout.length) {
       h += '<div class="blok"><div class="blok-kepala"><h2>Riwayat tryout</h2><a class="ket" href="#/progres">Lihat grafik</a></div><ul class="daftar">';
       S.tryout.slice().reverse().slice(0, 8).forEach(function (t) {
         var lulus = statusTryout(t).lulus;
-        h += '<li><a href="#/hasil/' + t.id + '"><span class="nama">' + (t.mode === 'mini' ? 'Mini' : 'Penuh') + ', ' + tglPendek(t.tgl) + '</span><span class="ringkas">TWK ' + t.skor.TWK + ', TIU ' + t.skor.TIU + ', TKP ' + t.skor.TKP + '</span><span class="meta"><b class="mono" style="color:var(--tinta)">' + t.total + '</b>' + (t.mode === 'penuh' ? (lulus ? '<span class="status ok">✓</span>' : '<span class="status no">✕</span>') : '') + '</span></a></li>';
+        h += '<li><a href="#/hasil/' + t.id + '"><span class="nama">' + namaTryout(t) + ', ' + tglPendek(t.tgl) + (t.ulangan ? ' <span class="lencana netral">Ulangan</span>' : '') + '</span><span class="ringkas">TWK ' + t.skor.TWK + ', TIU ' + t.skor.TIU + ', TKP ' + t.skor.TKP + '</span><span class="meta"><b class="mono" style="color:var(--tinta)">' + t.total + '</b>' + (t.mode === 'penuh' ? (lulus ? '<span class="status ok">✓</span>' : '<span class="status no">✕</span>') : '') + '</span></a></li>';
       });
       h += '</ul></div>';
     }
@@ -770,11 +800,18 @@
   }
 
   /* Tryout */
-  function mulaiTryout(mode, dari) {
+  // Hasil pertama sebuah sesi. Percobaan berikutnya dihitung ulangan.
+  function hasilSesi(id) { return S.tryout.filter(function (t) { return t.sesi === id && !t.ulangan; })[0] || null; }
+  function tugasTryout(mode, sesiId) { return (sesiId && tugasHariIniCocok('to:' + sesiId)) || tugasHariIniCocok('to:' + mode); }
+  function namaTryout(t) { return t.sesi && D.sesiById[t.sesi] ? D.sesiById[t.sesi].nama : t.mode === 'mini' ? 'Mini' : 'Penuh'; }
+  // Yang masuk grafik dan rata-rata: tryout penuh dan sesi, tanpa ulangan
+  function tryoutTren() { return S.tryout.filter(function (t) { return t.mode === 'penuh' && !t.ulangan; }); }
+  // sesiId diisi untuk sesi tetap: urutan nomor ikut berkas. Tanpa itu, soalnya acak.
+  function mulaiTryout(mode, dari, sesiId) {
     var K = KOMPOSISI[mode];
-    var items = itemsTryout(mode);
+    var items = sesiId ? D.sesiById[sesiId].soal.map(itemBank) : itemsTryout(mode);
     var sekarang = Date.now();
-    S.aktif = { id: 't' + sekarang, mode: mode, items: items, jawab: items.map(function () { return null; }), ragu: items.map(function () { return false; }),
+    S.aktif = { id: 't' + sekarang, mode: mode, sesi: sesiId, ulangan: sesiId ? !!hasilSesi(sesiId) : undefined, items: items, jawab: items.map(function () { return null; }), ragu: items.map(function () { return false; }),
       mulai: sekarang, batas: S.set.tanpaBatas ? null : sekarang + (S.set.waktu130 ? K.menitKhusus : K.menit) * 60000, kini: 0, draf: null, dari: dari || null };
     simpan();
     go('#/tryout/kerjakan');
@@ -869,16 +906,17 @@
       skor[q.subtes] += n;
       var tp = topik[q.topik] = topik[q.topik] || { n: 0, b: 0 };
       tp.n++; tp.b += q.subtes === 'TKP' ? n / 5 : (n ? 1 : 0);
-      if (A.jawab[i] != null) catatJawaban(q, q.subtes === 'TKP' ? n / 5 : (n ? 1 : 0), A.ragu[i] ? 'ragu' : '');
+      if (A.jawab[i] != null) catatJawaban(q, q.subtes === 'TKP' ? n / 5 : (n ? 1 : 0), A.ragu[i] ? 'ragu' : '', A.ulangan);
       else if (A.ragu[i]) aturLog(q.id, false, 'ragu');
     });
     var faktor = A.mode === 'mini' ? 37 / 110 : 1;
-    var hasil = { id: A.id, mode: A.mode, tgl: iso(new Date(A.mulai)), mulai: A.mulai, durasi: Math.min(Date.now(), A.batas || Infinity) - A.mulai,
+    var hasil = { id: A.id, mode: A.mode, sesi: A.sesi, ulangan: A.ulangan, tgl: iso(new Date(A.mulai)), mulai: A.mulai, durasi: Math.min(Date.now(), A.batas || Infinity) - A.mulai,
       skor: skor, total: skor.TWK + skor.TIU + skor.TKP, topik: topik, items: A.items, jawab: A.jawab, faktor: faktor, otomatis: !!otomatis };
     S.tryout.push(hasil);
-    if (S.tryout.length > 30) S.tryout.shift();
+    // Simpan 30 terakhir, tetapi hasil pertama tiap sesi jangan terbuang: itu penanda sesi sudah dikerjakan
+    if (S.tryout.length > 30) S.tryout.splice(S.tryout.findIndex(function (t) { return !t.sesi || t.ulangan; }), 1);
     if (A.dari) tandaiTugas(iso(new Date(A.mulai)), A.dari, true);
-    else { var k = tugasHariIniCocok('to:' + A.mode); if (k) tandaiTugas(hariIni(), k, true); }
+    else { var k = tugasTryout(A.mode, A.sesi); if (k) tandaiTugas(hariIni(), k, true); }
     S.aktif = null; simpan();
     clearInterval(detikTimer);
     document.body.classList.remove('mode-ujian');
@@ -901,7 +939,7 @@
     var mx = maksTryout(t), st = statusTryout(t), syarat = {};
     st.rincian.forEach(function (x) { syarat[x.kunci] = x; });
     function ketBatas(x) { return 'Ambang batas ' + x.min + '. ' + (x.lulus ? '<span class="status ok">✓ Memenuhi</span>' : '<span class="status no">✕ Kurang ' + x.kurang + ' poin</span>'); }
-    var h = '<header class="kepala"><h1>Hasil tryout ' + (t.mode === 'mini' ? 'mini' : 'SKD penuh') + '</h1><p>' + tglPanjang(t.tgl) + ', waktu terpakai ' + mmss(t.durasi) + '</p></header>';
+    var h = '<header class="kepala"><h1>Hasil ' + (t.sesi ? namaTryout(t) : t.mode === 'mini' ? 'tryout mini' : 'tryout SKD penuh') + '</h1><p>' + (t.ulangan ? 'Ulangan, tidak masuk grafik dan rata-rata. ' : '') + tglPanjang(t.tgl) + ', waktu terpakai ' + mmss(t.durasi) + '</p></header>';
     h += '<div class="blok"><div class="total-besar"><span class="angka">' + t.total + '</span><span class="pudar">dari ' + Skd.total(mx) + '</span></div>';
     h += '<p class="status ' + (st.lulus ? 'ok' : 'no') + '" id="status-hasil" style="margin-bottom:14px">' + (st.lulus ? '✓ Memenuhi semua ambang batas' : '✕ Belum memenuhi semua ambang batas') + (t.mode === 'mini' ? ' (disesuaikan dengan jumlah soal mini)' : '') + '</p>';
     h += '<div class="field"><label for="f-hasil">Ambang batas untuk formasi</label>' + pilihFormasi('f-hasil') + '</div><div class="skor-tes">';
@@ -914,12 +952,21 @@
     if (syarat.total) h += '<p class="catatan" style="margin-top:6px"><b>Total kumulatif ' + t.total + '.</b> ' + ketBatas(syarat.total) + '</p>';
     if (t.mode === 'penuh') h += '<p class="catatan" style="margin-top:10px">Lolos ambang batas baru syarat minimal, yang lanjut SKB adalah peringkat teratas. Untuk formasi 1 kursi, targetkan total 450 ke atas. Kalau total sama, yang dilihat TKP, lalu TIU, lalu TWK. <a href="#/alat">Bandingkan nilai</a></p>';
     h += '</div>';
+    h += htmlPerTingkat(t);
     var tps = Object.keys(t.topik).sort(function (a, b) { return t.topik[a].b / t.topik[a].n - t.topik[b].b / t.topik[b].n; });
     h += '<div class="blok"><div class="blok-kepala"><h2>Per topik</h2><span class="ket">Terlemah di atas</span></div><ul class="akurasi">';
     tps.forEach(function (k) { var a = t.topik[k].b / t.topik[k].n; h += '<li><span>' + esc(namaTopik(k)) + '</span><span class="trek" aria-hidden="true"><span class="isi-trek" style="width:' + (a * 100) + '%"></span></span><span class="angka">' + persen(a) + '</span></li>'; });
     h += '</ul></div>';
     h += '<div class="deret-btn" style="margin-bottom:16px">' + (t.items.length ? '<a class="btn" href="#/hasil/' + t.id + '/bahas/0">Lihat pembahasan</a>' : '') + '<button class="btn btn-dua" data-act="latihan" data-topik="terlemah">Latih topik terlemah</button></div>';
     render(h);
+  }
+  function htmlPerTingkat(t) {
+    var r = Skd.perTingkat(t.items.map(function (it, i) { var q = tampil(it); return { subtes: q.subtes, tingkat: q.tingkat, nilai: nilaiJawab(q, t.jawab[i]) }; }));
+    if (!Object.keys(r).length) return '';
+    function sel(tes, k) { var x = (r[tes] || {})[k]; return !x ? '–' : tes === 'TKP' ? (x.b / x.n).toFixed(1) : x.b + '/' + x.n; }
+    return '<div class="blok" id="per-tingkat"><div class="blok-kepala"><h2>Per tingkat</h2><span class="ket">Soal kosong bernilai 0</span></div>'
+      + htmlTabel({ kepala: ['Tingkat', 'TWK benar', 'TIU benar', 'TKP rata-rata'], baris: Object.keys(Skd.TINGKAT).map(function (k) { return [Skd.TINGKAT[k], sel('TWK', k), sel('TIU', k), sel('TKP', k)]; }) })
+      + '<p class="catatan" style="margin-top:10px">Rata-rata TKP dari nilai 1–5. Tingkat soal ditentukan app ini, bukan aturan resmi.</p></div>';
   }
   function vBahas(t, i) {
     if (!t.items.length) return alih('#/hasil/' + t.id);
@@ -929,7 +976,7 @@
     h += '<h1 class="sr-only">Pembahasan soal ' + (i + 1) + '</h1>' + htmlFigur(q.fig) + '<p class="soal-teks">' + esc(q.q) + '</p>' + (q.tabel ? htmlTabel(q.tabel) : '') + htmlOpsi(q, t.jawab[i], true, 'bhs');
     var n = nilaiJawab(q, t.jawab[i]);
     var nada = nadaJawaban(q, n);
-    h += '<div class="umpan ' + nada + '"><p class="vonis">' + (t.jawab[i] == null ? 'Tidak dijawab (nilai 0)' : q.subtes === 'TKP' ? 'Nilai ' + n + ' dari 5' : nada === 'ok' ? '✓ Benar' : '✕ Salah') + '</p><p>' + esc(q.bahas) + '</p>' + htmlYakin(q.id) + '</div>' + htmlGradasi(q, t.jawab[i]);
+    h += '<div class="umpan ' + nada + '"><p class="vonis">' + (t.jawab[i] == null ? 'Tidak dijawab (nilai 0)' : q.subtes === 'TKP' ? 'Nilai ' + n + ' dari 5' : nada === 'ok' ? '✓ Benar' : '✕ Salah') + (q.tingkat ? ' <span class="lencana netral">' + Skd.TINGKAT[q.tingkat] + '</span>' : '') + '</p><p>' + esc(q.bahas) + '</p>' + htmlYakin(q.id) + '</div>' + htmlGradasi(q, t.jawab[i]);
     h += '<div class="bar-aksi"><a class="btn btn-dua" href="#/hasil/' + t.id + '/bahas/' + Math.max(0, i - 1) + '">Sebelumnya</a><a class="btn" href="#/hasil/' + t.id + '/bahas/' + Math.min(t.items.length - 1, i + 1) + '">Berikutnya</a></div>';
     h += '<div class="deret-btn" style="margin-top:12px"><button class="btn btn-tenang btn-kecil" data-act="lompat-salah" data-id="' + t.id + '" data-i="' + i + '">Lompat ke salah berikutnya</button></div>';
     render(h);
@@ -937,7 +984,7 @@
 
   /* ---------- Progres ---------- */
   function vProgres() {
-    var penuh = S.tryout.filter(function (t) { return t.mode === 'penuh'; });
+    var penuh = tryoutTren();
     var h = '<header class="kepala"><h1>Progres</h1><p>Lihat tren, cari topik terlemah, dan catat latihan fisik.</p></header>';
     h += '<section class="blok" aria-labelledby="h-tren"><div class="blok-kepala"><h2 id="h-tren">Skor tryout penuh</h2><span class="ket">Garis putus: total minimal ' + totalMinimal() + ' dan target 450</span></div>';
     if (penuh.length) {
@@ -949,7 +996,7 @@
     h += '</section>';
 
     var tps = Object.keys(TOPIK).filter(function (t) { return S.stat[t] && S.stat[t].n > 0; }).sort(function (a, b) { return akurasi(a) - akurasi(b); });
-    h += '<section class="blok" aria-labelledby="h-akr"><div class="blok-kepala"><h2 id="h-akr">Akurasi per topik</h2><span class="ket">Dari semua latihan dan tryout</span></div>';
+    h += '<section class="blok" aria-labelledby="h-akr"><div class="blok-kepala"><h2 id="h-akr">Akurasi per topik</h2><span class="ket">Dari latihan dan tryout, tanpa ulangan sesi</span></div>';
     if (tps.length) {
       h += '<ul class="akurasi">';
       tps.forEach(function (t) { var a = akurasi(t); h += '<li><span>' + esc(TOPIK[t][0] + ': ' + namaTopik(t)) + ' <span class="pudar mono">(' + S.stat[t].n + ')</span></span><span class="trek" aria-hidden="true"><span class="isi-trek" style="width:' + a * 100 + '%"></span></span><span class="angka">' + persen(a) + '</span></li>'; });
@@ -1103,7 +1150,7 @@
       return '<li>' + (x.ok === null ? '…' : x.ok ? '✓' : '✕') + ' ' + esc(x.teks) + (kurang ? ' (' + kurang + ')' : '') + '</li>';
     }).join('') + '</ul></div>';
     if (c.putusan === 'tidak') return h + '<p class="catatan" style="margin-top:10px">Kamu tetap bisa ikut SKD 2026.</p>';
-    var penuh = S.tryout.filter(function (t) { return t.mode === 'penuh'; }).slice(-3);
+    var penuh = tryoutTren().slice(-3);
     var rata = penuh.length ? Math.round(penuh.reduce(function (a, t) { return a + t.total; }, 0) / penuh.length) : null;
     h += '<p class="catatan" style="margin-top:10px">Pilihan ini saling meniadakan. Kalau memakai nilai 2024 (total ' + Skd.total(skor) + '), kamu tidak ikut SKD 2026. Kalau tetap ikut SKD 2026, yang dihitung nilai 2026 walaupun lebih rendah.</p>';
     h += '<p class="catatan" style="margin-top:8px">' + (rata == null ? 'Kerjakan satu tryout penuh dulu untuk membandingkan kemampuanmu sekarang dengan nilai lama.' : 'Rata-rata ' + penuh.length + ' tryout penuh terakhirmu ' + rata + ', ' + (rata === Skd.total(skor) ? 'sama dengan' : (rata > Skd.total(skor) ? 'lebih tinggi ' : 'lebih rendah ') + Math.abs(rata - Skd.total(skor)) + ' poin dari') + ' nilai 2024.') + '</p>';
@@ -1119,9 +1166,11 @@
   }
 
   function vTentang() {
+    var nSesi = D.sesi.reduce(function (n, x) { return n + x.soal.length; }, 0);
     var h = '<header class="kepala"><h1>Tentang app ini</h1><p>Bukan situs resmi pemerintah. Pegang selalu pengumuman di sscasn.bkn.go.id.</p></header><div class="blok">';
     h += '<h2 style="margin-bottom:8px">Isi</h2><ul class="daftar" style="margin-bottom:10px">';
-    h += '<li style="padding:10px 0">' + Object.keys(D.bank).length + ' soal orisinal model 2026 dengan pembahasan, ditambah soal figural, deret, dan perbandingan yang dibuat otomatis.</li>';
+    h += '<li style="padding:10px 0">' + (Object.keys(D.bank).length - nSesi) + ' soal orisinal model 2026 dengan pembahasan, ditambah soal figural, deret, dan perbandingan yang dibuat otomatis.</li>';
+    h += '<li style="padding:10px 0">' + D.sesi.length + ' sesi tryout tetap berisi ' + nSesi + ' soal lain, terpisah dari latihan.</li>';
     h += '<li style="padding:10px 0">' + D.materi.bab.length + ' bab materi dalam bentuk slide dan buku PDF.</li>';
     h += '<li style="padding:10px 0">' + D.kartu.kartu.length + ' kartu hafalan dengan jadwal ulang otomatis.</li></ul>';
     h += '<h2 style="margin:16px 0 8px">Cara belajar yang dipakai</h2><p>Latihan soal dan belajar berjarak dinilai paling efektif dalam kajian Dunlosky dkk. (2013). Karena itu tiap bab materi diakhiri uji diri, kartu muncul ulang dengan jeda makin panjang, dan rencana memecah belajar menjadi dua sesi pendek per hari.</p>';
@@ -1137,7 +1186,7 @@
     tugasTertunda = k;
     if (inf.aksi === 'latihan') { tugasTertunda = null; return mulaiLatihan(inf.topik, inf.n, k); }
     if (inf.aksi === 'kartu') { tugasTertunda = null; return mulaiKartu(inf.n, k); }
-    if (inf.aksi === 'tryout') { tugasTertunda = null; if (S.aktif) return go('#/tryout/kerjakan'); return mulaiTryout(inf.mode, k); }
+    if (inf.aksi === 'tryout') { tugasTertunda = null; if (S.aktif) return go('#/tryout/kerjakan'); return mulaiTryout(inf.mode, k, inf.sesi); }
     if (inf.aksi === 'ulang') { tugasTertunda = null; if (!S.salah.length) { tandaiTugas(hariIni(), k, true); toast('Belum ada soal salah. Tugas ini ditandai selesai.'); return vHariIni(); } return mulaiLatihan('ulang', 15, k); }
     if (inf.href) { if (k.indexOf('sl:') !== 0) tugasTertunda = null; go(inf.href); }
   }
@@ -1180,7 +1229,8 @@
     if (a === 'latihan') return mulaiLatihan(el.getAttribute('data-topik'), S.set.nLatihan || 10, null);
     if (a === 'lanjut-latihan') { sesi.i++; return rute(); }
     if (a === 'keluar-latihan') { sesi = null; return; }
-    if (a === 'mulai-tryout') return mulaiTryout(el.getAttribute('data-mode'), tugasHariIniCocok('to:' + el.getAttribute('data-mode')));
+    if (a === 'mulai-tryout') return mulaiTryout(el.getAttribute('data-mode'), tugasTryout(el.getAttribute('data-mode')));
+    if (a === 'mulai-sesi') { var sid = el.getAttribute('data-sesi'); return mulaiTryout('penuh', tugasTryout('penuh', sid), sid); }
     if (a === 'tryout-akhiri') return selesaiTryout(false);
     if (a === 'cat-simpan') return simpanSoal();
     if (a === 'cat-lewat') return lanjutSoal();
@@ -1214,14 +1264,16 @@
     var el = e.target;
     var a = el.getAttribute('data-act');
     if (a === 'cek-tugas') {
-      tandaiTugas(hariIni(), el.getAttribute('data-kode'), el.checked);
+      var kodeTugas = el.getAttribute('data-kode');
+      tandaiTugas(hariIni(), kodeTugas, el.checked);
       vHariIni();
+      if (!el.checked && sesiTugas(kodeTugas)) toast('Sesi ini sudah kamu kerjakan, jadi tetap tercentang.');
       var cek = document.getElementById(el.id); if (cek) cek.focus({ preventScroll: true });
       if (el.checked) toast('Tugas ditandai selesai.');
       return;
     }
     if (a === 'n-latihan') { S.set.nLatihan = +el.value; simpan(); return; }
-    if (a === 'tanpa-batas') { S.set.tanpaBatas = el.checked; simpan(); return; }
+    if (a === 'tanpa-batas') { S.set.tanpaBatas = el.checked; simpan(); vSoal(['tryout']); document.getElementById('tanpa-batas').focus(); return; }
     if (a === 'waktu-130') { S.set.waktu130 = el.checked; simpan(); vSoal(['tryout']); document.getElementById('waktu-130').focus(); return; }
     if (a === 'set-bunyi') { S.set.bunyi = el.checked; simpan(); return; }
     if (a === 'set-formasi') { S.set.formasi = el.value; simpan(); var fid = el.id, y = window.scrollY; rute(); window.scrollTo(0, y); document.getElementById(fid).focus({ preventScroll: true }); return; }

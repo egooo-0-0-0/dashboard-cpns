@@ -76,19 +76,23 @@
     });
     if (S.aktif && !S.aktif.items.length) S.aktif = null;
   }
+  // Ada hanya di APK Android (android/app/src/main/java/.../MainActivity.java)
+  var ANDROID = window.SkdAndroid, TEMPAT = ANDROID ? 'app ini' : 'browser ini';
   function terapkanTampilan() {
     var el = document.documentElement;
     el.setAttribute('data-tema', S.set.tema);
     if (S.set.teks) el.setAttribute('data-teks', S.set.teks); else el.removeAttribute('data-teks');
     var gelap = temaGelap(), t = document.querySelector('.tombol-tema');
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', getComputedStyle(el).getPropertyValue('--kertas').trim());
+    var kertas = getComputedStyle(el).getPropertyValue('--kertas').trim();
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', kertas);
+    if (ANDROID) ANDROID.warna(kertas);
     t.setAttribute('aria-label', gelap ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
   }
   function temaGelap() { return S.set.tema === 'gelap' || (S.set.tema === 'otomatis' && window.matchMedia('(prefers-color-scheme: dark)').matches); }
   var gagalSimpan = false;
   function simpan() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); }
-    catch (e) { if (!gagalSimpan) { gagalSimpan = true; toast('Progres tidak bisa disimpan di browser ini. Ekspor data dari halaman Progres secara berkala.'); } }
+    catch (e) { if (!gagalSimpan) { gagalSimpan = true; toast('Progres tidak bisa disimpan di ' + TEMPAT + '. Ekspor data dari halaman Progres secara berkala.'); } }
   }
   var toastT = null;
   function toast(msg) {
@@ -117,7 +121,7 @@
       cekTryoutKedaluwarsa();
       window.addEventListener('hashchange', rute);
       rute();
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+      if (!ANDROID && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
     })
     .catch(function () {
       main.innerHTML = '<div class="kosong-state"><h1>Materi gagal dimuat</h1><p>Periksa koneksi internet, lalu muat ulang halaman. Setelah sekali terbuka, app ini bisa dipakai offline.</p><button class="btn" onclick="location.reload()">Muat ulang</button></div>';
@@ -450,6 +454,12 @@
 
   /* ---------- Hari ini ---------- */
   var tglTampil = null;
+  // Tombol kembali Android: tutup dialog dulu, lalu mundur, dan keluar dari halaman Hari ini
+  window.skdKembali = function () {
+    var d = document.querySelectorAll('dialog[open]');
+    if (d.length) { d[d.length - 1].close(); return 'dialog'; }
+    return diHariIni() ? 'keluar' : 'mundur';
+  };
   function diHariIni() { return /^(#\/?(hari-ini)?)?$/.test(location.hash); }
   function segarkanHariIni() { if (D.rencana && diHariIni()) vHariIni(); }
   function cekGantiHari() { if (tglTampil && tglTampil !== hariIni()) segarkanHariIni(); }
@@ -520,7 +530,8 @@
     var grup = {};
     D.materi.bab.forEach(function (b) { (grup[b.subtes] = grup[b.subtes] || []).push(b); });
     var h = '<header class="kepala"><h1>Materi</h1><p>Konsep besar dulu, lalu langsung uji diri. Tiap bab 5–8 menit.</p></header>';
-    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">105 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p><a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a></div>';
+    h += '<div class="blok"><div class="blok-kepala"><h2>Buku materi PDF</h2><span class="ket">105 halaman, format layar ponsel</span></div><p class="catatan" style="margin-bottom:12px">Isi sama dengan slide, ditambah semua kartu hafalan dan rencana 6 minggu. Bisa dibaca offline dan dicetak.</p>'
+      + (ANDROID ? '<button class="btn btn-lebar" data-act="buka-buku">Buka buku materi (PDF)</button>' : '<a class="btn btn-lebar" href="buku/Buku-Materi-SKD-2026.pdf" download>Unduh buku materi (PDF)</a>') + '</div>';
     h += '<div class="blok">';
     ['Umum', 'TWK', 'TIU', 'TKP', 'SKB'].forEach(function (g) {
       if (!grup[g]) return;
@@ -1037,7 +1048,7 @@
     h += '<p class="label-sesi">Ukuran teks</p><div class="seg" role="group" aria-label="Ukuran teks">' + [['kecil', 'Kecil'], ['', 'Normal'], ['besar', 'Besar'], ['sangat-besar', 'Terbesar']].map(function (x) { return '<button data-act="set-teks" data-v="' + x[0] + '" aria-pressed="' + ((S.set.teks || '') === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
     h += '<p class="label-sesi">Lama sesi fokus</p><div class="seg" role="group" aria-label="Lama sesi fokus">' + [10, 25, 50].map(function (x) { return '<button data-act="set-fokus" data-v="' + x + '" aria-pressed="' + (S.set.fokus === x) + '">' + x + ' menit</button>'; }).join('') + '</div>';
     h += '<label class="toggle"><input type="checkbox" id="s-bunyi"' + (S.set.bunyi === false ? '' : ' checked') + ' data-act="set-bunyi">Bunyikan alarm saat timer selesai</label>';
-    h += '<hr class="putus"><h3 style="margin-bottom:6px">Data progres</h3><p class="catatan" style="margin-bottom:12px">Progres hanya tersimpan di browser ini. Ekspor untuk cadangan atau pindah ke perangkat lain.</p>';
+    h += '<hr class="putus"><h3 style="margin-bottom:6px">Data progres</h3><p class="catatan" style="margin-bottom:12px">Progres hanya tersimpan di ' + TEMPAT + '. Ekspor untuk cadangan atau pindah ke perangkat lain.</p>';
     h += '<div class="deret-btn"><button class="btn btn-dua" data-act="ekspor">Ekspor data</button><label class="btn btn-dua" for="impor">Impor data</label><input type="file" id="impor" accept="application/json" class="sr-only" data-act="impor"><button class="btn btn-tenang" data-act="hapus-semua">Hapus semua progres</button></div>';
     h += '<hr class="putus"><p style="margin-bottom:8px"><a href="#/alat">Berkas SSCASN, cek nilai SKD 2024, dan pembanding nilai</a></p><a href="#/tentang">Tentang app, sumber materi, dan cara kerja</a></section>';
     render(h);
@@ -1258,15 +1269,18 @@
     if (a === 'set-tema') { S.set.tema = el.getAttribute('data-v'); simpan(); terapkanTampilan(); return vProgres(); }
     if (a === 'set-teks') { S.set.teks = el.getAttribute('data-v'); simpan(); terapkanTampilan(); return vProgres(); }
     if (a === 'set-fokus') { S.set.fokus = +el.getAttribute('data-v'); simpan(); return vProgres(); }
+    if (a === 'buka-buku') return ANDROID.bukaBuku();
     if (a === 'ekspor') {
+      var namaEkspor = 'progres-skd-' + hariIni() + '.json';
+      if (ANDROID) return ANDROID.ekspor(namaEkspor, JSON.stringify(S));
       var blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
       var url = URL.createObjectURL(blob), link = document.createElement('a');
-      link.href = url; link.download = 'progres-skd-' + hariIni() + '.json'; document.body.appendChild(link); link.click(); link.remove();
+      link.href = url; link.download = namaEkspor; document.body.appendChild(link); link.click(); link.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       return toast('Data progres diekspor.');
     }
     if (a === 'hapus-semua') {
-      if (confirm('Hapus semua progres di browser ini? Ini tidak bisa dibatalkan. Ekspor dulu kalau ingin menyimpan cadangan.')) { localStorage.removeItem(KEY); S = muat(); terapkanTampilan(); toast('Semua progres dihapus.'); vProgres(); }
+      if (confirm('Hapus semua progres di ' + TEMPAT + '? Ini tidak bisa dibatalkan. Ekspor dulu kalau ingin menyimpan cadangan.')) { localStorage.removeItem(KEY); S = muat(); terapkanTampilan(); toast('Semua progres dihapus.'); vProgres(); }
       return;
     }
   });

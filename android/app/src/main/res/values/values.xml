@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama">Belajar SKD</string>
+    <color name="kertas">#F3EBDA</color>
+    <color name="ikon_latar">#1B1F1C</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kertas</item>
+        <item name="android:statusBarColor">@color/kertas</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

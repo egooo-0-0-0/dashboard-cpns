@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kertas">#1F1C18</color>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kertas</item>
+        <item name="android:statusBarColor">@color/kertas</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

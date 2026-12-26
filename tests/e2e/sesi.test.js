@@ -1,6 +1,6 @@
 const { bersamaan, skenario, assert, data, bank, sesi, kunciItem } = require('./bantu.js');
 const TINGKAT = { 1: 'Mudah', 2: 'Sedang', 3: 'Sulit' };
-const mulai = async (a, id) => { await a.ke('#/soal/tryout'); await a.klik(`[data-act=mulai-sesi][data-sesi=${id}]`); await a.p.waitForSelector('.cat-atas'); };
+const mulai = async (a, id) => { await a.ke('#/soal/tryout'); await a.klik(`[data-act=mulai-sesi][data-sesi=${id}]`); await a.klik('[data-act=sesi-ya]'); await a.p.waitForSelector('.cat-atas'); };
 const selesai = async (a) => { await a.klik('[data-act=tryout-selesai]'); await a.klik('[data-act=tryout-kumpul]'); await a.p.waitForSelector('.total-besar'); };
 const aktif = async (a) => (await a.simpanan()).aktif;
 const baris = (a, n) => a.p.locator('#daftar-sesi li').nth(n - 1);
@@ -66,6 +66,19 @@ skenario('Sesi 1: urutan berkas, gambar, muat ulang, benar semua 550, rincian ti
   assert.match(await baris(a, 1).innerText(), /Selesai, skor 550/); assert.equal(await baris(a, 1).locator('button').innerText(), 'Ulangi');
   assert.match(await a.teks('.daftar .nama'), /^Sesi 1, 28 Des$/);
 });
+skenario('konfirmasi: waktu baru jalan setelah setuju, batal tidak memakai percobaan pertama', { jam: '2026-12-28T08:00' }, async (a) => {
+  await a.buka('#/soal/tryout'); const tekan = (n) => baris(a, n).locator('button').click(), dlg = () => a.teks('#dlg-sesi[open]');
+  await tekan(1);
+  assert.match(await dlg(), /Mulai Sesi 1\?[\s\S]*110 soal, 100 menit\. Waktu langsung berjalan[\s\S]*Hanya percobaan pertama yang masuk grafik/);
+  assert.equal(await a.p.evaluate(() => document.activeElement.textContent), 'Batal'); await a.tidakMeluber('konfirmasi');
+  await a.klik('#dlg-sesi [data-act=tutup-dlg]'); await a.jumlah('dialog[open]', 0);
+  await tekan(2); assert.match(await dlg(), /Mulai Sesi 2\?/); await a.p.keyboard.press('Escape'); await a.jumlah('dialog[open]', 0);
+  const s = await a.simpanan(); assert.ok(!s.aktif); assert.equal((s.tryout || []).length, 0); assert.match(await baris(a, 1).innerText(), /Belum dikerjakan/);
+  await a.klik('#tanpa-batas'); await tekan(1); assert.match(await dlg(), /110 soal, tanpa batas waktu\./); assert.doesNotMatch(await dlg(), /Waktu langsung berjalan/);
+  await a.klik('[data-act=sesi-ya]'); await a.p.waitForSelector('.cat-atas'); await a.jumlah('dialog[open]', 0); assert.equal((await aktif(a)).sesi, 'sesi-1');
+  await selesai(a); await a.ke('#/soal/tryout'); await tekan(1);
+  assert.match(await dlg(), /Ulangi Sesi 1\?[\s\S]*diberi label Ulangan dan tidak masuk grafik/);
+});
 skenario('ulangan: diberi label, tidak masuk grafik, rata-rata, atau akurasi topik', { jam: '2026-12-29T08:00' }, async (a) => {
   await a.buka('', { v: 2, tryout: [jadi(1, 300)], stat: { bahasa: { n: 30, b: 20 } }, alat: { 'n-nik': 'ya', 'n-jenjang': 'ya', 'n-adm': 'ya', 'n-TWK': '100', 'n-TIU': '100', 'n-TKP': '200' } });
   await mulai(a, 'sesi-1');
@@ -99,7 +112,8 @@ skenario('rencana: sesi di tanggalnya, yang sudah dikerjakan lebih awal tercenta
   await cek('to:sesi-1').click(); assert.ok(await cek('to:sesi-1').isChecked()); assert.match(await a.teks('#toast'), /sudah kamu kerjakan/);
   await a.p.clock.setFixedTime(new Date('2027-01-08T08:00')); await a.ke('#/kartu'); await a.ke('#/hari-ini');
   assert.ok(!await cek('to:sesi-2').isChecked());
-  await a.klik('[data-act=mulai-tugas][data-kode="to:sesi-2"]'); await a.p.waitForSelector('.cat-atas');
+  await a.klik('[data-act=mulai-tugas][data-kode="to:sesi-2"]'); assert.equal(await a.teks('#dlg-sesi[open] h2'), 'Mulai Sesi 2?'); assert.ok(!(await aktif(a)));
+  await a.klik('[data-act=sesi-ya]'); await a.p.waitForSelector('.cat-atas');
   assert.deepEqual((await aktif(a)).items[0].r, 'to2-twk-01'); await selesai(a);
   await a.ke('#/hari-ini'); assert.ok(await cek('to:sesi-2').isChecked()); assert.ok((await a.simpanan()).hari['2027-01-08'].done['to:sesi-2']);
 });

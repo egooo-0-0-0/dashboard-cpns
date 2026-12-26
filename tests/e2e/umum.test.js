@@ -51,6 +51,7 @@ skenario('semua tugas di rencana 42 hari bisa dimulai', { jam: '2026-12-21T08:00
       await a.p.evaluate(() => { location.hash = '#/kartu'; }); await a.p.evaluate(() => { location.hash = '#/hari-ini'; });
       const b = a.p.locator(`[data-act=mulai-tugas][data-kode="${k}"]`);
       await b.waitFor(); await b.evaluate((e) => e.click());
+      if (/^to:sesi/.test(k)) await a.klik('[data-act=sesi-ya]');
       await a.p.waitForFunction(() => location.hash !== '#/hari-ini');
       if (/tryout/.test(await a.hash())) { await a.p.waitForSelector('.cat-atas'); await a.p.evaluate(() => document.querySelector('[data-act=tryout-kumpul]').click()); }
     }

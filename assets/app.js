@@ -699,8 +699,17 @@
     h += '<p class="catatan">Persen di samping topik adalah akurasimu. Tanda 2026: bentuk soalnya baru atau ditekankan di kisi-kisi 2026. Soal figural serta sebagian deret dan perbandingan kuantitatif dibuat otomatis, jadi tidak pernah habis.</p>';
     return h;
   }
+  function ukuranSesi() { return '110 soal, ' + (S.set.tanpaBatas ? 'tanpa batas waktu' : KOMPOSISI.penuh[S.set.waktu130 ? 'menitKhusus' : 'menit'] + ' menit'); }
+  // Tiap sesi cuma punya satu percobaan pertama, jadi salah tekan tidak boleh langsung menjalankan waktu
+  function tanyaSesi(id) {
+    var ulang = !!hasilSesi(id);
+    document.getElementById('dlg-sesi').innerHTML = '<h2 id="h-mulai" style="margin-bottom:8px">' + (ulang ? 'Ulangi ' : 'Mulai ') + esc(D.sesiById[id].nama) + '?</h2><p style="margin-bottom:14px">' + ukuranSesi() + '. '
+      + (S.set.tanpaBatas ? '' : 'Waktu langsung berjalan dan tidak bisa dijeda. ') + (ulang ? 'Hasilnya diberi label Ulangan dan tidak masuk grafik.' : 'Hanya percobaan pertama yang masuk grafik.')
+      + '</p><div class="deret-btn"><button class="btn btn-dua" data-act="tutup-dlg">Batal</button><button class="btn" data-act="sesi-ya" data-sesi="' + id + '">Mulai sekarang</button></div>';
+    bukaDlg('dlg-sesi');
+  }
   function htmlDaftarSesi(utama) {
-    var h = '<section class="blok" id="daftar-sesi" aria-labelledby="h-sesi"><div class="blok-kepala"><h2 id="h-sesi">Sesi tryout</h2><span class="ket">110 soal, ' + (S.set.tanpaBatas ? 'tanpa batas waktu' : KOMPOSISI.penuh[S.set.waktu130 ? 'menitKhusus' : 'menit'] + ' menit') + '</span></div><ul class="tugas">';
+    var h = '<section class="blok" id="daftar-sesi" aria-labelledby="h-sesi"><div class="blok-kepala"><h2 id="h-sesi">Sesi tryout</h2><span class="ket">' + ukuranSesi() + '</span></div><ul class="tugas">';
     D.sesi.forEach(function (x) {
       var t = hasilSesi(x.id), jalan = S.aktif && S.aktif.sesi === x.id, d = keTgl(SARAN_DI_ATAS);
       var st = jalan ? (S.aktif.ulangan ? 'Ulangan sedang' : 'Sedang') + ' dikerjakan, ' + S.aktif.jawab.filter(function (j) { return j != null; }).length + ' dari 110 dijawab'
@@ -1186,7 +1195,7 @@
     tugasTertunda = k;
     if (inf.aksi === 'latihan') { tugasTertunda = null; return mulaiLatihan(inf.topik, inf.n, k); }
     if (inf.aksi === 'kartu') { tugasTertunda = null; return mulaiKartu(inf.n, k); }
-    if (inf.aksi === 'tryout') { tugasTertunda = null; if (S.aktif) return go('#/tryout/kerjakan'); return mulaiTryout(inf.mode, k, inf.sesi); }
+    if (inf.aksi === 'tryout') { tugasTertunda = null; if (S.aktif) return go('#/tryout/kerjakan'); return inf.sesi ? tanyaSesi(inf.sesi) : mulaiTryout(inf.mode, k); }
     if (inf.aksi === 'ulang') { tugasTertunda = null; if (!S.salah.length) { tandaiTugas(hariIni(), k, true); toast('Belum ada soal salah. Tugas ini ditandai selesai.'); return vHariIni(); } return mulaiLatihan('ulang', 15, k); }
     if (inf.href) { if (k.indexOf('sl:') !== 0) tugasTertunda = null; go(inf.href); }
   }
@@ -1230,7 +1239,8 @@
     if (a === 'lanjut-latihan') { sesi.i++; return rute(); }
     if (a === 'keluar-latihan') { sesi = null; return; }
     if (a === 'mulai-tryout') return mulaiTryout(el.getAttribute('data-mode'), tugasTryout(el.getAttribute('data-mode')));
-    if (a === 'mulai-sesi') { var sid = el.getAttribute('data-sesi'); return mulaiTryout('penuh', tugasTryout('penuh', sid), sid); }
+    if (a === 'mulai-sesi') return tanyaSesi(el.getAttribute('data-sesi'));
+    if (a === 'sesi-ya') { tutupDialog(); var sid = el.getAttribute('data-sesi'); return mulaiTryout('penuh', tugasTryout('penuh', sid), sid); }
     if (a === 'tryout-akhiri') return selesaiTryout(false);
     if (a === 'cat-simpan') return simpanSoal();
     if (a === 'cat-lewat') return lanjutSoal();

@@ -4,6 +4,5 @@
     <style name="Tema" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/kertas</item>
         <item name="android:statusBarColor">@color/kertas</item>
-        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

@@ -187,7 +187,7 @@
    "tgl": "2027-01-02",
    "minggu": 2,
    "s1": [
-    "to:penuh"
+    "to:sesi-1"
    ],
    "s2": [
     "rv"
@@ -257,7 +257,7 @@
    "tgl": "2027-01-08",
    "minggu": 3,
    "s1": [
-    "to:penuh"
+    "to:sesi-2"
    ],
    "s2": [
     "rv"
@@ -333,7 +333,7 @@
    "tgl": "2027-01-15",
    "minggu": 4,
    "s1": [
-    "to:penuh"
+    "to:sesi-3"
    ],
    "s2": [
     "rv"
@@ -437,7 +437,7 @@
    "tgl": "2027-01-25",
    "minggu": 6,
    "s1": [
-    "to:penuh",
+    "to:sesi-4",
     "ek:Kerjakan tryout di jam yang sama dengan jadwal ujianmu"
    ],
    "s2": [
@@ -470,7 +470,7 @@
    "tgl": "2027-01-28",
    "minggu": 6,
    "s1": [
-    "to:penuh"
+    "to:sesi-5"
    ],
    "s2": [
     "rv"

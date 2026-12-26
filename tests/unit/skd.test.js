@@ -55,6 +55,17 @@ test('tryout mini: ambang batas mengikuti jumlah soal', () => {
   assert.equal(lulus(s(20, 30, 56), 'umum', maks), false);
 });
 
+test('per tingkat: TWK/TIU menghitung yang benar, TKP menjumlah nilai, soal kosong tetap dihitung', () => {
+  const x = (subtes, tingkat, nilai) => ({ subtes, tingkat, nilai });
+  const h = Skd.perTingkat([x('TWK', 1, 5), x('TWK', 1, 0), x('TWK', 3, 5), x('TIU', 2, 0), x('TIU', 2, 5), x('TIU', 2, 5), x('TKP', 1, 4), x('TKP', 1, 5), x('TKP', 3, 0), x('TKP', 3, 1)]);
+  assert.deepEqual(h, { TWK: { 1: { n: 2, b: 1 }, 3: { n: 1, b: 1 } }, TIU: { 2: { n: 3, b: 2 } }, TKP: { 1: { n: 2, b: 9 }, 3: { n: 2, b: 1 } } });
+});
+
+test('per tingkat: soal tanpa tingkat (tryout acak) dilewati', () => {
+  assert.deepEqual(Skd.perTingkat([{ subtes: 'TWK', nilai: 5 }, { subtes: 'TKP', tingkat: 4, nilai: 5 }]), {});
+  assert.deepEqual(Skd.perTingkat([]), {});
+});
+
 test('nilai sama: TKP, lalu TIU, lalu TWK', () => {
   assert.deepEqual(Skd.banding(s(100, 100, 201), s(100, 100, 200)), { hasil: 1, penentu: 'total' });
   assert.deepEqual(Skd.banding(s(100, 100, 200), s(95, 100, 205)), { hasil: -1, penentu: 'TKP' });

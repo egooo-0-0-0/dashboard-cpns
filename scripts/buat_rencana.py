@@ -6,7 +6,8 @@ Kode tugas (dipakai assets/app.js):
   sl:<bab>          baca slide satu bab materi
   lt:<topik>:<n>    latihan n soal (topik bisa campur, campur-twk, campur-tiu, campur-tkp, terlemah)
   kt:<n>            ulang n kartu hafalan
-  to:penuh|mini     tryout model SKD
+  to:penuh|mini     tryout model SKD, soal acak
+  to:sesi-<1-5>     sesi tryout tetap dari data/tryout; tercentang sendiri kalau sudah dikerjakan lebih awal
   rv                ulangi soal yang salah
   lr                lari / kesamaptaan
   ek:<teks>         tugas tambahan (opsional)
@@ -32,14 +33,14 @@ H = [
     (["kt:20", "sl:literasi-data", "lt:soal-cerita:10"], ["lt:sosial-budaya:10", "sl:skb-bin"]),
     (["kt:20", "sl:konstitusi", "lt:pilar-negara:10"], ["lt:induktif:10", "lr"]),
     (["sl:bahasa", "lt:bahasa:10"], ["lt:induktif:10", "lt:silogisme:10"]),
-    (["to:penuh"], ["rv"]),
+    (["to:sesi-1"], ["rv"]),
     (["kt:20", "lt:adaptasi-tik:10"], ["lt:profesionalisme:10", "lr"]),
     # Minggu 3: figural dan campuran
     (["sl:figural", "lt:figural-matriks:10"], ["lt:fokus:15"]),
     (["lt:anti-radikalisme:10", "kt:20"], ["sl:uu-intelijen", "lt:figural-matriks:10", "lr"]),
     (["sl:ketatanegaraan", "lt:campur-twk:15"], ["lt:figural-analogi:10", "lt:deret:10"]),
     (["kt:20", "lt:terlemah:15"], ["lt:analitis:10", "lr"]),
-    (["to:penuh"], ["rv"]),
+    (["to:sesi-2"], ["rv"]),
     (["kt:30"], ["lt:analitis:10", "lt:soal-cerita:10"]),
     (["lt:terlemah:15"], ["lt:fokus:20", "lr"]),
     # Minggu 4: perkuat yang lemah
@@ -47,7 +48,7 @@ H = [
     (["to:mini"], ["rv", "lr"]),
     (["lt:terlemah:20"], ["kt:20", "lt:bahasa:10"]),
     (["lt:fokus:20"], ["lt:figural-serial:10", "lr"]),
-    (["to:penuh"], ["rv"]),
+    (["to:sesi-3"], ["rv"]),
     (["kt:30"], ["ek:Coba simulasi resmi di cat.bkn.go.id/simulasi supaya terbiasa dengan tampilan ujian"]),
     (["lt:terlemah:20"], ["lt:fokus:20", "lr"]),
     # Minggu 5: tryout rapat
@@ -59,10 +60,10 @@ H = [
     (["kt:30"], ["ek:Istirahat aktif: jalan santai atau olahraga ringan"]),
     (["lt:terlemah:20"], ["lt:fokus:15", "lr"]),
     # Minggu 6: tajamkan dan pulihkan
-    (["to:penuh", "ek:Kerjakan tryout di jam yang sama dengan jadwal ujianmu"], ["rv"]),
+    (["to:sesi-4", "ek:Kerjakan tryout di jam yang sama dengan jadwal ujianmu"], ["rv"]),
     (["kt:20", "lt:terlemah:15"], ["lr"]),
     (["kt:20", "lt:fokus:15"], ["lr"]),
-    (["to:penuh"], ["rv"]),
+    (["to:sesi-5"], ["rv"]),
     (["kt:30", "sl:peta-skd"], ["lr"]),
     (["lt:campur:20"], ["kt:20"]),
     (["kt:20", "lt:terlemah:10"], ["ek:Siapkan KTP dan cek kartu ujian di SSCASN begitu terbit"]),

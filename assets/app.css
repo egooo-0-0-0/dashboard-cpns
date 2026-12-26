@@ -467,6 +467,7 @@ dialog::backdrop { background: rgba(20, 16, 10, .6); }
 .lencana { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 8px; border-radius: 5px; }
 .lencana.salah { background: var(--salah-latar); color: var(--salah); }
 .lencana.ragu { background: var(--ragu-latar); color: var(--ragu); }
+.lencana.netral { background: var(--garis-latar); color: var(--tinta); }
 .syarat { list-style: none; padding: 0; display: grid; gap: 4px; }
 .fig-wadah { margin-bottom: 16px; }
 .fig-wadah > .fig-soal, .fig-wadah > .fig-matriks { margin-bottom: 10px; }

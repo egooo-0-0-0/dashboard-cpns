@@ -1,0 +1,30 @@
+{
+ "versi": "24 Desember 2026",
+ "catatan": "Ringkasan dari pengumuman yang diberitakan media. Kalau berbeda dengan pengumuman instansimu, ikuti pengumuman instansi dan SSCASN.",
+ "tahap": [
+  {"id": "daftar", "judul": "Pendaftaran", "waktu": "Dibuka 27 November 2026. Tanggal tutup sempat diberitakan berubah dari 21 ke 27 Desember, jadi cek langsung di SSCASN.", "butir": [
+   {"id": "akun", "teks": "Akun SSCASN aktif", "ket": "KTP dan swafoto diambil saat membuat akun."},
+   {"id": "transkrip", "teks": "Transkrip nilai asli sudah dipindai dan terbaca jelas", "ket": "Ikuti format dan ukuran file yang tertulis di kolom unggah."},
+   {"id": "lamaran", "teks": "Surat lamaran sesuai format instansi, bermeterai dan ditandatangani", "ket": "Tahun ini surat pernyataan digabung di surat lamaran."},
+   {"id": "khusus", "teks": "Dokumen tambahan untuk formasi khusus atau jabatan tertentu", "ket": "Misalnya bukti cum laude, surat keterangan disabilitas, atau STR. Lihat pengumuman instansi."},
+   {"id": "ijazah", "teks": "Ijazah asli dan pas foto disimpan di tempat aman", "ket": "Diberitakan tidak lagi diunggah saat mendaftar, tetapi tetap dibutuhkan saat pemberkasan."},
+   {"id": "akhiri", "teks": "Pendaftaran sudah diakhiri dan kartu pendaftaran tersimpan", "ket": "Data tidak bisa diubah setelah diakhiri, jadi baca ulang resume dulu."}
+  ]},
+  {"id": "adm", "judul": "Hasil administrasi", "waktu": "Pengumuman 5–8 Januari 2027, masa sanggah 9–11 Januari 2027", "butir": [
+   {"id": "cek-adm", "teks": "Cek hasil seleksi administrasi di SSCASN", "ket": ""},
+   {"id": "sanggah", "teks": "Kalau tidak memenuhi syarat: baca alasannya, siapkan bukti, ajukan sanggah", "ket": "Sanggah untuk kekeliruan verifikator, bukan untuk mengganti dokumen yang salah unggah."},
+   {"id": "nilai-lama", "teks": "Putuskan: ikut SKD 2026 atau memakai nilai SKD 2024", "ket": "Pakai pengecek di bawah kalau kamu ikut SKD 2024."}
+  ]},
+  {"id": "kartu", "judul": "Menjelang SKD", "waktu": "Jadwal dan lokasi per peserta diberitakan keluar 27 Januari–1 Februari 2027", "butir": [
+   {"id": "jadwal", "teks": "Catat tanggal, jam sesi, dan lokasi ujian", "ket": "Setelah itu, ubah tanggal SKD di Progres supaya rencana harian ikut menyesuaikan."},
+   {"id": "cetak", "teks": "Cetak kartu peserta ujian", "ket": ""},
+   {"id": "rute", "teks": "Cek rute dan waktu tempuh ke lokasi", "ket": "Kalau bisa, coba di jam yang sama."},
+   {"id": "tatib", "teks": "Baca tata tertib dan ketentuan pakaian dari instansi", "ket": ""}
+  ]},
+  {"id": "hari-h", "judul": "Hari ujian", "waktu": "SKD 2–21 Februari 2027", "butir": [
+   {"id": "ktp", "teks": "KTP asli dan kartu peserta ujian dibawa", "ket": ""},
+   {"id": "awal", "teks": "Datang jauh sebelum sesi dimulai", "ket": "Registrasi ditutup sebelum ujian dimulai. Jamnya ada di pengumuman."},
+   {"id": "larangan", "teks": "Ponsel, jam tangan, dan catatan tidak dibawa masuk ruang ujian", "ket": ""}
+  ]}
+ ]
+}

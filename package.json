@@ -4,7 +4,7 @@
   "description": "Alat uji untuk app belajar SKD. App-nya sendiri statis dan tidak butuh npm.",
   "scripts": {
     "lint": "eslint .",
-    "build": "node scripts/cek_situs.js && python3 scripts/cek_soal.py",
+    "build": "node scripts/cek_situs.js && python3 scripts/cek_soal.py && python3 scripts/cek_tryout.py",
     "test": "node --test tests/unit/*.test.js",
     "e2e": "node --test tests/e2e/*.test.js",
     "cek": "npm run lint && npm run build && npm test && npm run e2e"

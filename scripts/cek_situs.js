@@ -19,7 +19,7 @@ for (const m of baca('assets/app.css').matchAll(/url\('([^']+)'\)/g)) catat('ass
 for (const m of baca('assets/app.js').matchAll(/ambil\('([^']+)'\)|href="((?!'|#)[^"]+)"/g)) catat('assets/app.js', m[1] || m[2]);
 const man = JSON.parse(baca('manifest.webmanifest'));
 [man.start_url, man.scope, ...man.icons.map((i) => i.src)].forEach((u) => catat('manifest.webmanifest', u));
-for (const f of fs.readdirSync(path.join(ROOT, 'data'))) JSON.parse(baca('data/' + f));
+for (const f of fs.readdirSync(path.join(ROOT, 'data'), { recursive: true })) if (f.endsWith('.json')) JSON.parse(baca('data/' + f));
 
 const simpan = new Set([...baca('sw.js').match(/var FILE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]));
 simpan.forEach((f) => catat('sw.js', f));

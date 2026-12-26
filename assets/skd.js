@@ -13,6 +13,7 @@
       TIU: { 'silogisme': 1, 'induktif': 2, 'analitis': 2, 'berhitung': 1, 'deret': 1, 'perbandingan-kuantitatif': 1, 'soal-cerita': 1, 'figural-serial': 1, 'figural-analogi': 1, 'figural-matriks': 1 },
       TKP: { 'pelayanan-publik': 3, 'jejaring-kerja': 3, 'sosial-budaya': 2, 'adaptasi-tik': 2, 'profesionalisme': 3, 'anti-radikalisme': 2 } }
   };
+  var TINGKAT = { 1: 'Mudah', 2: 'Sedang', 3: 'Sulit' };
   var FORMASI = {
     umum: { nama: 'Umum', min: { TWK: 65, TIU: 80, TKP: 166 } },
     cumlaude: { nama: 'Cum laude', min: { total: 311, TIU: 85 } },
@@ -26,6 +27,17 @@
     if (pilih == null) return 0;
     if (q.subtes === 'TKP') return q.skor[pilih];
     return pilih === q.kunci ? 5 : 0;
+  }
+  // Rincian per tingkat untuk sesi tryout. daftar: [{ subtes, tingkat, nilai }].
+  // b = jumlah benar di TWK/TIU, jumlah nilai di TKP. Soal tanpa tingkat (tryout acak) dilewati.
+  function perTingkat(daftar) {
+    var h = {};
+    daftar.forEach(function (x) {
+      if (!TINGKAT[x.tingkat]) return;
+      var tes = h[x.subtes] = h[x.subtes] || {}, t = tes[x.tingkat] = tes[x.tingkat] || { n: 0, b: 0 };
+      t.n++; t.b += x.subtes === 'TKP' ? x.nilai : x.nilai ? 1 : 0;
+    });
+    return h;
   }
   function total(skor) { return skor.TWK + skor.TIU + skor.TKP; }
   // maks: skor maksimum tiap tes. Untuk tryout mini, ambang batas diperkecil sebanding dan dibulatkan ke atas.
@@ -102,7 +114,7 @@
     return s;
   }
 
-  var Skd = { TES: TES, MAKS: MAKS, KOMPOSISI: KOMPOSISI, FORMASI: FORMASI, nilaiJawab: nilaiJawab, total: total, status: status,
+  var Skd = { TES: TES, MAKS: MAKS, KOMPOSISI: KOMPOSISI, FORMASI: FORMASI, TINGKAT: TINGKAT, nilaiJawab: nilaiJawab, perTingkat: perTingkat, total: total, status: status,
     banding: banding, skorSah: skorSah, cekSkd2024: cekSkd2024, sm2: sm2, antreanKartu: antreanKartu, migrasi: migrasi };
   if (typeof module !== 'undefined' && module.exports) module.exports = Skd; else root.Skd = Skd;
 })(typeof window !== 'undefined' ? window : this);

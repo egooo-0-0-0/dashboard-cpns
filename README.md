@@ -28,6 +28,7 @@ menu Progres untuk pindah perangkat.
 - `assets/gen.js` – pembuat soal otomatis: figural serial, analogi, matriks, dan deret angka.
 - `assets/fonts/` – Atkinson Hyperlegible Next dan Mono (SIL OFL, lihat `OFL.txt`), dipilih karena dirancang untuk keterbacaan.
 - `data/soal-twk.json`, `data/soal-tiu.json`, `data/soal-tkp.json` – bank soal orisinal dengan pembahasan.
+- `data/tryout/` – 5 sesi tryout SKD penuh (550 soal), terpisah dari bank latihan. Baru berupa data, belum tampil di app.
 - `data/materi.json` – sumber tunggal materi: dipakai slide di app dan buku PDF.
 - `data/kartu.json` – kartu hafalan. `data/rencana.json` – rencana harian (dibuat oleh skrip).
 - `buku/Buku-Materi-SKD-2026.pdf` – buku materi, format 100 × 178 mm (layar ponsel), bisa dicetak.
@@ -39,6 +40,10 @@ menu Progres untuk pindah perangkat.
    (permutasi 1–5). Opsi selalu diacak saat tampil, jadi jangan tulis “Opsi A” di pembahasan.
    Soal boleh punya `tabel` berbentuk `{"kepala": [...], "baris": [[...], ...]}`; tabel tampil di bawah teks soal.
    Lalu jalankan `python3 scripts/cek_soal.py` (cek format, kunci, dan hitungan TIU).
+   Sesi tryout tetap ada di `data/tryout/sesi-1.json` sampai `sesi-5.json`, dengan ringkasan di `indeks.json`.
+   Tiap sesi 110 soal (TWK 30, TIU 35, TKP 45). `tingkat`: 1 mudah, 2 sedang, 3 sulit. Sesi 1–3 setara kisi-kisi,
+   sesi 4–5 di atas tes asli. Porsi tingkat adalah keputusan app ini, bukan aturan resmi.
+   Setelah mengubahnya, jalankan `python3 scripts/cek_tryout.py`.
 2. Materi: ubah `data/materi.json`, lalu `python3 scripts/build_buku.py` untuk menyusun ulang PDF
    (butuh `pip install playwright pypdf` dan `playwright install chromium`).
 3. Rencana: ubah daftar di `scripts/buat_rencana.py`, lalu jalankan skrip itu.

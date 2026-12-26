@@ -1,0 +1,161 @@
+{
+ "versi": "2026-12-26",
+ "acuan": "KepmenPANRB 674/2026",
+ "catatan": "tingkat: 1 mudah, 2 sedang, 3 sulit. Pembagian tingkat dan jumlah soal per topik adalah keputusan app ini, karena kisi-kisi resmi tidak mengaturnya. Soal ini terpisah dari bank latihan agar skor tryout tidak semu.",
+ "level": {
+  "setara": "Setara kisi-kisi",
+  "di-atas": "Di atas tes asli"
+ },
+ "ambang": {
+  "TWK": 65,
+  "TIU": 80,
+  "TKP": 166
+ },
+ "sesi": [
+  {
+   "id": "sesi-1",
+   "nama": "Sesi 1",
+   "berkas": "sesi-1.json",
+   "level": "setara",
+   "menit": 100,
+   "jumlah": {
+    "TWK": 30,
+    "TIU": 35,
+    "TKP": 45
+   },
+   "tingkat": {
+    "TWK": [
+     8,
+     16,
+     6
+    ],
+    "TIU": [
+     11,
+     17,
+     7
+    ],
+    "TKP": [
+     12,
+     24,
+     9
+    ]
+   }
+  },
+  {
+   "id": "sesi-2",
+   "nama": "Sesi 2",
+   "berkas": "sesi-2.json",
+   "level": "setara",
+   "menit": 100,
+   "jumlah": {
+    "TWK": 30,
+    "TIU": 35,
+    "TKP": 45
+   },
+   "tingkat": {
+    "TWK": [
+     8,
+     16,
+     6
+    ],
+    "TIU": [
+     11,
+     17,
+     7
+    ],
+    "TKP": [
+     12,
+     24,
+     9
+    ]
+   }
+  },
+  {
+   "id": "sesi-3",
+   "nama": "Sesi 3",
+   "berkas": "sesi-3.json",
+   "level": "setara",
+   "menit": 100,
+   "jumlah": {
+    "TWK": 30,
+    "TIU": 35,
+    "TKP": 45
+   },
+   "tingkat": {
+    "TWK": [
+     8,
+     16,
+     6
+    ],
+    "TIU": [
+     11,
+     17,
+     7
+    ],
+    "TKP": [
+     12,
+     24,
+     9
+    ]
+   }
+  },
+  {
+   "id": "sesi-4",
+   "nama": "Sesi 4",
+   "berkas": "sesi-4.json",
+   "level": "di-atas",
+   "menit": 100,
+   "jumlah": {
+    "TWK": 30,
+    "TIU": 35,
+    "TKP": 45
+   },
+   "tingkat": {
+    "TWK": [
+     5,
+     14,
+     11
+    ],
+    "TIU": [
+     3,
+     17,
+     15
+    ],
+    "TKP": [
+     6,
+     21,
+     18
+    ]
+   }
+  },
+  {
+   "id": "sesi-5",
+   "nama": "Sesi 5",
+   "berkas": "sesi-5.json",
+   "level": "di-atas",
+   "menit": 100,
+   "jumlah": {
+    "TWK": 30,
+    "TIU": 35,
+    "TKP": 45
+   },
+   "tingkat": {
+    "TWK": [
+     5,
+     14,
+     11
+    ],
+    "TIU": [
+     3,
+     17,
+     15
+    ],
+    "TKP": [
+     6,
+     21,
+     18
+    ]
+   }
+  }
+ ]
+}

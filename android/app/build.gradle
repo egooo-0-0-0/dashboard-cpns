@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+def akar = rootProject.file('..')
+def www = layout.buildDirectory.dir('www')
+
+// Nomor versi mengikuti VERSI di sw.js (contoh: skd26-v12 -> 12)
+def versi = (new File(akar, 'sw.js').text =~ /VERSI = 'skd26-v(\d+)'/)[0][1] as int
+
+// Isi app disalin dari akar repo, jadi situs dan APK selalu memakai file yang sama
+def salinIsi = tasks.register('salinIsi', Sync) {
+    from(akar) { include 'index.html', 'manifest.webmanifest', 'assets/**', 'data/**', 'buku/*.pdf' }
+    into www.map { it.dir('www') }
+}
+tasks.named('preBuild') { dependsOn salinIsi }
+
+// Kunci tanda tangan: lihat android/README.md
+def kunci = new Properties()
+def fileKunci = rootProject.file('kunci.properties')
+if (fileKunci.exists()) fileKunci.withInputStream { kunci.load(it) }
+
+android {
+    namespace 'id.belajarskd.app'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'id.belajarskd.app'
+        minSdk 26
+        targetSdk 36
+        versionCode versi
+        versionName "1.${versi}"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir www
+    if (!kunci.isEmpty()) {
+        signingConfigs {
+            rilis {
+                storeFile rootProject.file(kunci.storeFile)
+                storePassword kunci.storePassword
+                keyAlias kunci.keyAlias
+                keyPassword kunci.keyPassword
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.rilis
+    }
+}

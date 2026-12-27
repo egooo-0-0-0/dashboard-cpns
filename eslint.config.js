@@ -4,7 +4,7 @@ const BROWSER = 'window document location history localStorage navigator fetch s
 const NODE = 'require module exports process __dirname console setTimeout URL Buffer innerWidth Event caches';
 
 module.exports = [
-  { ignores: ['node_modules/'] },
+  { ignores: ['node_modules/', 'android/'] },
   js.configs.recommended,
   { rules: { 'no-unused-vars': ['error', { caughtErrors: 'none' }], eqeqeq: ['error', 'always', { null: 'ignore' }] } },
   { files: ['assets/*.js'], languageOptions: { sourceType: 'script', ecmaVersion: 2018, globals: { ...g(BROWSER), Gen: 'readonly', Skd: 'readonly', module: 'readonly' } } },

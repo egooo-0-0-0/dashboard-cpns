@@ -48,6 +48,7 @@ menu Progres untuk pindah perangkat.
 - `data/kartu.json` – kartu hafalan. `data/rencana.json` – rencana harian (dibuat oleh skrip). `data/ceklis.json` – checklist SSCASN.
 - `buku/Buku-Materi-SKD-2026.pdf` – buku materi, format 100 × 178 mm (layar ponsel), bisa dicetak.
 - `sw.js`, `manifest.webmanifest` – supaya bisa dipasang dan dipakai offline.
+- `android/` – pembungkus untuk membuat APK Android offline. Isinya diambil dari file di atas saat build.
 
 ## Menambah atau mengubah isi
 
@@ -64,6 +65,7 @@ menu Progres untuk pindah perangkat.
 3. Rencana: ubah daftar di `scripts/buat_rencana.py`, lalu jalankan skrip itu. Kode `to:penuh` dan `to:mini` untuk tryout acak,
    `to:sesi-1` sampai `to:sesi-5` untuk sesi tetap (tercentang sendiri kalau sesinya sudah dikerjakan lebih awal).
 4. Naikkan `VERSI` di `sw.js` supaya HP yang sudah memasang app mengambil file baru.
+   Pengguna APK tidak dapat isi baru otomatis: buat dan bagikan APK baru (lihat `android/README.md`).
 
 ## Memeriksa sebelum menerbitkan
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sama dengan assets/ikon.svg, diperkecil supaya masuk area aman ikon Android -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.155" android:scaleY="0.155" android:translateX="14.32" android:translateY="15.25">
+        <path android:pathData="M96,150H416" android:strokeColor="#F27BA3" android:strokeWidth="16" android:strokeLineCap="round" />
+        <path android:pathData="M82,290a58,58 0 1,0 116,0a58,58 0 1,0 -116,0" android:strokeColor="#F27BA3" android:strokeWidth="20" />
+        <path android:pathData="M188,290a68,68 0 1,0 136,0a68,68 0 1,0 -136,0" android:fillColor="#EEF1ED" />
+        <path android:pathData="M314,290a58,58 0 1,0 116,0a58,58 0 1,0 -116,0" android:strokeColor="#F27BA3" android:strokeWidth="20" />
+    </group>
+</vector>
